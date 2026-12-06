@@ -15,8 +15,17 @@
 }
 
 .hero-role,
-.hero-affiliation {
+.hero-affiliation,
+.hero-qualification {
   margin: 0;
+}
+
+.hero-affiliation {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--amber);
+  color: var(--teal);
+  font-size: 0.95rem;
+  font-weight: 650;
 }
 
 .hero-role {
@@ -24,9 +33,14 @@
   font-weight: 750;
 }
 
-.hero-affiliation {
+.hero-qualification {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-qualification a:hover {
   color: var(--teal);
-  font-weight: 650;
 }
 
 .hero-copy {
@@ -70,7 +84,8 @@
   text-wrap: balance;
 }
 
-.hero-affiliation a {
+.hero-affiliation a,
+.hero-qualification a {
   text-underline-offset: 3px;
 }
 
