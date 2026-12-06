@@ -1,3 +1,7 @@
+#aim-lab {
+  --media-gap: clamp(16px, 2.5vw, 28px);
+}
+
 .aim-lab-jumps {
   margin-top: 16px;
 }
@@ -34,12 +38,17 @@
 .aim-lab-figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.5vw, 28px);
+  gap: var(--media-gap);
 }
 
 .aim-lab-figures figure {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
 }
 
 .aim-lab-figures a {
@@ -47,9 +56,9 @@
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #eef3f2;
+  border-bottom: 1px solid var(--line);
+  border-radius: 7px 7px 0 0;
+  background: var(--section-tint);
 }
 
 .aim-lab-figures img {
@@ -62,7 +71,7 @@
 }
 
 .aim-lab-figures figcaption {
-  padding-top: 6px;
+  padding: 10px 12px;
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -70,17 +79,6 @@
 .forming-intro {
   margin: 0 0 16px;
   color: var(--muted);
-}
-
-.forming-comparison {
-  gap: clamp(12px, 2vw, 24px);
-}
-
-.forming-comparison figure {
-  padding: clamp(8px, 1.2vw, 14px);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #f4f8f6;
 }
 
 .forming-comparison a {
@@ -102,6 +100,14 @@
 .wearable-figures a {
   aspect-ratio: auto;
   height: clamp(460px, 54vw, 700px);
+}
+
+@media (min-width: 701px) {
+  .aim-lab-figures > figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--media-gap)) / 2);
+  }
 }
 
 @media (max-width: 700px) {
