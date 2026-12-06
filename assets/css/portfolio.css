@@ -45,14 +45,37 @@
   min-width: 0;
 }
 
-.hero-portrait img {
+.hero-portrait-card {
+  overflow: hidden;
+  padding-bottom: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 92%, #277468, transparent 65%),
+              linear-gradient(150deg, #183d48, #102e32);
+  box-shadow: var(--shadow);
+}
+
+.hero-robotics-cover {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  border-bottom: 1px solid #ffffff45;
+}
+
+.hero-headshot {
+  position: relative;
+  display: block;
+  width: clamp(124px, 16vw, 214px);
+  max-width: 62%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: clamp(-36px, -2.5vw, -20px) auto 0;
+  border: 5px solid white;
+  border-radius: 50%;
   background: white;
-  box-shadow: var(--shadow);
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 12px 32px #071c23a0;
 }
 
 .hero-portrait figcaption {
