@@ -3,9 +3,9 @@
 }
 
 .site-hero h1 {
-  max-width: 14ch;
-  margin: 14px 0 22px;
-  font-size: clamp(2.5rem, 5.75vw, 4.65rem);
+  max-width: none;
+  margin: 12px 0 18px;
+  font-size: clamp(2.45rem, 5.35vw, 4.5rem);
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -30,8 +30,8 @@
 }
 
 .hero-copy {
-  max-width: 50ch;
-  margin-top: 16px;
+  max-width: 53ch;
+  margin-block: 16px 22px;
 }
 
 .hero-portrait {
@@ -40,8 +40,7 @@
 }
 
 .hero-portrait-frame {
-  position: relative;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--amber);
   border-radius: 5px;
@@ -53,7 +52,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 6 / 7;
   object-fit: cover;
   object-position: 50% 50%;
   background: var(--panel);
@@ -64,6 +63,11 @@
   margin-top: 10px;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.hero-portrait figcaption {
+  text-align: center;
+  text-wrap: balance;
 }
 
 .hero-affiliation a {
@@ -466,6 +470,13 @@ h2.section-title {
 
 }
 
+@media (max-width: 760px) {
+  .hero-portrait {
+    width: min(100%, 268px);
+    justify-self: center;
+  }
+}
+
 @media (max-width: 680px) {
   .publication-list li {
     grid-template-columns: minmax(0, 1fr);
@@ -478,10 +489,6 @@ h2.section-title {
 
   .publication-list .publication-meta {
     grid-row: auto;
-  }
-
-  .hero-portrait {
-    width: min(100%, 275px);
   }
 
   .appointment,

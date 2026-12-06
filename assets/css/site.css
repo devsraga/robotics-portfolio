@@ -100,14 +100,15 @@ nav {
 header {
   display: grid;
   align-items: center;
-  padding: clamp(48px, 7vw, 92px) 0;
+  padding-block: clamp(42px, 5.5vw, 76px);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 292px);
   align-items: center;
-  gap: clamp(28px, 6vw, 76px);
+  column-gap: clamp(32px, 7vw, 98px);
+  row-gap: 28px;
 }
 
 .eyebrow {
@@ -540,16 +541,13 @@ footer {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  header {
-    min-height: auto;
-    padding: 44px 0;
-  }
-
+@media (max-width: 680px) {
   .hero-copy {
     font-size: 18px;
   }
