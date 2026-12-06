@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Robotics and AI portfolio of Dr. Dev Kunwar Singh Chauhan, Assistant Professor at Amrita Vishwa Vidyapeetham, Chennai. Explore research, projects, and publications.">
+  <title>Dr. Dev Kunwar Singh Chauhan | Robotics and AI Portfolio</title>
+  <style>
+    :root {
+      --ink: #182027;
+      --muted: #5f6b74;
+      --paper: #f8fafb;
+      --panel: #ffffff;
+      --navy: #10283e;
+      --teal: #126c68;
+      --amber: #d89532;
+      --coral: #c85f4f;
+      --line: rgba(18, 48, 71, 0.16);
+      --shadow: 0 22px 60px rgba(18, 48, 71, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 68px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(18, 108, 104, 0.1);
+      color: var(--teal);
+    }
+
+    header {
+      display: grid;
+      align-items: center;
+      padding: clamp(56px, 9vw, 128px) 0;
+      background:
+        radial-gradient(ellipse at 85% 35%, #d7eeea, transparent 58%),
+        var(--paper);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 18px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      margin: 0 0 28px;
+      color: #39464f;
+      font-size: 20px;
+    }
+
+    .hero-actions,
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 17px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+      box-shadow: 0 14px 26px rgba(18, 48, 71, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.76);
+      border-color: var(--line);
+      color: var(--navy);
+    }
+
+    .btn-light:hover {
+      border-color: rgba(18, 108, 104, 0.42);
+      color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .profile-panel {
+      padding: clamp(24px, 4vw, 36px);
+      border: 1px solid #244960;
+      border-radius: 16px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(135deg, #10283e, #14534f);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-panel .eyebrow {
+      color: #b4eee2;
+    }
+
+    .profile-panel h2 {
+      margin: 16px 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+    }
+
+    .profile-panel p {
+      margin: 0 0 24px;
+      color: #e1efef;
+    }
+
+    .profile-panel a {
+      display: block;
+      padding: 12px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      color: #b4eee2;
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .section-head .eyebrow {
+      justify-content: center;
+    }
+
+    .section-head .eyebrow::before {
+      width: 28px;
+    }
+
+    h2.section-title {
+      margin: 12px 0 12px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .text-panel,
+    .card,
+    .contact-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(18, 48, 71, 0.07);
+    }
+
+    .text-panel {
+      padding: 30px;
+    }
+
+    .text-panel h3,
+    .card h3,
+    .contact-panel h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .text-panel p,
+    .card p,
+    .contact-panel p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .text-panel p:last-child,
+    .card p:last-child,
+    .contact-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .focus-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .focus-list li {
+      display: flex;
+      gap: 12px;
+      color: #33414a;
+    }
+
+    .focus-list li::before {
+      content: "";
+      flex: 0 0 10px;
+      width: 10px;
+      height: 10px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .work-band {
+      background: #e9f0ed;
+      border-top: 1px solid rgba(18, 108, 104, 0.14);
+      border-bottom: 1px solid rgba(18, 108, 104, 0.14);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 22px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(18, 108, 104, 0.16);
+      border-radius: 8px;
+    }
+
+    .timeline-item strong {
+      color: var(--teal);
+      font-size: 14px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .research-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .research-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .publication {
+      padding: 18px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .publication h3 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .publication p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .dense-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .wide-card {
+      grid-column: 1 / -1;
+    }
+
+    .meta {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill-list li {
+      padding: 7px 10px;
+      border: 1px solid rgba(18, 108, 104, 0.2);
+      border-radius: 999px;
+      background: rgba(18, 108, 104, 0.08);
+      color: #23434a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .mini-list strong {
+      color: var(--ink);
+    }
+
+    .education-grid,
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .split-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .publication-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .publication-list li {
+      padding: 18px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .publication-list strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .note-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-left: 4px solid var(--amber);
+      background: rgba(216, 149, 50, 0.12);
+      color: #594831;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .media-card {
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(18, 48, 71, 0.07);
+    }
+
+    .media-body {
+      padding: 20px;
+    }
+
+    .media-body h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .media-body p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .media-body a,
+    .profile-link {
+      color: var(--teal);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .media-body a:hover,
+    .profile-link:hover {
+      color: var(--coral);
+      text-decoration: underline;
+    }
+
+    .contact-section {
+      background: linear-gradient(105deg, #10283e, #14534f);
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-section .eyebrow,
+    .contact-section h2,
+    .contact-section p {
+      color: white;
+    }
+
+    .contact-section .eyebrow::before {
+      background: var(--amber);
+    }
+
+    .contact-section h2 {
+      margin: 12px 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .contact-section p {
+      max-width: 620px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 18px;
+    }
+
+    .contact-panel {
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list a {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .contact-list li:last-child a {
+      border-bottom: 0;
+    }
+
+    .contact-list span {
+      color: var(--teal);
+    }
+
+    footer {
+      padding: 22px 0;
+      background: #101d27;
+      color: rgba(255, 255, 255, 0.76);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .research-layout,
+      .contact-grid,
+      .dense-grid,
+      .split-list {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid,
+      .media-grid,
+      .education-grid,
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .profile-panel {
+        max-width: 520px;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid #bd5509;
+      outline-offset: 4px;
+    }
+
+    .profile-panel :focus-visible,
+    .contact-section > .container > div :focus-visible {
+      outline-color: #ffca75;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 30;
+      padding: 8px 14px;
+      transform: translateY(-160%);
+      background: var(--panel);
+      color: var(--navy);
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    .nav-toggle {
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-links[hidden] {
+      display: none;
+    }
+
+    .media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .publication-status {
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    @media (max-width: 800px) {
+      .nav-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+        padding: 10px 0;
+      }
+
+      .brand {
+        white-space: normal;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+
+      .nav-links a {
+        min-height: 44px;
+      }
+
+      nav:has(.nav-toggle[hidden]) {
+        position: static;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .nav-links a {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        min-height: auto;
+        padding: 44px 0;
+      }
+
+      .hero-copy {
+        font-size: 18px;
+      }
+
+      .cards-grid,
+      .media-grid,
+      .education-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#media">Videos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <header id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Robotics | AI | Mechanical Systems</span>
+          <h1>Dr. Dev Kunwar Singh Chauhan</h1>
+          <p class="hero-copy">
+            Assistant Professor at Amrita Vishwa Vidyapeetham, Chennai. My research combines robotics,
+            machine learning, computer vision, and control to build and evaluate robotic systems.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-light" href="#research">Publications</a>
+            <a class="btn btn-light" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="profile-panel" aria-labelledby="featured-research">
+          <span class="eyebrow">Featured research</span>
+          <h2 id="featured-research">Stewart platform robotics</h2>
+          <p>Six-degree-of-freedom spatial tracking with stereo vision, machine learning, and ROS.</p>
+          <a href="#stewart-platform">Explore the project →</a>
+        </aside>
+      </div>
+    </header>
+
+    <section id="projects" class="work-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Projects</span>
+          <h2 class="section-title">Robotic systems that connect modeling, hardware, sensing, and control.</h2>
+          <p>
+            Research prototypes include manipulators, rovers, exoskeletons, and robots for medical and inspection tasks.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card" id="stewart-platform">
+            <h3>Stewart Platform Spatial Tracking</h3>
+            <p>Developed 3D object tracking using a 6-DOF Stewart parallel robot, stereo vision, ANN/CNN-based controllers, and ROS-based implementation.</p>
+          </article>
+          <article class="card">
+            <h3>Forward Kinematics with Machine Learning</h3>
+            <p>Built PSO and TLBO trained neural network estimators to predict Stewart platform end-effector location from link lengths.</p>
+          </article>
+          <article class="card">
+            <h3>Robotic Manipulation and Rovers</h3>
+            <p>Developed a 4-DOF Kinova-based manipulator, Mars rover prototype with rocker-bogie mechanism, and VR tele-operated robotic manipulator.</p>
+          </article>
+          <article class="card">
+            <h3>Exoskeletons and Human Support</h3>
+            <p>Contributed to lower-limb active exoskeleton rehabilitation work, passive full-body Exo-Frame load grounding, and upper-limb industrial exoskeleton design.</p>
+          </article>
+          <article class="card">
+            <h3>Medical and Inspection Robotics</h3>
+            <p>Worked on robot-assisted incremental metal forming for skull implants and a 50-mm boiler pipe inspection robot for CPRI Bangalore.</p>
+          </article>
+          <article class="card">
+            <h3>Autonomous Mobile Robots</h3>
+            <p>Designed an omnidirectional Mecanum wheel autonomous mobile robot using ROS and embedded robotic hardware.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Research</span>
+          <h2 class="section-title">Publications and manuscripts</h2>
+          <p>
+            The research profile centers on Stewart platform kinematics, machine-learning-based tracking,
+            inverse dynamics control, and experimental validation on real robotic systems.
+          </p>
+          <div class="link-row" style="justify-content: center; margin-top: 22px;">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/devkschauhan/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-light" href="https://scholar.google.com/scholar?q=Dev+Kunwar+Singh+Chauhan" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="btn btn-light" href="https://airoboiitbbs.wixsite.com/aiml" target="_blank" rel="noopener">AIM Lab Website</a>
+          </div>
+        </div>
+
+        <ul class="publication-list">
+          <li><strong>Development of Spatial Path Tracking Algorithm and Controller for a 6-SPS Stewart Parallel Manipulator</strong>Journal of Field Robotics. Published.</li>
+          <li><strong>Forward Kinematics of the Stewart Parallel Manipulator Using Machine Learning</strong>International Journal of Computational Methods. Published.</li>
+          <li><strong>Design of a Computer Vision-Assisted Machine Learning-Based Controller for the Stewart Platform to Track Spatial Objects</strong>Frontiers of Structural and Civil Engineering, Special Issue on Computational Methods Enhanced by Artificial Intelligence. Published.</li>
+          <li><strong>Design of Neural Network-based Adaptive Inverse Dynamics Controller for Motion Control of Stewart Platform</strong>International Journal of Computational Methods. Published with Jishnu A.K. and Prof. Pandu R. Vundavilli.</li>
+          <li><strong>Convolutional Deep Neural Network Tracking of Spatial Objects Using a 6-DOF SPS-type Stewart Platform</strong>Robotica. <span class="publication-status">Listed as under review in the CV.</span></li>
+        </ul>
+
+        <div class="note-box">
+          Conference work includes SOCTA, ISTAM at IIT Bhubaneswar, and All India Seminar papers on Stewart platform control and dual-arm mobile robotic platforms. Best student paper and best paper awards were received for related work.
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">About</span>
+          <h2 class="section-title">A journey shaped by machines that move, learn, see, and assist people.</h2>
+          <p>
+            This portfolio is built from the CV: it presents the arc from mechanical engineering to
+            robotics research, AI-assisted control, laboratory prototyping, teaching, and scholarly service.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="text-panel">
+            <h3>Professional Profile</h3>
+            <p>
+              Dr. Dev Kunwar Singh Chauhan is an Assistant Professor in the Department of Mechanical
+              Sciences at Amrita Vishwa Vidyapeetham, Chennai. His teaching portfolio includes Robot
+              Operating System and Simulation, Mobile Robotics, and Introduction to AI Robotics.
+            </p>
+            <p>
+              His doctoral research at the Artificial Intelligence and Mechatronics Lab, IIT Bhubaneswar,
+              focused on the design of controllers for tracking spatial objects using a Stewart parallel
+              manipulator. The work combined machine learning, stereo vision, inverse dynamics, PID control,
+              and real-time experimentation on a physical 6-DOF platform.
+            </p>
+          </article>
+
+          <article class="text-panel">
+            <h3>Research Identity</h3>
+            <ul class="focus-list">
+              <li>Control systems for serial and parallel manipulators</li>
+              <li>Real-time spatial object tracking with computer vision</li>
+              <li>ROS, Gazebo, embedded hardware, and robotic prototype development</li>
+              <li>Humanoid robots, bio-inspired robotics, exoskeletons, and assistive systems</li>
+              <li>Machine learning for medical diagnostics, cancer detection, and robotic perception</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="work-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Experience</span>
+          <h2 class="section-title">From research lab systems to classroom teaching and funded projects.</h2>
+          <p>
+            The professional path combines academic teaching, PhD research, project execution, and hands-on robotics development.
+          </p>
+        </div>
+
+        <div class="dense-grid">
+          <article class="card">
+            <span class="meta">April 2025 - Present</span>
+            <h3>Assistant Professor</h3>
+            <p>
+              Department of Mechanical Sciences, Amrita Vishwa Vidyapeetham, Chennai.
+            </p>
+            <ul class="mini-list">
+              <li>Teaching ROS and Simulation, Mobile Robotics, and Introduction to AI Robotics.</li>
+              <li>Serving as project coordinator for final-year students.</li>
+              <li>Serving as class advisor for the 2025 first-year batch.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="meta">January 2025 - March 2025</span>
+            <h3>Project Associate, IIT Bhubaneswar</h3>
+            <p>
+              SERB-DST project on titanium alloy based fine-featured cranial implant development using incremental forming and ECM.
+            </p>
+            <ul class="mini-list">
+              <li>Worked on titanium cranial implant development using robot-based incremental forming and ECM processing.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="meta">July 2023 - December 2024</span>
+            <h3>Project Associate, IIT Bhubaneswar</h3>
+            <p>
+              DIPAS-DRDO project on load distribution, joint configuration, and load grounding through human-worn Exo-Frames.
+            </p>
+            <ul class="mini-list">
+              <li>Designed load distribution and transfer mechanisms for passive exoskeletons.</li>
+              <li>Modeled full-body exoskeleton kinematics and dynamics under combat-gear and backpack loading.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="meta">2020 - 2023</span>
+            <h3>Teaching and Research Assistant, IIT Bhubaneswar</h3>
+            <p>
+              Supported robotics, machine tools, manufacturing, material testing, and CAD labs while contributing to AIM Lab research.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="meta">June 2014 - July 2014</span>
+            <h3>Industrial Training, Indian Railways</h3>
+            <p>
+              Trained at Coach Care Centre, Anand Vihar Terminal, North Railway, Delhi, with exposure to railway coach maintenance, repair workflows, and mechanical systems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Education</span>
+          <h2 class="section-title">A mechanical engineering foundation refined into robotics and AI research.</h2>
+        </div>
+
+        <div class="education-grid">
+          <article class="card">
+            <span class="meta">2018 - 2024</span>
+            <h3>PhD in Robotics</h3>
+            <p>IIT Bhubaneswar, Artificial Intelligence and Mechatronics Lab, School of Mechanical Sciences.</p>
+            <p><strong>Thesis:</strong> Design of Controllers for Tracking Spatial Objects using Stewart Parallel Manipulator.</p>
+            <p><strong>Supervisor:</strong> Prof. Pandu Ranga Vundavilli.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta">2016 - 2018</span>
+            <h3>M.Tech in Machine Design</h3>
+            <p>NIT Durgapur, Department of Mechanical Engineering. CGPA: 7.81/10.</p>
+            <p><strong>Thesis:</strong> Analysis of wear rate and temperature rise of piston ring and cylinder liner conjunction.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta">2011 - 2015</span>
+            <h3>B.Tech in Mechanical Engineering</h3>
+            <p>Dr. A. P. J. Abdul Kalam Technical University, Uttar Pradesh, at IEC College of Engineering and Technology, Greater Noida.</p>
+            <p><strong>Project:</strong> Development of 90-degree steering for a mobile vehicle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="work-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Skills</span>
+          <h2 class="section-title">A hands-on stack for robotics research and teaching.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card">
+            <h3>Programming and AI</h3>
+            <p>C++, Python, MATLAB, C#, XML, HTML, CSS, Flask, NumPy, Pandas, Matplotlib, TensorFlow, Keras, OpenCV, ANN, DNN, and CNN.</p>
+          </article>
+          <article class="card">
+            <h3>Robotics and Simulation</h3>
+            <p>ROS, Gazebo, Webots, robot simulation, ROS package development, mobile robotics, serial and parallel manipulator control.</p>
+          </article>
+          <article class="card">
+            <h3>Embedded and Hardware</h3>
+            <p>Raspberry Pi, Jetson Nano, Arduino, ESP boards, Robotis boards, drivers, Dynamixel, Maxon, Kinova, stepper, servo, DC servo, and BLDC control.</p>
+          </article>
+          <article class="card">
+            <h3>Sensing and Vision</h3>
+            <p>Vision, stereo vision, IMU, IR, LiDAR, real-time tracking, sensor integration, and computer-vision-assisted control.</p>
+          </article>
+          <article class="card">
+            <h3>Design and Manufacturing</h3>
+            <p>SolidWorks, Ansys, AutoCAD, FDM 3D printing, machine tools, lathe, milling, CNC, Wire-EDM, assembly, and mechanism prototyping.</p>
+          </article>
+          <article class="card">
+            <h3>Testing and Tools</h3>
+            <p>Git, GitHub, UTM, impact testing, circular beam testing, hardness testing, material testing, and experimental validation.</p>
+          </article>
+        </div>
+
+        <ul class="pill-list" aria-label="Teaching interests">
+          <li>Robotics and automation</li>
+          <li>Soft computing</li>
+          <li>Machine learning</li>
+          <li>Theory of machines</li>
+          <li>Dynamics and control systems</li>
+          <li>Machine design</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="recognition">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Recognition</span>
+          <h2 class="section-title">Awards, service, and academic responsibility.</h2>
+        </div>
+
+        <div class="split-list">
+          <article class="text-panel">
+            <h3>Achievements</h3>
+            <ul class="mini-list">
+              <li>Best student paper award for a hybrid MCIWO-NN forward kinematics estimator for the Stewart platform.</li>
+              <li>Best paper award for a position-based motion controller for an RSS-type Stewart platform parallel manipulator.</li>
+              <li>MHRD fellowship for PhD at IIT Bhubaneswar from 2018 to 2023.</li>
+              <li>MHRD fellowship for M.Tech at NIT Durgapur from 2016 to 2018.</li>
+              <li>98.30 percentile in GATE Mechanical Engineering 2016 with score 663.</li>
+            </ul>
+          </article>
+
+          <article class="text-panel">
+            <h3>Academic Service</h3>
+            <ul class="mini-list">
+              <li>Reviewer for Intelligent Service Robotics, International Journal of Computational Methods, Scientific Reports, Robotica, Vietnam Journal of Science and Technology, and IEEE INDICON 2024.</li>
+              <li>Voluntarily taught a six-month robotics awareness workshop at GD Goenka near IIT Bhubaneswar from July 2024 to January 2025.</li>
+              <li>Supported open-day programs, admission duties, demonstrations for school children, and lab responsibilities at IIT Bhubaneswar.</li>
+            </ul>
+          </article>
+
+          <article class="text-panel">
+            <h3>Certifications and Short Courses</h3>
+            <ul class="mini-list">
+              <li>Supervised Machine Learning: Regression and Classification, Stanford DeepLearning.AI via Coursera, completed December 2024 with 100% grade.</li>
+              <li>Workshop on Advancing the Future of Electric Vehicles and Battery Technologies, IIT Bhubaneswar Research and Entrepreneurship Park and evACAD, December 2024.</li>
+              <li>TEQIP-II short term course on Product Design and Development at NIT Durgapur.</li>
+              <li>TEQIP-II short term course on Advances in Micro System Technologies at NIT Durgapur.</li>
+            </ul>
+          </article>
+
+          <article class="text-panel">
+            <h3>Personal Working Style</h3>
+            <p>
+              The CV shows a researcher who likes building complete systems: mechanical design, simulation,
+              embedded hardware, sensing, learning algorithms, control, physical assembly, testing, and public demonstration.
+            </p>
+            <p>
+              Interests beyond formal work include 3D design, robot simulations, XR development, running,
+              playing guitar, and reading.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="work-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Videos</span>
+          <h2 class="section-title">Project videos and lab documentation from the AIM Lab journey.</h2>
+          <p>
+            During the PhD, the AIM Lab website was created and maintained under professor guidance to
+            document lab projects, research updates, and related public resources.
+          </p>
+        </div>
+
+        <div class="media-grid">
+          <article class="media-card">
+            <div class="media-body">
+              <h3>Stewart Platform Demonstrations</h3>
+              <p>Find videos on spatial object tracking, stereo vision, path tracking, and platform control.</p>
+              <a href="https://www.youtube.com/results?search_query=Dev+Kunwar+Singh+Chauhan+Stewart+platform" target="_blank" rel="noopener">Search Videos</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-body">
+              <h3>Robotics Lab Projects</h3>
+              <p>Explore the lab website for work on rovers, manipulators, Mecanum robots, exoskeletons, and teleoperation.</p>
+              <a href="https://airoboiitbbs.wixsite.com/aiml" target="_blank" rel="noopener">Open AIM Lab Website</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Connect for robotics research, teaching, projects, and collaboration.</h2>
+          <p>
+            Email me about research collaborations, student projects, or teaching.
+          </p>
+        </div>
+
+        <aside class="contact-panel">
+          <h3>Professional Links</h3>
+          <ul class="contact-list">
+            <li><a href="https://www.linkedin.com/in/devkschauhan/" target="_blank" rel="noopener">LinkedIn <span>Open</span></a></li>
+            <li><a href="https://scholar.google.com/scholar?q=Dev+Kunwar+Singh+Chauhan" target="_blank" rel="noopener">Google Scholar <span>Open</span></a></li>
+            <li><a href="https://airoboiitbbs.wixsite.com/aiml" target="_blank" rel="noopener">AIM Lab Website <span>Open</span></a></li>
+            <li><a href="mailto:dkc10@iitbbs.ac.in">IITBBS Email <span>Send</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Copyright 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector("#site-links");
+    const compactNav = window.matchMedia("(max-width: 800px)");
+
+    function setMenuOpen(open) {
+      menuButton.setAttribute("aria-expanded", String(open));
+      navLinks.hidden = compactNav.matches && !open;
+    }
+
+    function updateNavigation() {
+      menuButton.hidden = !compactNav.matches;
+      setMenuOpen(false);
+    }
+
+    menuButton.addEventListener("click", () => {
+      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!compactNav.matches || !link) return;
+
+      const destination = document.getElementById(link.hash.slice(1));
+      setMenuOpen(false);
+      if (destination) {
+        destination.setAttribute("tabindex", "-1");
+        destination.focus({ preventScroll: true });
+      }
+    });
+
+    menuButton.closest("nav").addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    compactNav.addEventListener("change", updateNavigation);
+    updateNavigation();
+  </script>
+</body>
+</html>
