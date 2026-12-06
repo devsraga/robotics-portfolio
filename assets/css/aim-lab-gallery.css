@@ -1,0 +1,66 @@
+.aim-lab-jumps {
+  margin-top: 16px;
+}
+
+.aim-lab-gallery {
+  margin-block: 32px 46px;
+}
+
+.aim-lab-subheading {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.aim-lab-gallery-group {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.aim-lab-gallery-group + .aim-lab-gallery-group {
+  margin-top: 14px;
+}
+
+.aim-lab-gallery-group h4 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.aim-lab-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 16px;
+}
+
+.aim-lab-figures figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.aim-lab-figures a {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eef3f2;
+}
+
+.aim-lab-figures img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.aim-lab-figures figcaption {
+  padding-top: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
