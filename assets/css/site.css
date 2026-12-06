@@ -8,6 +8,8 @@
   --amber: #9c723b;
   --coral: #824c3c;
   --line: #d8dee5;
+  --control-line: #8393a3;
+  --panel-radius: 8px;
   --shadow: 0 16px 42px rgba(21, 40, 63, 0.10);
   --section-tint: #f0f3f6;
   color-scheme: light;
@@ -42,6 +44,7 @@
   --amber: #dfac65;
   --coral: #f0ae99;
   --line: #3a4d60;
+  --control-line: #697f95;
   --shadow: 0 16px 42px rgba(0, 0, 0, 0.3);
   --section-tint: #15212d;
   --nav-background: rgba(16, 24, 32, 0.97);
@@ -135,13 +138,14 @@ nav {
   padding: 8px 11px;
   border-radius: 6px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
-  transition: 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
   background: var(--section-tint);
   color: var(--teal);
 }
@@ -280,7 +284,7 @@ h2.section-title {
 .contact-panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--panel-radius);
 }
 
 .text-panel {
@@ -412,7 +416,7 @@ h2.section-title {
   overflow: hidden;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--panel-radius);
 }
 
 .media-body {
@@ -560,13 +564,14 @@ footer {
 }
 
 .nav-toggle {
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--control-line);
   border-radius: 6px;
   background: var(--panel);
   color: var(--navy);
   font: inherit;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
