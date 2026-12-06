@@ -1,6 +1,6 @@
 const menuButton = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector("#site-links");
-const compactNav = window.matchMedia("(max-width: 960px)");
+const compactNav = window.matchMedia("(max-width: 1150px)");
 
 function setMenuOpen(open) {
   menuButton.setAttribute("aria-expanded", String(open));

@@ -1,5 +1,5 @@
 .site-hero {
-  background: linear-gradient(105deg, var(--paper) 38%, #e8edf3);
+  background: linear-gradient(105deg, var(--paper) 38%, var(--hero-tint));
 }
 
 .hero-grid {
@@ -33,9 +33,9 @@
   max-width: 100%;
   margin: 0;
   padding: 7px 13px;
-  border: 1px solid #c8d6e2;
+  border: 1px solid var(--discipline-border);
   border-radius: 5px;
-  background: #edf3f8;
+  background: var(--discipline-background);
   color: var(--navy);
   font-size: 1rem;
   font-weight: 700;
@@ -240,13 +240,23 @@ h2.section-title {
   font-weight: 650;
 }
 
-.publication-controls select {
+.publication-controls select,
+.theme-select {
   min-height: 44px;
   max-width: 100%;
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
+  background: var(--panel);
+}
+
+.theme-select {
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding-inline: 8px;
+  cursor: pointer;
 }
 
 .publication-controls p {
@@ -484,24 +494,29 @@ h2.section-title {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: white;
+  color: var(--band-text);
   text-underline-offset: 4px;
 }
 
 .footer-inner :focus-visible {
-  outline-color: #ffca75;
+  outline-color: var(--band-focus);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1150px) {
   .nav-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 6px 12px;
     padding: 10px 0;
   }
 
   .brand {
     white-space: normal;
+  }
+
+  .theme-select {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .nav-links {
