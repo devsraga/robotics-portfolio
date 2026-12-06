@@ -14,18 +14,24 @@
   display: block;
 }
 
-.hero-role,
-.hero-affiliation,
-.hero-qualification {
-  margin: 0;
+.hero-discipline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 2px;
+  padding: 7px 13px;
+  border: 1px solid #c8d6e2;
+  border-radius: 5px;
+  background: #edf3f8;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
 }
 
+.hero-role,
 .hero-affiliation {
-  padding-inline-start: 12px;
-  border-inline-start: 2px solid var(--amber);
-  color: var(--teal);
-  font-size: 0.95rem;
-  font-weight: 650;
+  margin: 0;
 }
 
 .hero-role {
@@ -33,14 +39,9 @@
   font-weight: 750;
 }
 
-.hero-qualification {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.hero-qualification a:hover {
+.hero-affiliation {
   color: var(--teal);
+  font-weight: 650;
 }
 
 .hero-copy {
@@ -84,8 +85,7 @@
   text-wrap: balance;
 }
 
-.hero-affiliation a,
-.hero-qualification a {
+.hero-affiliation a {
   text-underline-offset: 3px;
 }
 
