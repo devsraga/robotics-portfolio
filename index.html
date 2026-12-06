@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <link rel="stylesheet" href="assets/css/video-previews.css">
-  <link rel="stylesheet" href="assets/css/aim-lab-gallery.css">
+  <link rel="stylesheet" href="assets/css/aim-lab-gallery.css?v=2">
   <script src="assets/js/navigation.js" defer></script>
   <script src="assets/js/publications.js" defer></script>
   <script src="assets/js/video-previews.js" defer></script>
@@ -524,14 +524,30 @@
               </figure>
             </div>
           </div>
-          <div class="aim-lab-gallery-group">
+          <div class="aim-lab-gallery-group" id="incremental-forming">
             <h4>Incremental forming</h4>
-            <div class="aim-lab-figures">
+            <p class="forming-intro">Compare the predicted shape of the sheet with the workpiece produced on the Stewart platform.</p>
+            <div class="aim-lab-figures forming-comparison">
               <figure>
-                <a href="assets/aim-lab/forming-test-rig.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Stewart platform incremental-forming test rig">
-                  <img src="assets/aim-lab/forming-test-rig.jpg" width="472" height="354" alt="Stewart platform incremental-forming test rig" loading="lazy" decoding="async">
+                <a href="assets/aim-lab/forming-simulation-profile.png" target="_blank" rel="noopener" aria-label="Open full-size image: Side profile of the simulated sheet deformation">
+                  <img src="assets/aim-lab/forming-simulation-profile.png" width="865" height="198" alt="Side profile of the simulated sheet deformation" loading="lazy" decoding="async">
                 </a>
-                <figcaption>Stewart platform incremental-forming test rig</figcaption>
+                <figcaption><strong>Simulated profile</strong>Predicted sheet deformation in side view.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/aim-lab/forming-sheet-profile.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of a physically formed sheet">
+                  <img src="assets/aim-lab/forming-sheet-profile.jpg" width="865" height="147" alt="Side view of a physically formed sheet" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>Formed workpiece</strong>Side-view photograph of the sheet after forming.</figcaption>
+              </figure>
+            </div>
+            <h5 class="forming-support-title">Simulation and test setup</h5>
+            <div class="aim-lab-figures forming-support">
+              <figure>
+                <a href="assets/aim-lab/forming-simulation-mesh.png" target="_blank" rel="noopener" aria-label="Open full-size image: Finite-element mesh of the sheet">
+                  <img src="assets/aim-lab/forming-simulation-mesh.png" width="366" height="299" alt="Finite-element mesh of the sheet" loading="lazy" decoding="async">
+                </a>
+                <figcaption>Finite-element mesh of the sheet</figcaption>
               </figure>
               <figure>
                 <a href="assets/aim-lab/forming-simulation-contour.png" target="_blank" rel="noopener" aria-label="Open full-size image: Color contour plot of the formed sheet in simulation">
@@ -540,22 +556,10 @@
                 <figcaption>Color contour plot of the formed sheet in simulation</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/forming-simulation-mesh.png" target="_blank" rel="noopener" aria-label="Open full-size image: Finite-element mesh of the sheet">
-                  <img src="assets/aim-lab/forming-simulation-mesh.png" width="366" height="299" alt="Finite-element mesh of the sheet" loading="lazy" decoding="async">
+                <a href="assets/aim-lab/forming-test-rig.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Stewart platform incremental-forming test rig">
+                  <img src="assets/aim-lab/forming-test-rig.jpg" width="472" height="354" alt="Stewart platform incremental-forming test rig" loading="lazy" decoding="async">
                 </a>
-                <figcaption>Finite-element mesh of the sheet</figcaption>
-              </figure>
-              <figure>
-                <a href="assets/aim-lab/forming-simulation-profile.png" target="_blank" rel="noopener" aria-label="Open full-size image: Side profile of the simulated sheet deformation">
-                  <img src="assets/aim-lab/forming-simulation-profile.png" width="865" height="198" alt="Side profile of the simulated sheet deformation" loading="lazy" decoding="async">
-                </a>
-                <figcaption>Side profile of the simulated sheet deformation</figcaption>
-              </figure>
-              <figure>
-                <a href="assets/aim-lab/forming-sheet-profile.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of a physically formed sheet">
-                  <img src="assets/aim-lab/forming-sheet-profile.jpg" width="865" height="147" alt="Side view of a physically formed sheet" loading="lazy" decoding="async">
-                </a>
-                <figcaption>Side view of a physically formed sheet</figcaption>
+                <figcaption>Stewart platform incremental-forming test rig</figcaption>
               </figure>
             </div>
           </div>

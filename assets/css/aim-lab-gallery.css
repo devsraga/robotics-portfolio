@@ -64,3 +64,46 @@
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+.forming-intro {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.aim-lab-figures.forming-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.forming-comparison figure {
+  padding: clamp(8px, 1.2vw, 14px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f4f8f6;
+}
+
+.forming-comparison a {
+  aspect-ratio: 4 / 1;
+}
+
+.forming-comparison figcaption strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.forming-support-title {
+  margin: 22px 0 10px;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.forming-support {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+@media (max-width: 700px) {
+  .aim-lab-figures.forming-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
