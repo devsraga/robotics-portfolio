@@ -2,10 +2,23 @@
   background: linear-gradient(105deg, var(--paper) 38%, #e8edf3);
 }
 
+.hero-grid {
+  --hero-name-size: clamp(2.45rem, 5.35vw, 4.5rem);
+  grid-template-areas:
+    "discipline ."
+    "intro portrait";
+  align-items: start;
+  row-gap: 16px;
+}
+
+.hero-intro {
+  grid-area: intro;
+}
+
 .site-hero h1 {
   max-width: none;
-  margin: 12px 0 18px;
-  font-size: clamp(2.45rem, 5.35vw, 4.5rem);
+  margin: 0 0 18px;
+  font-size: var(--hero-name-size);
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -15,9 +28,10 @@
 }
 
 .hero-discipline {
-  display: inline-block;
+  grid-area: discipline;
+  justify-self: start;
   max-width: 100%;
-  margin: 0 0 2px;
+  margin: 0;
   padding: 7px 13px;
   border: 1px solid #c8d6e2;
   border-radius: 5px;
@@ -30,7 +44,8 @@
 }
 
 .hero-role,
-.hero-affiliation {
+.hero-affiliation,
+.hero-qualification {
   margin: 0;
 }
 
@@ -44,14 +59,32 @@
   font-weight: 650;
 }
 
+.hero-qualification {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .hero-copy {
   max-width: 53ch;
   margin-block: 16px 22px;
 }
 
 .hero-portrait {
-  margin: 0;
+  grid-area: portrait;
+  /* Align to the capitals in browsers without font-metric trimming. */
+  margin: calc(var(--hero-name-size) * 0.17) 0 0;
   min-width: 0;
+}
+
+@supports (text-box: trim-start cap alphabetic) {
+  .site-hero h1 {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .hero-portrait {
+    margin-top: 0;
+  }
 }
 
 .hero-portrait-frame {
@@ -85,7 +118,8 @@
   text-wrap: balance;
 }
 
-.hero-affiliation a {
+.hero-affiliation a,
+.hero-qualification a {
   text-underline-offset: 3px;
 }
 
@@ -486,8 +520,13 @@ h2.section-title {
 }
 
 @media (max-width: 760px) {
+  .hero-grid {
+    grid-template-areas: "discipline" "intro" "portrait";
+  }
+
   .hero-portrait {
     width: min(100%, 268px);
+    margin-top: 12px;
     justify-self: center;
   }
 }
