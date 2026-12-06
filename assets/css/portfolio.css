@@ -306,6 +306,63 @@ h2.section-title {
   font-size: 0.95rem;
 }
 
+.contact-emails {
+  margin: 0 0 16px;
+}
+
+.contact-emails > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-emails dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.contact-emails dd {
+  margin: 2px 0 0;
+}
+
+.contact-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.contact-share img {
+  display: block;
+  width: min(100%, 248px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  image-rendering: pixelated;
+}
+
+.contact-share > div {
+  flex: 1 1 175px;
+}
+
+.contact-share h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.contact-section .contact-share p {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.contact-share a {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
 /* Location is shown with an underline so it remains clear without color. */
 .nav-links a[aria-current="location"],
 .section-index a[aria-current="location"] {
