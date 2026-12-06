@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Robotics and AI portfolio of Dr. Dev Kunwar Singh Chauhan, Assistant Professor at Amrita Vishwa Vidyapeetham, Chennai. Explore research, projects, and publications.">
   <title>Dr. Dev Kunwar Singh Chauhan | Robotics and AI Portfolio</title>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=2">
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=3">
   <link rel="stylesheet" href="assets/css/video-previews.css">
   <link rel="stylesheet" href="assets/css/aim-lab-gallery.css?v=3">
   <script src="assets/js/navigation.js" defer></script>
@@ -20,11 +20,11 @@
       <a class="brand" href="#home">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
       <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
       <ul class="nav-links" id="site-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#research">Research</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#profiles">Profiles</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -38,7 +38,7 @@
           <span class="eyebrow">Robotics · AI · Control</span>
           <h1>Dr. Dev Kunwar <span>Singh Chauhan</span></h1>
           <p class="hero-role">Assistant Professor of Mechanical Engineering</p>
-          <p class="hero-affiliation">Amrita Vishwa Vidyapeetham, Chennai</p>
+          <p class="hero-affiliation"><a href="https://www.amrita.edu/faculty/c-devsingh/" target="_blank" rel="noopener">Amrita Vishwa Vidyapeetham</a>, Chennai</p>
           <p class="hero-copy">I develop and experimentally evaluate robotic systems for spatial tracking, human assistance, and intelligent automation.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#research">Explore my research</a>
@@ -46,10 +46,8 @@
           </div>
         </div>
         <figure class="hero-portrait">
-          <div class="hero-portrait-card">
-            <img class="hero-robotics-cover" src="assets/robotics-cover.jpg" width="1400" height="350"
-                 alt="Robotic arm prototype, stress analysis, and CAD model">
-            <img class="hero-headshot" src="assets/faculty-portrait.jpg" width="1000" height="667"
+          <div class="hero-portrait-frame">
+            <img src="assets/faculty-portrait.jpg" width="1000" height="667"
                  alt="Dr. Dev Kunwar Singh Chauhan">
           </div>
           <figcaption>Faculty portrait courtesy of <a href="https://www.amrita.edu/faculty/c-devsingh/" target="_blank" rel="noopener">Amrita Vishwa Vidyapeetham</a></figcaption>
@@ -62,45 +60,44 @@
         <a href="#education">Education</a>
         <a href="#skills">Technical skills</a>
         <a href="#recognition">Awards &amp; service</a>
-        <a href="#aim-lab">AIM Lab videos</a>
+        <a href="#aim-lab">AIM Lab gallery &amp; videos</a>
         <a href="#media">Talks &amp; workshops</a>
       </div>
     </nav>
 
-    <section id="projects" class="work-band">
+    <section id="about">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Projects</span>
-          <h2 class="section-title">Robotics projects</h2>
-          <p>
-            Research prototypes include manipulators, rovers, exoskeletons, and robots for medical and inspection tasks. <a href="#aim-lab-gallery">Explore the AIM Lab design gallery</a>.
-          </p>
+          <h2 class="section-title">Academic profile</h2>
         </div>
 
-        <div class="cards-grid">
-          <article class="card" id="stewart-platform">
-            <h3>Stewart Platform Spatial Tracking</h3>
-            <p>Developed 3D object tracking using a 6-DOF Stewart parallel robot, stereo vision, ANN/CNN-based controllers, and ROS-based implementation.</p>
+        <div class="about-grid">
+          <article class="text-panel">
+            <h3>Professional Profile</h3>
+            <p>
+              Dr. Dev Kunwar Singh Chauhan is an Assistant Professor in the Department of Mechanical
+              Engineering at Amrita Vishwa Vidyapeetham, Chennai. His teaching portfolio includes Robot
+              Operating System and Simulation, Mobile Robotics, and Introduction to AI Robotics.
+            </p>
+            <p>
+              His doctoral research at the Artificial Intelligence and Mechatronics Lab, IIT Bhubaneswar,
+              focused on the design of controllers for tracking spatial objects using a Stewart parallel
+              manipulator. The work combined machine learning, stereo vision, inverse dynamics, PID control,
+              and real-time experimentation on a physical 6-DOF platform.
+            </p>
           </article>
-          <article class="card">
-            <h3>Forward Kinematics with Machine Learning</h3>
-            <p>Built PSO and TLBO trained neural network estimators to predict Stewart platform end-effector location from link lengths.</p>
-          </article>
-          <article class="card">
-            <h3>Robotic Manipulation and Rovers</h3>
-            <p>Developed a 4-DOF Kinova-based manipulator, Mars rover prototype with rocker-bogie mechanism, and VR tele-operated robotic manipulator.</p>
-          </article>
-          <article class="card">
-            <h3>Exoskeletons and Human Support</h3>
-            <p>Contributed to lower-limb active exoskeleton rehabilitation work, passive full-body Exo-Frame load grounding, and upper-limb industrial exoskeleton design.</p>
-          </article>
-          <article class="card">
-            <h3>Medical and Inspection Robotics</h3>
-            <p>Worked on robot-assisted incremental metal forming for skull implants and a 50-mm boiler pipe inspection robot for CPRI Bangalore.</p>
-          </article>
-          <article class="card">
-            <h3>Autonomous Mobile Robots</h3>
-            <p>Designed an omnidirectional Mecanum wheel autonomous mobile robot using ROS and embedded robotic hardware.</p>
+
+          <article class="text-panel">
+            <h3>Research Interests</h3>
+            <ul class="focus-list">
+              <li>Control systems for serial and parallel manipulators</li>
+              <li>Real-time spatial object tracking with computer vision</li>
+              <li>ROS, Gazebo, embedded hardware, and robotic prototype development</li>
+              <li>Humanoid robots, bio-inspired robotics, exoskeletons, and assistive systems</li>
+              <li>Machine learning, soft computing, and machine design</li>
+              <li>XR (VR, AR, and MR), physical AI, and mobile robotics</li>
+              <li>Machine learning for medical diagnostics, cancer detection, and robotic perception</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -186,40 +183,40 @@
       </div>
     </section>
 
-    <section id="about">
+    <section id="projects" class="work-band">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">About</span>
-          <h2 class="section-title">About me</h2>
+          <span class="eyebrow">Projects</span>
+          <h2 class="section-title">Robotics projects</h2>
+          <p>
+            Research prototypes include manipulators, rovers, exoskeletons, and robots for medical and inspection tasks. <a href="#aim-lab-gallery">Explore the AIM Lab design gallery</a>.
+          </p>
         </div>
 
-        <div class="about-grid">
-          <article class="text-panel">
-            <h3>Professional Profile</h3>
-            <p>
-              Dr. Dev Kunwar Singh Chauhan is an Assistant Professor in the Department of Mechanical
-              Engineering at Amrita Vishwa Vidyapeetham, Chennai. His teaching portfolio includes Robot
-              Operating System and Simulation, Mobile Robotics, and Introduction to AI Robotics.
-            </p>
-            <p>
-              His doctoral research at the Artificial Intelligence and Mechatronics Lab, IIT Bhubaneswar,
-              focused on the design of controllers for tracking spatial objects using a Stewart parallel
-              manipulator. The work combined machine learning, stereo vision, inverse dynamics, PID control,
-              and real-time experimentation on a physical 6-DOF platform.
-            </p>
+        <div class="cards-grid">
+          <article class="card" id="stewart-platform">
+            <h3>Stewart Platform Spatial Tracking</h3>
+            <p>Developed 3D object tracking using a 6-DOF Stewart parallel robot, stereo vision, ANN/CNN-based controllers, and ROS-based implementation.</p>
           </article>
-
-          <article class="text-panel">
-            <h3>Research Interests</h3>
-            <ul class="focus-list">
-              <li>Control systems for serial and parallel manipulators</li>
-              <li>Real-time spatial object tracking with computer vision</li>
-              <li>ROS, Gazebo, embedded hardware, and robotic prototype development</li>
-              <li>Humanoid robots, bio-inspired robotics, exoskeletons, and assistive systems</li>
-              <li>Machine learning, soft computing, and machine design</li>
-              <li>XR (VR, AR, and MR), physical AI, and mobile robotics</li>
-              <li>Machine learning for medical diagnostics, cancer detection, and robotic perception</li>
-            </ul>
+          <article class="card">
+            <h3>Forward Kinematics with Machine Learning</h3>
+            <p>Built PSO and TLBO trained neural network estimators to predict Stewart platform end-effector location from link lengths.</p>
+          </article>
+          <article class="card">
+            <h3>Robotic Manipulation and Rovers</h3>
+            <p>Developed a 4-DOF Kinova-based manipulator, Mars rover prototype with rocker-bogie mechanism, and VR tele-operated robotic manipulator.</p>
+          </article>
+          <article class="card">
+            <h3>Exoskeletons and Human Support</h3>
+            <p>Contributed to lower-limb active exoskeleton rehabilitation work, passive full-body Exo-Frame load grounding, and upper-limb industrial exoskeleton design.</p>
+          </article>
+          <article class="card">
+            <h3>Medical and Inspection Robotics</h3>
+            <p>Worked on robot-assisted incremental metal forming for skull implants and a 50-mm boiler pipe inspection robot for CPRI Bangalore.</p>
+          </article>
+          <article class="card">
+            <h3>Autonomous Mobile Robots</h3>
+            <p>Designed an omnidirectional Mecanum wheel autonomous mobile robot using ROS and embedded robotic hardware.</p>
           </article>
         </div>
       </div>
@@ -235,57 +232,67 @@
           </p>
         </div>
 
-        <div class="dense-grid">
-          <article class="card">
+        <div class="appointment-list">
+          <article class="appointment">
             <span class="meta">April 2025 - Present</span>
-            <h3>Assistant Professor</h3>
-            <p>
-              Department of Mechanical Engineering, Amrita Vishwa Vidyapeetham, Chennai.
-            </p>
-            <ul class="mini-list">
-              <li>Teaching ROS and Simulation, Mobile Robotics, and Introduction to AI Robotics.</li>
-              <li>Serving as project coordinator for final-year students.</li>
-              <li>Serving as class advisor for the 2025 first-year batch.</li>
-            </ul>
+            <div>
+              <h3>Assistant Professor</h3>
+              <p>
+                Department of Mechanical Engineering, Amrita Vishwa Vidyapeetham, Chennai.
+              </p>
+              <ul class="mini-list">
+                <li>Teaching ROS and Simulation, Mobile Robotics, and Introduction to AI Robotics.</li>
+                <li>Serving as project coordinator for final-year students.</li>
+                <li>Serving as class advisor for the 2025 first-year batch.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="card">
+          <article class="appointment">
             <span class="meta">January 2025 - March 2025</span>
-            <h3>Project Associate, IIT Bhubaneswar</h3>
-            <p>
-              SERB-DST project on titanium alloy based fine-featured cranial implant development using incremental forming and ECM.
-            </p>
-            <ul class="mini-list">
-              <li>Worked on titanium cranial implant development using robot-based incremental forming and ECM processing.</li>
-            </ul>
+            <div>
+              <h3>Project Associate, IIT Bhubaneswar</h3>
+              <p>
+                SERB-DST project on titanium alloy based fine-featured cranial implant development using incremental forming and ECM.
+              </p>
+              <ul class="mini-list">
+                <li>Worked on titanium cranial implant development using robot-based incremental forming and ECM processing.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="card">
+          <article class="appointment">
             <span class="meta">July 2023 - December 2024</span>
-            <h3>Project Associate, IIT Bhubaneswar</h3>
-            <p>
-              DIPAS-DRDO project on load distribution, joint configuration, and load grounding through human-worn Exo-Frames.
-            </p>
-            <ul class="mini-list">
-              <li>Designed load distribution and transfer mechanisms for passive exoskeletons.</li>
-              <li>Modeled full-body exoskeleton kinematics and dynamics under combat-gear and backpack loading.</li>
-            </ul>
+            <div>
+              <h3>Project Associate, IIT Bhubaneswar</h3>
+              <p>
+                DIPAS-DRDO project on load distribution, joint configuration, and load grounding through human-worn Exo-Frames.
+              </p>
+              <ul class="mini-list">
+                <li>Designed load distribution and transfer mechanisms for passive exoskeletons.</li>
+                <li>Modeled full-body exoskeleton kinematics and dynamics under combat-gear and backpack loading.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="card">
+          <article class="appointment">
             <span class="meta">2020 - 2023</span>
-            <h3>Teaching and Research Assistant, IIT Bhubaneswar</h3>
-            <p>
-              Supported robotics, machine tools, manufacturing, material testing, and CAD labs while contributing to AIM Lab research.
-            </p>
+            <div>
+              <h3>Teaching and Research Assistant, IIT Bhubaneswar</h3>
+              <p>
+                Supported robotics, machine tools, manufacturing, material testing, and CAD labs while contributing to AIM Lab research.
+              </p>
+            </div>
           </article>
 
-          <article class="card">
+          <article class="appointment">
             <span class="meta">June 2014 - July 2014</span>
-            <h3>Industrial Training, Indian Railways</h3>
-            <p>
-              Trained at Coach Care Centre, Anand Vihar Terminal, North Railway, Delhi, with exposure to railway coach maintenance, repair workflows, and mechanical systems.
-            </p>
+            <div>
+              <h3>Industrial Training, Indian Railways</h3>
+              <p>
+                Trained at Coach Care Centre, Anand Vihar Terminal, North Railway, Delhi, with exposure to railway coach maintenance, repair workflows, and mechanical systems.
+              </p>
+            </div>
           </article>
         </div>
       </div>
@@ -355,7 +362,6 @@
     <section id="skills" class="work-band">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Skills</span>
           <h2 class="section-title">Technical skills</h2>
         </div>
 
@@ -456,6 +462,11 @@
             <a class="btn btn-light" href="#aim-lab-demos">Watch the demonstrations</a>
           </div>
         </div>
+        <figure class="aim-lab-cover">
+          <img src="assets/robotics-cover.jpg" width="1400" height="350" loading="lazy" decoding="async"
+               alt="Robotic arm prototype, finite-element stress analysis, and CAD model">
+          <figcaption>Robotic arm prototyping, analysis, and CAD at IIT Bhubaneswar.</figcaption>
+        </figure>
         <div class="aim-lab-gallery" id="aim-lab-gallery" aria-labelledby="aim-lab-gallery-title">
           <h3 class="aim-lab-subheading" id="aim-lab-gallery-title">Design and prototype gallery</h3>
           <div class="aim-lab-gallery-group">
@@ -788,7 +799,7 @@
       <div class="container contact-grid">
         <div>
           <span class="eyebrow">Contact</span>
-          <h2>Let’s collaborate</h2>
+          <h2>Research and teaching enquiries</h2>
           <p>Email me about robotics research, student projects, or teaching.</p>
         </div>
         <aside class="contact-panel">

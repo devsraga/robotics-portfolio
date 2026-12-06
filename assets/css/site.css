@@ -1,14 +1,16 @@
 :root {
-  --ink: #182027;
-  --muted: #5f6b74;
-  --paper: #f8fafb;
+  --ink: #1e2b38;
+  --muted: #4b5968;
+  --paper: #fbfaf7;
   --panel: #ffffff;
-  --navy: #10283e;
-  --teal: #126c68;
-  --amber: #d89532;
-  --coral: #c85f4f;
-  --line: rgba(18, 48, 71, 0.16);
-  --shadow: 0 22px 60px rgba(18, 48, 71, 0.12);
+  --navy: #15283f;
+  --teal: #254f72;
+  --amber: #9c723b;
+  --coral: #824c3c;
+  --line: #d8dee5;
+  --shadow: 0 16px 42px rgba(21, 40, 63, 0.10);
+  --section-tint: #f0f3f6;
+  --serif: Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -41,7 +43,7 @@ nav {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(251, 250, 247, 0.97);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
@@ -51,18 +53,20 @@ nav {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  min-height: 68px;
+  min-height: 72px;
 }
 
 .brand {
   color: var(--navy);
-  font-weight: 800;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand span {
-  color: var(--teal);
+  color: inherit;
 }
 
 .nav-links {
@@ -89,24 +93,21 @@ nav {
 }
 
 .nav-links a:hover {
-  background: rgba(18, 108, 104, 0.1);
+  background: var(--section-tint);
   color: var(--teal);
 }
 
 header {
   display: grid;
   align-items: center;
-  padding: clamp(56px, 9vw, 128px) 0;
-  background:
-    radial-gradient(ellipse at 85% 35%, #d7eeea, transparent 58%),
-    var(--paper);
+  padding: clamp(48px, 7vw, 92px) 0;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr);
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
   align-items: center;
-  gap: 36px;
+  gap: clamp(28px, 6vw, 76px);
 }
 
 .eyebrow {
@@ -115,16 +116,15 @@ header {
   gap: 10px;
   color: var(--teal);
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
+  font-weight: 750;
+  letter-spacing: 1.25px;
   text-transform: uppercase;
 }
 
 .eyebrow::before {
   content: "";
-  width: 38px;
-  height: 3px;
-  border-radius: 999px;
+  width: 24px;
+  height: 2px;
   background: var(--amber);
 }
 
@@ -141,8 +141,8 @@ h1 {
 .hero-copy {
   max-width: 700px;
   margin: 0 0 28px;
-  color: #39464f;
-  font-size: 20px;
+  color: var(--muted);
+  font-size: 1.12rem;
 }
 
 .hero-actions,
@@ -159,21 +159,19 @@ h1 {
   min-height: 44px;
   padding: 11px 17px;
   border: 1px solid transparent;
-  border-radius: 6px;
-  font-weight: 800;
+  border-radius: 4px;
+  font-weight: 700;
   text-decoration: none;
-  transition: 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary {
   background: var(--navy);
   color: white;
-  box-shadow: 0 14px 26px rgba(18, 48, 71, 0.18);
 }
 
 .btn-primary:hover {
   background: var(--teal);
-  transform: translateY(-2px);
 }
 
 .btn-light {
@@ -183,13 +181,12 @@ h1 {
 }
 
 .btn-light:hover {
-  border-color: rgba(18, 108, 104, 0.42);
+  border-color: var(--teal);
   color: var(--teal);
-  transform: translateY(-2px);
 }
 
 section {
-  padding: 72px 0;
+  padding: clamp(46px, 6vw, 76px) 0;
 }
 
 .section-head {
@@ -233,8 +230,7 @@ h2.section-title {
 .contact-panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 12px 34px rgba(18, 48, 71, 0.07);
+  border-radius: 5px;
 }
 
 .text-panel {
@@ -298,15 +294,8 @@ h2.section-title {
 }
 
 .work-band {
-  background: #e9f0ed;
-  border-top: 1px solid rgba(18, 108, 104, 0.14);
-  border-bottom: 1px solid rgba(18, 108, 104, 0.14);
-}
-
-.dense-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  background: var(--section-tint);
+  border-block: 1px solid var(--line);
 }
 
 .meta {
@@ -373,8 +362,7 @@ h2.section-title {
   overflow: hidden;
   background: white;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 12px 34px rgba(18, 48, 71, 0.07);
+  border-radius: 5px;
 }
 
 .media-body {
@@ -406,7 +394,7 @@ h2.section-title {
 }
 
 .contact-section {
-  background: linear-gradient(105deg, #10283e, #14534f);
+  background: var(--navy);
   color: white;
 }
 
@@ -475,17 +463,15 @@ h2.section-title {
 
 footer {
   padding: 22px 0;
-  background: #101d27;
+  background: #101f30;
   color: rgba(255, 255, 255, 0.76);
   text-align: center;
   font-size: 14px;
 }
 
 @media (max-width: 900px) {
-  .hero-grid,
   .about-grid,
   .contact-grid,
-  .dense-grid,
   .split-list {
     grid-template-columns: 1fr;
   }
@@ -555,6 +541,10 @@ footer {
 }
 
 @media (max-width: 680px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   header {
     min-height: auto;
     padding: 44px 0;
