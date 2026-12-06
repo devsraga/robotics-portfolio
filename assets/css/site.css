@@ -5,6 +5,11 @@
   --panel: #ffffff;
   --navy: #15283f;
   --teal: #254f72;
+  --jade: #216454;
+  --jade-tint: #e6f1eb;
+  --plum: #694e79;
+  --plum-tint: #f3eef6;
+  --warm-tint: #f4efe7;
   --amber: #9c723b;
   --coral: #824c3c;
   --line: #d8dee5;
@@ -24,6 +29,7 @@
   --pill-border: rgba(18, 108, 104, 0.2);
   --pill-text: #23434a;
   --contact-background: #15283f;
+  --contact-tint: #1b444b;
   --band-text: #ffffff;
   --contact-copy: rgba(255, 255, 255, 0.84);
   --footer-background: #101f30;
@@ -41,6 +47,11 @@
   --panel: #1b2836;
   --navy: #f0f5fb;
   --teal: #9bccf4;
+  --jade: #98d4bc;
+  --jade-tint: #172e2b;
+  --plum: #d7b9e6;
+  --plum-tint: #282234;
+  --warm-tint: #2a241f;
   --amber: #dfac65;
   --coral: #f0ae99;
   --line: #3a4d60;
@@ -58,6 +69,7 @@
   --pill-border: #42606b;
   --pill-text: #c2e4e8;
   --contact-background: #131f2b;
+  --contact-tint: #163339;
   --band-text: #f0f5fb;
   --contact-copy: #afbecd;
   --footer-background: #0b121a;
@@ -168,7 +180,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--teal);
+  color: var(--section-accent, var(--teal));
   font-size: 13px;
   font-weight: 750;
   letter-spacing: 1.25px;
@@ -179,7 +191,7 @@ header {
   content: "";
   width: 24px;
   height: 2px;
-  background: var(--amber);
+  background: var(--section-accent, var(--amber));
 }
 
 h1 {
@@ -448,7 +460,7 @@ h2.section-title {
 }
 
 .contact-section {
-  background: var(--contact-background);
+  background: linear-gradient(115deg, var(--contact-background) 32%, var(--contact-tint));
   color: var(--band-text);
 }
 
