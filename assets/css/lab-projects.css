@@ -50,6 +50,23 @@
   margin-top: 14px;
 }
 
+.lab-heading .project-hero-grid {
+  align-items: center;
+}
+
+.project-hero-grid .lab-rig-image a {
+  overflow: hidden;
+  background: #fff;
+}
+
+.lab-rig-image img {
+  transform: scale(1.25);
+}
+
+.lab-rig-image figcaption {
+  text-align: center;
+}
+
 .lab-steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
