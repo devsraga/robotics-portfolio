@@ -17,12 +17,12 @@
   <link rel="stylesheet" href="../../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
   <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
-  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=4">
   <script src="../../assets/js/navigation.js?v=3" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
   <script src="replay.js?v=1" defer></script>
 </head>
-<body>
+<body class="vertical-balance-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav aria-label="Main navigation">
     <div class="container nav-inner">
@@ -67,9 +67,9 @@
     </header>
     <nav class="section-index" aria-label="Experiment sections">
       <div class="container">
+        <a href="#replay">Simulation replay</a>
         <a href="#setup">Run the simulation</a>
         <a href="#control">How it works</a>
-        <a href="#replay">Simulation replay</a>
         <a href="#results">Results and data</a>
         <a href="#exercises">Student exercises</a>
         <a href="#files">Project files</a>
@@ -133,8 +133,8 @@
           </article>
         </div>
         <figure class="lab-figure">
-          <a href="media/controller-loop.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the controller loop diagram">
-            <img src="media/controller-loop.png" width="1430" height="430" alt="The controller reads both joints, computes a slider command, and the simulator advances the physics and records the measurements" loading="lazy" decoding="async">
+          <a href="media/controller-loop-diagram.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the controller loop diagram">
+            <img src="media/controller-loop-diagram.png" width="1440" height="360" alt="The controller reads both joints, computes a slider command, and the simulator advances the physics and records the measurements" loading="lazy" decoding="async">
           </a>
           <figcaption>Simulation cycle from joint measurements to the next motor command.</figcaption>
         </figure>
