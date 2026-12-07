@@ -17,9 +17,10 @@
   <link rel="stylesheet" href="../../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
   <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
-  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=2">
   <script src="../../assets/js/navigation.js?v=3" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
+  <script src="replay.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -68,12 +69,38 @@
       <div class="container">
         <a href="#setup">Run the simulation</a>
         <a href="#control">How it works</a>
+        <a href="#replay">Simulation replay</a>
         <a href="#results">Results and data</a>
         <a href="#exercises">Student exercises</a>
         <a href="#files">Project files</a>
       </div>
     </nav>
     <div class="container project-content">
+      <section id="replay" class="project-section" aria-labelledby="replay-title">
+        <h2 id="replay-title">Simulation replay and angular error</h2>
+        <p>Watch the green rod swing up from horizontal and balance near upright. Play, pause, or scrub the recording to see the measured hinge error at the same instant in both plots. Zero error corresponds to a hinge angle of +90°.</p>
+        <div class="lab-replay">
+          <figure class="lab-replay-video">
+            <video controls playsinline preload="none" width="960" height="640" poster="media/state-feedback-replay.webp" aria-label="CoppeliaSim cart–pole swing-up and balance replay">
+              <source src="media/state-feedback-replay.mp4" type="video/mp4">
+              <a href="media/state-feedback-replay.mp4">Download the CoppeliaSim replay (MP4)</a>
+            </video>
+            <figcaption>CoppeliaSim 4.10 · Bullet 2.78 · State feedback · 0.05 s simulation step</figcaption>
+          </figure>
+          <div class="lab-replay-plots" data-replay-plots hidden>
+            <p class="lab-replay-reading" data-replay-reading></p>
+            <figure>
+              <figcaption id="full-error-title">Signed angular error (°)</figcaption>
+              <canvas data-replay-chart="full" role="img" aria-labelledby="full-error-title" aria-describedby="replay-data">Full-range error versus simulation time.</canvas>
+            </figure>
+            <figure>
+              <figcaption id="zoom-error-title">Upright detail (−2° to +2°)</figcaption>
+              <canvas data-replay-chart="zoom" role="img" aria-labelledby="zoom-error-title" aria-describedby="replay-data">The same measurements on a fixed −2° to +2° scale.</canvas>
+            </figure>
+          </div>
+        </div>
+        <p id="replay-data" class="lab-replay-note">The lower plot shows samples within the ±2° view. <a href="data/state-feedback-replay.csv" download>Download the measured angles (CSV)</a> or <a href="media/state-feedback-replay.mp4" download>save the video (MP4)</a>.</p>
+      </section>
       <section id="setup" class="project-section" aria-labelledby="setup-title">
         <h2 id="setup-title">Run the simulation</h2>
         <ol class="lab-steps">
