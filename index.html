@@ -10,19 +10,22 @@
   <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/">
   <meta property="og:title" content="Dr. Dev Kunwar Singh Chauhan | Robotics and AI Portfolio">
   <meta property="og:description" content="Robotics research, publications, teaching, and AIM Lab demonstrations from Dr. Dev Kunwar Singh Chauhan, Assistant Professor at Amrita Vishwa Vidyapeetham, Chennai.">
-  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/assets/faculty-portrait.jpg">
-  <meta property="og:image:width" content="1000">
-  <meta property="og:image:height" content="667">
-  <meta property="og:image:alt" content="Faculty portrait of Dr. Dev Kunwar Singh Chauhan">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/assets/portfolio-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr. Dev Kunwar Singh Chauhan, Assistant Professor of Mechanical Engineering, Amrita Vishwa Vidyapeetham">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="preload" as="image" href="assets/faculty-portrait.jpg" fetchpriority="high">
   <script src="assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="assets/css/site.css?v=6">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=14">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=15">
   <link rel="stylesheet" href="assets/css/video-previews.css?v=2">
-  <link rel="stylesheet" href="assets/css/aim-lab-gallery.css?v=4">
+  <link rel="stylesheet" href="assets/css/aim-lab-gallery.css?v=5">
   <script src="assets/js/navigation.js?v=3" defer></script>
-  <script src="assets/js/publications.js" defer></script>
+  <script src="assets/js/publications.js?v=2" defer></script>
   <script src="assets/js/video-previews.js" defer></script>
+  <script src="assets/js/gallery.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -59,18 +62,62 @@
           <p class="hero-copy">I develop and experimentally evaluate robotic systems for spatial tracking, human assistance, and intelligent automation.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#research">Explore my research</a>
-            <a class="btn btn-light" href="#projects">View projects</a>
+            <a class="btn btn-light" href="#selected-work">View projects</a>
           </div>
         </div>
         <figure class="hero-portrait">
           <div class="hero-portrait-frame">
-            <img src="assets/faculty-portrait.jpg" width="1000" height="667"
+            <img src="assets/faculty-portrait.jpg" width="1000" height="667" fetchpriority="high"
                  alt="Dr. Dev Kunwar Singh Chauhan">
           </div>
           <figcaption>Faculty portrait courtesy of <a href="https://www.amrita.edu/faculty/c-devsingh/" target="_blank" rel="noopener">Amrita Vishwa Vidyapeetham</a></figcaption>
         </figure>
       </div>
     </header>
+
+    <section id="selected-work" aria-labelledby="selected-work-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="selected-work-title" class="section-title">Selected Work</h2>
+          <p>Research projects spanning robot control, manufacturing, and human assistance.</p>
+        </div>
+        <div class="cards-grid selected-grid">
+          <article class="card selected-card" data-project-tone="jade">
+            <div class="selected-image">
+              <img src="assets/aim-lab/stewart-tracking-480.webp" srcset="assets/aim-lab/stewart-tracking-400.webp 400w, assets/aim-lab/stewart-tracking-480.webp 480w" sizes="(max-width: 760px) 92vw, 360px" width="480" height="360" alt="Stewart platform and a yellow handheld target used in the tracking demonstration" decoding="async" loading="lazy">
+            </div>
+            <div class="selected-card-body">
+              <p class="meta">Robotics and control</p>
+              <h3><a href="projects/stewart-platform.html">Stewart Platform Spatial Tracking</a></h3>
+              <p>A six-axis Stewart platform follows a moving target using stereo vision and a controller tested on physical hardware.</p>
+              <a class="project-action" href="projects/stewart-platform.html" aria-label="View project: Stewart Platform Spatial Tracking">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card selected-card" data-project-tone="gold">
+            <div class="selected-image">
+              <img src="assets/aim-lab/forming-test-rig-472.webp" srcset="assets/aim-lab/forming-test-rig-400.webp 400w, assets/aim-lab/forming-test-rig-472.webp 472w" sizes="(max-width: 760px) 92vw, 360px" width="472" height="354" alt="Stewart platform and tooling used in the incremental-forming test rig" decoding="async" loading="lazy">
+            </div>
+            <div class="selected-card-body">
+              <p class="meta">Robotic manufacturing</p>
+              <h3><a href="projects/incremental-forming.html">Incremental Forming</a></h3>
+              <p>A Stewart platform moves a forming tool along a planned path. The simulated profile can be compared with the resulting workpiece.</p>
+              <a class="project-action" href="projects/incremental-forming.html" aria-label="View project: Incremental Forming">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card selected-card" data-project-tone="plum">
+            <div class="selected-image">
+              <img src="assets/aim-lab/lower-limb-exoskeleton-668.webp" srcset="assets/aim-lab/lower-limb-exoskeleton-400.webp 400w, assets/aim-lab/lower-limb-exoskeleton-668.webp 668w" sizes="(max-width: 760px) 92vw, 360px" width="668" height="891" alt="Powered lower-limb exoskeleton prototype on a laboratory test stand" decoding="async" loading="lazy">
+            </div>
+            <div class="selected-card-body">
+              <p class="meta">Assistive robotics</p>
+              <h3><a href="projects/active-lower-limb-exoskeleton.html">Active Lower-Limb Exoskeleton</a></h3>
+              <p>A powered wearable prototype developed to explore lower-limb assistance for rehabilitation.</p>
+              <a class="project-action" href="projects/active-lower-limb-exoskeleton.html" aria-label="View project: Active Lower-Limb Exoskeleton">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <nav class="section-index" aria-label="More portfolio sections">
       <div class="container">
@@ -120,6 +167,19 @@
       </div>
     </section>
 
+    <section id="recent-highlights" aria-labelledby="recent-highlights-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="recent-highlights-title" class="section-title">Recent Highlights</h2>
+        </div>
+        <ul class="highlight-list">
+          <li><time datetime="2026">2026</time><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7520050290402713600/" target="_blank" rel="noopener">Student cable-driven robot prototype</a></li>
+          <li><time datetime="2026-04-01">April 2026</time><a href="projects/stewart-platform.html">Stewart platform spatial path tracking study published in the Journal of Field Robotics</a></li>
+          <li><time datetime="2026-03">March 2026</time><a href="#media">Expert talk on Physical AI at SSN College of Engineering</a></li>
+        </ul>
+      </div>
+    </section>
+
     <section id="research">
       <div class="container">
         <div class="section-head">
@@ -127,69 +187,305 @@
           <h2 class="section-title">Publications</h2>
           <p>Spatial path tracking, Stewart platform kinematics and control, and applied cyber-physical systems.</p>
         </div>
+        <h3 class="portfolio-subheading">Selected papers</h3>
+        <ul class="paper-highlights">
+          <li><a href="#stewart-spatial-path-paper">Spatial path tracking on a 6-SPS Stewart platform</a><span>Journal of Field Robotics · 2026</span></li>
+          <li><a href="#hospital-waste-paper">Machine learning for hospital waste segregation</a><span>Procedia CIRP · 2026</span></li>
+          <li><a href="#forward-kinematics-paper">Machine learning for Stewart platform forward kinematics</a><span>International Journal of Computational Methods · 2022</span></li>
+        </ul>
+        <h3 class="portfolio-subheading">Publication list</h3>
         <div class="publication-controls" id="publication-controls" hidden>
-          <label for="publication-type">Filter by type</label>
-          <select id="publication-type" aria-controls="publication-list">
-            <option value="all">All publications</option>
-            <option value="journal">Journal articles</option>
-            <option value="conference">Conference papers</option>
-          </select>
+          <div class="publication-search">
+            <label for="publication-search">Search title or author</label>
+            <input id="publication-search" type="search" aria-controls="publication-list">
+          </div>
+          <div>
+            <label for="publication-type">Publication type</label>
+            <select id="publication-type" aria-controls="publication-list">
+              <option value="all">All types</option>
+              <option value="journal">Journal articles</option>
+              <option value="conference">Conference papers</option>
+            </select>
+          </div>
+          <div>
+            <label for="publication-year">Year</label>
+            <select id="publication-year" aria-controls="publication-list">
+              <option value="all">All years</option>
+            </select>
+          </div>
           <p id="publication-count" role="status"></p>
         </div>
         <ul class="publication-list" id="publication-list">
-          <li data-publication-type="journal">
+          <li id="stewart-spatial-path-paper" data-publication-type="journal" data-publication-year="2026">
             <p class="publication-meta">Journal article · 2026</p>
             <h3><a href="https://doi.org/10.1002/rob.70207" target="_blank" rel="noopener">Development of Spatial Path Tracking Algorithm and Controller for a 6-SPS Stewart Parallel Manipulator: A Simulation and Experimental Study</a></h3>
-            <p>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
+            <p class="publication-authors">Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
             <p class="publication-venue">Journal of Field Robotics</p>
+            <div class="publication-links">
+                <a href="https://doi.org/10.1002/rob.70207" target="_blank" rel="noopener">DOI</a>
+                <a href="projects/stewart-platform.html">Related project</a>
+                <a href="projects/incremental-forming.html">Forming application</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="stewart-spatial-path-paper-citation">Citation</label>
+                <textarea id="stewart-spatial-path-paper-citation" rows="3" readonly>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli. (2026). Development of Spatial Path Tracking Algorithm and Controller for a 6-SPS Stewart Parallel Manipulator: A Simulation and Experimental Study. Journal of Field Robotics, 43(5), 3592–3611. https://doi.org/10.1002/rob.70207</textarea>
+                <button type="button" data-copy="stewart-spatial-path-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="stewart-spatial-path-paper-bibtex">BibTeX</label>
+                <textarea id="stewart-spatial-path-paper-bibtex" rows="6" readonly>@article{chauhan2026stewartspatialpathpaper,
+  author = {Chauhan, Dev Kunwar Singh and Vundavilli, Pandu R.},
+  title = {Development of Spatial Path Tracking Algorithm and Controller for a 6-SPS Stewart Parallel Manipulator: A Simulation and Experimental Study},
+  year = {2026},
+  journal = {Journal of Field Robotics},
+  volume = {43},
+  number = {5},
+  pages = {3592--3611},
+  doi = {10.1002/rob.70207},
+  url = {https://doi.org/10.1002/rob.70207}
+}</textarea>
+                <button type="button" data-copy="stewart-spatial-path-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="conference">
+          <li id="hospital-waste-paper" data-publication-type="conference" data-publication-year="2026">
             <p class="publication-meta">Conference paper · 2026</p>
             <h3><a href="https://doi.org/10.1016/j.procir.2026.05.025" target="_blank" rel="noopener">Machine Learning Based Automated Industrial-Grade Hospital Waste Segregation Cyber-Physical System for Sustainable Healthcare</a></h3>
-            <p>Aman Reddy Jukonti, Gajjelli Srimaan, Dev Kunwar Singh Chauhan, and Rishi Kumar</p>
+            <p class="publication-authors">Aman Reddy Jukonti, Gajjelli Srimaan, Dev Kunwar Singh Chauhan, and Rishi Kumar</p>
             <p class="publication-venue">Procedia CIRP</p>
+            <div class="publication-links">
+                <a href="https://doi.org/10.1016/j.procir.2026.05.025" target="_blank" rel="noopener">DOI</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="hospital-waste-paper-citation">Citation</label>
+                <textarea id="hospital-waste-paper-citation" rows="3" readonly>Aman Reddy Jukonti, Gajjelli Srimaan, Dev Kunwar Singh Chauhan, and Rishi Kumar. (2026). Machine Learning Based Automated Industrial-Grade Hospital Waste Segregation Cyber-Physical System for Sustainable Healthcare. Procedia CIRP, 140, 144–149. https://doi.org/10.1016/j.procir.2026.05.025</textarea>
+                <button type="button" data-copy="hospital-waste-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="hospital-waste-paper-bibtex">BibTeX</label>
+                <textarea id="hospital-waste-paper-bibtex" rows="6" readonly>@article{chauhan2026hospitalwastepaper,
+  author = {Jukonti, Aman Reddy and Srimaan, Gajjelli and Singh Chauhan, Dev Kunwar and Kumar, Rishi},
+  title = {Machine Learning Based Automated Industrial-Grade Hospital Waste Segregation Cyber-Physical System for Sustainable Healthcare},
+  year = {2026},
+  journal = {Procedia CIRP},
+  volume = {140},
+  pages = {144--149},
+  doi = {10.1016/j.procir.2026.05.025},
+  url = {https://doi.org/10.1016/j.procir.2026.05.025}
+}</textarea>
+                <button type="button" data-copy="hospital-waste-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="journal">
+          <li id="stewart-vision-paper" data-publication-type="journal" data-publication-year="2024">
             <p class="publication-meta">Journal article · 2024</p>
             <h3><a href="https://doi.org/10.1007/s11709-024-1086-y" target="_blank" rel="noopener">Design of Computer Vision Assisted Machine Learning Based Controller for the Stewart Platform to Track Spatial Objects</a></h3>
-            <p>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
+            <p class="publication-authors">Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
             <p class="publication-venue">Frontiers of Structural and Civil Engineering</p>
+            <div class="publication-links">
+                <a href="https://doi.org/10.1007/s11709-024-1086-y" target="_blank" rel="noopener">DOI</a>
+                <a href="projects/stewart-platform.html">Related project</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="stewart-vision-paper-citation">Citation</label>
+                <textarea id="stewart-vision-paper-citation" rows="3" readonly>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli. (2024). Design of Computer Vision Assisted Machine Learning Based Controller for the Stewart Platform to Track Spatial Objects. Frontiers of Structural and Civil Engineering, 18(8), 1195–1208. https://doi.org/10.1007/s11709-024-1086-y</textarea>
+                <button type="button" data-copy="stewart-vision-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="stewart-vision-paper-bibtex">BibTeX</label>
+                <textarea id="stewart-vision-paper-bibtex" rows="6" readonly>@article{chauhan2024stewartvisionpaper,
+  author = {Chauhan, Dev Kunwar Singh and Vundavilli, Pandu R.},
+  title = {Design of Computer Vision Assisted Machine Learning Based Controller for the Stewart Platform to Track Spatial Objects},
+  year = {2024},
+  journal = {Frontiers of Structural and Civil Engineering},
+  volume = {18},
+  number = {8},
+  pages = {1195--1208},
+  doi = {10.1007/s11709-024-1086-y},
+  url = {https://doi.org/10.1007/s11709-024-1086-y}
+}</textarea>
+                <button type="button" data-copy="stewart-vision-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="journal">
+          <li id="adaptive-controller-paper" data-publication-type="journal" data-publication-year="2022">
             <p class="publication-meta">Journal article · 2022</p>
             <h3><a href="https://doi.org/10.1142/S021987622142010X" target="_blank" rel="noopener">Design of Neural Network-Based Adaptive Inverse Dynamics Controller for Motion Control of Stewart Platform</a></h3>
-            <p>A. K. Jishnu, Dev K. S. Chauhan, and Pandu R. Vundavilli</p>
+            <p class="publication-authors">A. K. Jishnu, Dev K. S. Chauhan, and Pandu R. Vundavilli</p>
             <p class="publication-venue">International Journal of Computational Methods</p>
+            <div class="publication-links">
+                <a href="https://doi.org/10.1142/S021987622142010X" target="_blank" rel="noopener">DOI</a>
+                <a href="projects/stewart-platform.html">Related project</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="adaptive-controller-paper-citation">Citation</label>
+                <textarea id="adaptive-controller-paper-citation" rows="3" readonly>A. K. Jishnu, Dev K. S. Chauhan, and Pandu R. Vundavilli. (2022). Design of Neural Network-Based Adaptive Inverse Dynamics Controller for Motion Control of Stewart Platform. International Journal of Computational Methods, 19(8), 2142010. https://doi.org/10.1142/S021987622142010X</textarea>
+                <button type="button" data-copy="adaptive-controller-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="adaptive-controller-paper-bibtex">BibTeX</label>
+                <textarea id="adaptive-controller-paper-bibtex" rows="6" readonly>@article{chauhan2022adaptivecontrollerpaper,
+  author = {Jishnu, A. K. and Chauhan, Dev K. S. and Vundavilli, Pandu R.},
+  title = {Design of Neural Network-Based Adaptive Inverse Dynamics Controller for Motion Control of Stewart Platform},
+  year = {2022},
+  journal = {International Journal of Computational Methods},
+  volume = {19},
+  number = {8},
+  pages = {2142010},
+  doi = {10.1142/S021987622142010X},
+  url = {https://doi.org/10.1142/S021987622142010X}
+}</textarea>
+                <button type="button" data-copy="adaptive-controller-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="journal">
+          <li id="forward-kinematics-paper" data-publication-type="journal" data-publication-year="2022">
             <p class="publication-meta">Journal article · 2022</p>
             <h3><a href="https://doi.org/10.1142/s0219876221420093" target="_blank" rel="noopener">Forward Kinematics of the Stewart Parallel Manipulator Using Machine Learning</a></h3>
-            <p>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
+            <p class="publication-authors">Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
             <p class="publication-venue">International Journal of Computational Methods</p>
+            <div class="publication-links">
+                <a href="https://doi.org/10.1142/s0219876221420093" target="_blank" rel="noopener">DOI</a>
+                <a href="projects/stewart-platform.html">Related project</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="forward-kinematics-paper-citation">Citation</label>
+                <textarea id="forward-kinematics-paper-citation" rows="3" readonly>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli. (2022). Forward Kinematics of the Stewart Parallel Manipulator Using Machine Learning. International Journal of Computational Methods, 19(8), 2142009. https://doi.org/10.1142/s0219876221420093</textarea>
+                <button type="button" data-copy="forward-kinematics-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="forward-kinematics-paper-bibtex">BibTeX</label>
+                <textarea id="forward-kinematics-paper-bibtex" rows="6" readonly>@article{chauhan2022forwardkinematicspaper,
+  author = {Chauhan, Dev Kunwar Singh and Vundavilli, Pandu R.},
+  title = {Forward Kinematics of the Stewart Parallel Manipulator Using Machine Learning},
+  year = {2022},
+  journal = {International Journal of Computational Methods},
+  volume = {19},
+  number = {8},
+  pages = {2142009},
+  doi = {10.1142/s0219876221420093},
+  url = {https://doi.org/10.1142/s0219876221420093}
+}</textarea>
+                <button type="button" data-copy="forward-kinematics-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="conference">
+          <li id="hybrid-estimator-paper" data-publication-type="conference" data-publication-year="2022">
             <p class="publication-meta">Conference paper · 2022</p>
             <h3><a href="https://doi.org/10.1007/978-981-19-0707-4_35" target="_blank" rel="noopener">A Hybrid MCIWO-NN Forward Kinematics Estimator for the Stewart Platform</a></h3>
-            <p>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
-            <p class="publication-venue">Lecture Notes in Networks and Systems</p>
+            <p class="publication-authors">Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
+            <p class="publication-venue">Soft Computing: Theories and Applications</p>
+            <div class="publication-links">
+                <a href="https://doi.org/10.1007/978-981-19-0707-4_35" target="_blank" rel="noopener">DOI</a>
+                <a href="projects/stewart-platform.html">Related project</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="hybrid-estimator-paper-citation">Citation</label>
+                <textarea id="hybrid-estimator-paper-citation" rows="3" readonly>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli. (2022). A Hybrid MCIWO-NN Forward Kinematics Estimator for the Stewart Platform. Soft Computing: Theories and Applications, 425, 379–388. https://doi.org/10.1007/978-981-19-0707-4_35</textarea>
+                <button type="button" data-copy="hybrid-estimator-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="hybrid-estimator-paper-bibtex">BibTeX</label>
+                <textarea id="hybrid-estimator-paper-bibtex" rows="6" readonly>@inproceedings{chauhan2022hybridestimatorpaper,
+  author = {Chauhan, Dev Kunwar Singh and Vundavilli, Pandu R.},
+  title = {A Hybrid MCIWO-NN Forward Kinematics Estimator for the Stewart Platform},
+  year = {2022},
+  booktitle = {Soft Computing: Theories and Applications},
+  pages = {379--388},
+  series = {Lecture Notes in Networks and Systems},
+  volume = {425},
+  publisher = {Springer Singapore},
+  doi = {10.1007/978-981-19-0707-4_35},
+  url = {https://doi.org/10.1007/978-981-19-0707-4_35}
+}</textarea>
+                <button type="button" data-copy="hybrid-estimator-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="conference">
+          <li id="rss-controller-paper" data-publication-type="conference" data-publication-year="2022">
             <p class="publication-meta">Conference paper · 2022</p>
             <h3><a href="https://www.amrita.edu/publication/a-position-based-motion-controller-for-rss-type-stewart-platform-parallel-manipulator/" target="_blank" rel="noopener">A Position-Based Motion Controller for RSS-type Stewart Platform Parallel Manipulator</a></h3>
-            <p>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
+            <p class="publication-authors">Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
             <p class="publication-venue">All India Seminar on Manufacturing and Asset Management for Steel Industry</p>
+            <div class="publication-links">
+                <a href="projects/stewart-platform.html">Related project</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="rss-controller-paper-citation">Citation</label>
+                <textarea id="rss-controller-paper-citation" rows="3" readonly>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli. (2022). A Position-Based Motion Controller for RSS-type Stewart Platform Parallel Manipulator. All India Seminar on Manufacturing and Asset Management for Steel Industry. https://www.amrita.edu/publication/a-position-based-motion-controller-for-rss-type-stewart-platform-parallel-manipulator/</textarea>
+                <button type="button" data-copy="rss-controller-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="rss-controller-paper-bibtex">BibTeX</label>
+                <textarea id="rss-controller-paper-bibtex" rows="6" readonly>@inproceedings{chauhan2022rsscontrollerpaper,
+  author = {Chauhan, Dev Kunwar Singh and Vundavilli, Pandu R.},
+  title = {A Position-Based Motion Controller for RSS-type Stewart Platform Parallel Manipulator},
+  year = {2022},
+  booktitle = {All India Seminar on Manufacturing and Asset Management for Steel Industry},
+  url = {https://www.amrita.edu/publication/a-position-based-motion-controller-for-rss-type-stewart-platform-parallel-manipulator/}
+}</textarea>
+                <button type="button" data-copy="rss-controller-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="conference">
+          <li id="warehouse-platform-paper" data-publication-type="conference" data-publication-year="2021">
             <p class="publication-meta">Conference paper · 2021</p>
             <h3><a href="https://www.amrita.edu/publication/design-establishment-of-a-dual-arm-mobile-robotic-platform-along-with-mathematical-modelling-for-warehouse-operations/" target="_blank" rel="noopener">Design Establishment of a Dual Arm Mobile Robotic Platform along with Mathematical Modelling for Warehouse Operations</a></h3>
-            <p>N. K. Kola, Dev Kunwar Singh Chauhan, and Pandu R. Vundavilli</p>
+            <p class="publication-authors">N. K. Kola, Dev Kunwar Singh Chauhan, and Pandu R. Vundavilli</p>
             <p class="publication-venue">All India Seminar on Manufacturing and Asset Management for Steel Industry</p>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="warehouse-platform-paper-citation">Citation</label>
+                <textarea id="warehouse-platform-paper-citation" rows="3" readonly>N. K. Kola, Dev Kunwar Singh Chauhan, and Pandu R. Vundavilli. (2021). Design Establishment of a Dual Arm Mobile Robotic Platform along with Mathematical Modelling for Warehouse Operations. All India Seminar on Manufacturing and Asset Management for Steel Industry. https://www.amrita.edu/publication/design-establishment-of-a-dual-arm-mobile-robotic-platform-along-with-mathematical-modelling-for-warehouse-operations/</textarea>
+                <button type="button" data-copy="warehouse-platform-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="warehouse-platform-paper-bibtex">BibTeX</label>
+                <textarea id="warehouse-platform-paper-bibtex" rows="6" readonly>@inproceedings{chauhan2021warehouseplatformpaper,
+  author = {Kola, N. K. and Chauhan, Dev Kunwar Singh and Vundavilli, Pandu R.},
+  title = {Design Establishment of a Dual Arm Mobile Robotic Platform along with Mathematical Modelling for Warehouse Operations},
+  year = {2021},
+  booktitle = {All India Seminar on Manufacturing and Asset Management for Steel Industry},
+  url = {https://www.amrita.edu/publication/design-establishment-of-a-dual-arm-mobile-robotic-platform-along-with-mathematical-modelling-for-warehouse-operations/}
+}</textarea>
+                <button type="button" data-copy="warehouse-platform-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
-          <li data-publication-type="conference">
-            <p class="publication-meta">Conference paper</p>
-            <h3><a href="https://www.amrita.edu/publication/tracking-of-special-objects-with-parallel-manipulator-using-inverse-kinematics-approach/" target="_blank" rel="noopener">Tracking of Spatial Objects with Parallel Manipulator Using Inverse Kinematics Approach</a></h3>
-            <p>Dev Kunwar Singh Chauhan and Pandu R. Vundavilli</p>
-            <p class="publication-venue">International Conference on the Indian Society of Theoretical and Applied Mechanics</p>
+          <li id="istam-object-tracking-paper" data-publication-type="conference" data-publication-year="2019">
+            <p class="publication-meta">Conference paper · 2019</p>
+            <h3><a href="https://www.amrita.edu/publication/tracking-of-special-objects-with-parallel-manipulator-using-inverse-kinematics-approach/" target="_blank" rel="noopener">Tracking of Special Objects with Parallel Manipulator using Inverse Kinematics Approach</a></h3>
+            <p class="publication-authors">Dev Kunwar Singh Chauhan, A. K. Jishnu, Himanshu Tandon, and Pandu R. Vundavilli</p>
+            <p class="publication-venue">64th Congress of the Indian Society of Theoretical and Applied Mechanics</p>
+            <div class="publication-links">
+                <a href="https://istam.iitkgp.ac.in/resources/2019/proceedings/Paper_Full/111fullpaper.pdf" target="_blank" rel="noopener">Proceedings paper (PDF)</a>
+                <a href="projects/stewart-platform.html">Related project</a>
+            </div>
+            <details class="publication-citation">
+              <summary>Cite this work</summary>
+              <div class="citation-fields">
+                <label for="istam-object-tracking-paper-citation">Citation</label>
+                <textarea id="istam-object-tracking-paper-citation" rows="3" readonly>Dev Kunwar Singh Chauhan, A. K. Jishnu, Himanshu Tandon, and Pandu R. Vundavilli. (2019). Tracking of Special Objects with Parallel Manipulator using Inverse Kinematics Approach. 64th Congress of the Indian Society of Theoretical and Applied Mechanics. https://www.amrita.edu/publication/tracking-of-special-objects-with-parallel-manipulator-using-inverse-kinematics-approach/</textarea>
+                <button type="button" data-copy="istam-object-tracking-paper-citation" data-copy-label="Citation" hidden>Copy citation</button>
+                <label for="istam-object-tracking-paper-bibtex">BibTeX</label>
+                <textarea id="istam-object-tracking-paper-bibtex" rows="6" readonly>@inproceedings{chauhan2019istamobjecttrackingpaper,
+  author = {Chauhan, Dev Kunwar Singh and Jishnu, A. K. and Tandon, Himanshu and Vundavilli, Pandu R.},
+  title = {Tracking of Special Objects with Parallel Manipulator using Inverse Kinematics Approach},
+  year = {2019},
+  booktitle = {64th Congress of the Indian Society of Theoretical and Applied Mechanics},
+  url = {https://istam.iitkgp.ac.in/resources/2019/proceedings/Paper_Full/111fullpaper.pdf}
+}</textarea>
+                <button type="button" data-copy="istam-object-tracking-paper-bibtex" data-copy-label="BibTeX" hidden>Copy BibTeX</button>
+                <p role="status" class="copy-status"></p>
+              </div>
+            </details>
           </li>
         </ul>
         <p class="source-links">
@@ -363,6 +659,7 @@
               <li>Introduction to AI Robotics</li>
               <li>Robot Operating System</li>
             </ul>
+            <p class="source-links"><a href="#students-collaborators">Course resources and student project interests</a></p>
           </article>
           <article class="text-panel">
             <h3>Doctoral research</h3>
@@ -490,44 +787,44 @@
             <h4>Robotic arm CAD and analysis</h4>
             <div class="aim-lab-figures">
               <figure>
-                <a href="assets/aim-lab/arm-cad-extended.png" target="_blank" rel="noopener" aria-label="Open full-size image: Robotic arm CAD model in an extended pose">
-                  <img src="assets/aim-lab/arm-cad-extended.png" width="711" height="360" alt="Robotic arm CAD model in an extended pose" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-cad-extended.png" target="_blank" rel="noopener" aria-label="Open full-size image: Robotic arm CAD model in an extended pose">
+                  <img src="assets/aim-lab/arm-cad-extended-711.webp" srcset="assets/aim-lab/arm-cad-extended-400.webp 400w, assets/aim-lab/arm-cad-extended-711.webp 711w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="711" height="360" alt="Robotic arm CAD model in an extended pose" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Robotic arm CAD model in an extended pose</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/arm-cad-folded.png" target="_blank" rel="noopener" aria-label="Open full-size image: Robotic arm CAD model in a folded pose">
-                  <img src="assets/aim-lab/arm-cad-folded.png" width="556" height="360" alt="Robotic arm CAD model in a folded pose" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-cad-folded.png" target="_blank" rel="noopener" aria-label="Open full-size image: Robotic arm CAD model in a folded pose">
+                  <img src="assets/aim-lab/arm-cad-folded-556.webp" srcset="assets/aim-lab/arm-cad-folded-400.webp 400w, assets/aim-lab/arm-cad-folded-556.webp 556w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="556" height="360" alt="Robotic arm CAD model in a folded pose" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Robotic arm CAD model in a folded pose</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/arm-ansys-stress.png" target="_blank" rel="noopener" aria-label="Open full-size image: ANSYS equivalent von Mises stress plot for the robotic arm">
-                  <img src="assets/aim-lab/arm-ansys-stress.png" width="1364" height="862" alt="ANSYS equivalent von Mises stress plot for the robotic arm" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-ansys-stress.png" target="_blank" rel="noopener" aria-label="Open full-size image: ANSYS equivalent von Mises stress plot for the robotic arm">
+                  <img src="assets/aim-lab/arm-ansys-stress-800.webp" srcset="assets/aim-lab/arm-ansys-stress-400.webp 400w, assets/aim-lab/arm-ansys-stress-800.webp 800w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="1364" height="862" alt="ANSYS equivalent von Mises stress plot for the robotic arm" loading="lazy" decoding="async">
                 </a>
                 <figcaption>ANSYS equivalent von Mises stress plot for the robotic arm</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/arm-line-drawing.png" target="_blank" rel="noopener" aria-label="Open full-size image: Robotic arm assembly line drawing">
-                  <img src="assets/aim-lab/arm-line-drawing.png" width="599" height="770" alt="Robotic arm assembly line drawing" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-line-drawing.png" target="_blank" rel="noopener" aria-label="Open full-size image: Robotic arm assembly line drawing">
+                  <img src="assets/aim-lab/arm-line-drawing-599.webp" srcset="assets/aim-lab/arm-line-drawing-400.webp 400w, assets/aim-lab/arm-line-drawing-599.webp 599w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="599" height="770" alt="Robotic arm assembly line drawing" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Robotic arm assembly line drawing</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/arm-cad-upright.png" target="_blank" rel="noopener" aria-label="Open full-size image: Upright arm model with a gripper">
-                  <img src="assets/aim-lab/arm-cad-upright.png" width="348" height="375" alt="Upright arm model with a gripper" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-cad-upright.png" target="_blank" rel="noopener" aria-label="Open full-size image: Upright arm model with a gripper">
+                  <img src="assets/aim-lab/arm-cad-upright-348.webp" srcset="assets/aim-lab/arm-cad-upright-348.webp 348w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="348" height="375" alt="Upright arm model with a gripper" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Upright arm model with a gripper</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/arm-simulation-scene.png" target="_blank" rel="noopener" aria-label="Open full-size image: Arm model in a simulation workspace">
-                  <img src="assets/aim-lab/arm-simulation-scene.png" width="869" height="514" alt="Arm model in a simulation workspace" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-simulation-scene.png" target="_blank" rel="noopener" aria-label="Open full-size image: Arm model in a simulation workspace">
+                  <img src="assets/aim-lab/arm-simulation-scene-800.webp" srcset="assets/aim-lab/arm-simulation-scene-400.webp 400w, assets/aim-lab/arm-simulation-scene-800.webp 800w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="869" height="514" alt="Arm model in a simulation workspace" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Arm model in a simulation workspace</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/arm-joint-axes.png" target="_blank" rel="noopener" aria-label="Open full-size image: Arm model with colored joint axes in a simulator">
-                  <img src="assets/aim-lab/arm-joint-axes.png" width="333" height="374" alt="Arm model with colored joint axes in a simulator" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/arm-joint-axes.png" target="_blank" rel="noopener" aria-label="Open full-size image: Arm model with colored joint axes in a simulator">
+                  <img src="assets/aim-lab/arm-joint-axes-333.webp" srcset="assets/aim-lab/arm-joint-axes-333.webp 333w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="333" height="374" alt="Arm model with colored joint axes in a simulator" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Arm model with colored joint axes in a simulator</figcaption>
               </figure>
@@ -537,20 +834,20 @@
             <h4>Exoskeleton and wearable hardware</h4>
             <div class="aim-lab-figures wearable-figures">
               <figure>
-                <a href="assets/aim-lab/wearable-prototype-rear.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Blue exoskeleton assembly on a mannequin, three-quarter view">
-                  <img src="assets/aim-lab/wearable-prototype-rear.jpg" width="342" height="761" alt="Blue exoskeleton assembly on a mannequin, three-quarter view" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/wearable-prototype-rear.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Blue exoskeleton assembly on a mannequin, three-quarter view">
+                  <img src="assets/aim-lab/wearable-prototype-rear-342.webp" srcset="assets/aim-lab/wearable-prototype-rear-342.webp 342w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="342" height="761" alt="Blue exoskeleton assembly on a mannequin, three-quarter view" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Blue exoskeleton assembly on a mannequin, three-quarter view</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/wearable-prototype-side.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Blue exoskeleton frame and joints on a mannequin, side view">
-                  <img src="assets/aim-lab/wearable-prototype-side.jpg" width="345" height="767" alt="Blue exoskeleton frame and joints on a mannequin, side view" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/wearable-prototype-side.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Blue exoskeleton frame and joints on a mannequin, side view">
+                  <img src="assets/aim-lab/wearable-prototype-side-345.webp" srcset="assets/aim-lab/wearable-prototype-side-345.webp 345w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="345" height="767" alt="Blue exoskeleton frame and joints on a mannequin, side view" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Blue exoskeleton frame and joints on a mannequin, side view</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/lower-limb-exoskeleton.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Powered lower-limb exoskeleton in the lab">
-                  <img src="assets/aim-lab/lower-limb-exoskeleton.jpg" width="668" height="891" alt="Powered lower-limb exoskeleton in the lab" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/lower-limb-exoskeleton.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Powered lower-limb exoskeleton in the lab">
+                  <img src="assets/aim-lab/lower-limb-exoskeleton-668.webp" srcset="assets/aim-lab/lower-limb-exoskeleton-400.webp 400w, assets/aim-lab/lower-limb-exoskeleton-668.webp 668w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="668" height="891" alt="Powered lower-limb exoskeleton in the lab" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Powered lower-limb exoskeleton in the lab</figcaption>
               </figure>
@@ -559,37 +856,45 @@
           <div class="aim-lab-gallery-group" id="incremental-forming">
             <h4>Incremental forming</h4>
             <p class="forming-intro">Compare the predicted shape of the sheet with the workpiece produced on the Stewart platform.</p>
-            <div class="aim-lab-figures forming-comparison">
-              <figure>
-                <a href="assets/aim-lab/forming-simulation-profile.png" target="_blank" rel="noopener" aria-label="Open full-size image: Side profile of the simulated sheet deformation">
-                  <img src="assets/aim-lab/forming-simulation-profile.png" width="865" height="198" alt="Side profile of the simulated sheet deformation" loading="lazy" decoding="async">
-                </a>
-                <figcaption><strong>Simulated profile</strong>Predicted sheet deformation in side view.</figcaption>
-              </figure>
-              <figure>
-                <a href="assets/aim-lab/forming-sheet-profile.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of a physically formed sheet">
-                  <img src="assets/aim-lab/forming-sheet-profile.jpg" width="865" height="147" alt="Side view of a physically formed sheet" loading="lazy" decoding="async">
-                </a>
-                <figcaption><strong>Formed workpiece</strong>Side-view photograph of the sheet after forming.</figcaption>
-              </figure>
+            <div class="forming-views" data-forming-views>
+              <fieldset class="forming-controls" hidden>
+                <legend>Comparison view</legend>
+                <label><input type="radio" name="forming-home-view" value="both" checked> Side by side</label>
+                <label><input type="radio" name="forming-home-view" value="simulation"> Simulation</label>
+                <label><input type="radio" name="forming-home-view" value="workpiece"> Workpiece</label>
+              </fieldset>
+              <div class="aim-lab-figures forming-comparison">
+                <figure>
+                  <a data-gallery-image href="assets/aim-lab/forming-simulation-profile.png" target="_blank" rel="noopener" aria-label="Open full-size image: Side profile of the simulated sheet deformation">
+                    <img src="assets/aim-lab/forming-simulation-profile-800.webp" srcset="assets/aim-lab/forming-simulation-profile-400.webp 400w, assets/aim-lab/forming-simulation-profile-800.webp 800w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="865" height="198" alt="Side profile of the simulated sheet deformation" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>Simulated profile</strong>Predicted sheet deformation in side view.</figcaption>
+                </figure>
+                <figure>
+                  <a data-gallery-image href="assets/aim-lab/forming-sheet-profile.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of a physically formed sheet">
+                    <img src="assets/aim-lab/forming-sheet-profile-800.webp" srcset="assets/aim-lab/forming-sheet-profile-400.webp 400w, assets/aim-lab/forming-sheet-profile-800.webp 800w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="865" height="147" alt="Side view of a physically formed sheet" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>Formed workpiece</strong>Side-view photograph of the sheet after forming.</figcaption>
+                </figure>
+              </div>
             </div>
             <h5 class="forming-support-title">Simulation and test setup</h5>
             <div class="aim-lab-figures forming-support">
               <figure>
-                <a href="assets/aim-lab/forming-simulation-mesh.png" target="_blank" rel="noopener" aria-label="Open full-size image: Finite-element mesh of the sheet">
-                  <img src="assets/aim-lab/forming-simulation-mesh.png" width="366" height="299" alt="Finite-element mesh of the sheet" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/forming-simulation-mesh.png" target="_blank" rel="noopener" aria-label="Open full-size image: Finite-element mesh of the sheet">
+                  <img src="assets/aim-lab/forming-simulation-mesh-366.webp" srcset="assets/aim-lab/forming-simulation-mesh-366.webp 366w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="366" height="299" alt="Finite-element mesh of the sheet" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Finite-element mesh of the sheet</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/forming-simulation-contour.png" target="_blank" rel="noopener" aria-label="Open full-size image: Color contour plot of the formed sheet in simulation">
-                  <img src="assets/aim-lab/forming-simulation-contour.png" width="456" height="299" alt="Color contour plot of the formed sheet in simulation" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/forming-simulation-contour.png" target="_blank" rel="noopener" aria-label="Open full-size image: Color contour plot of the formed sheet in simulation">
+                  <img src="assets/aim-lab/forming-simulation-contour-456.webp" srcset="assets/aim-lab/forming-simulation-contour-400.webp 400w, assets/aim-lab/forming-simulation-contour-456.webp 456w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="456" height="299" alt="Color contour plot of the formed sheet in simulation" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Color contour plot of the formed sheet in simulation</figcaption>
               </figure>
               <figure>
-                <a href="assets/aim-lab/forming-test-rig.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Stewart platform incremental-forming test rig">
-                  <img src="assets/aim-lab/forming-test-rig.jpg" width="472" height="354" alt="Stewart platform incremental-forming test rig" loading="lazy" decoding="async">
+                <a data-gallery-image href="assets/aim-lab/forming-test-rig.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Stewart platform incremental-forming test rig">
+                  <img src="assets/aim-lab/forming-test-rig-472.webp" srcset="assets/aim-lab/forming-test-rig-400.webp 400w, assets/aim-lab/forming-test-rig-472.webp 472w" sizes="(max-width: 700px) 86vw, (max-width: 1200px) 41vw, 520px" width="472" height="354" alt="Stewart platform incremental-forming test rig" loading="lazy" decoding="async">
                 </a>
                 <figcaption>Stewart platform incremental-forming test rig</figcaption>
               </figure>
@@ -826,6 +1131,35 @@
       </div>
     </section>
 
+    <section id="students-collaborators" class="work-band" aria-labelledby="students-collaborators-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="students-collaborators-title" class="section-title">Students and collaborators</h2>
+        </div>
+        <div class="cards-grid audience-grid">
+          <article class="card">
+            <h3>Student projects</h3>
+            <p>Explore project ideas in ROS and simulation, mobile robotics, robot vision, or manipulator control. Include your programme and a short project idea when you get in touch.</p>
+            <a href="#selected-work">Explore project examples</a>
+          </article>
+          <article class="card">
+            <h3>Course resources</h3>
+            <p>Find the courses I teach on my faculty profile, or explore Amrita’s published robotics course materials.</p>
+            <ul class="mini-list">
+              <li><a href="https://www.amrita.edu/faculty/c-devsingh/" target="_blank" rel="noopener">Faculty profile and courses taught</a></li>
+              <li><a href="https://www.amrita.edu/course/robotic-operating-system/" target="_blank" rel="noopener">Robotic Operating System course outline</a></li>
+              <li><a href="https://www.amrita.edu/course/mobile-robotics/" target="_blank" rel="noopener">Mobile Robotics course outline</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Research collaboration</h3>
+            <p>For enquiries about spatial tracking, intelligent automation, or assistive robotics, share the research question and the contribution you have in mind.</p>
+            <a href="mailto:c_devsingh@ch.amrita.edu?subject=Robotics%20research%20collaboration">Email me about collaboration</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="contact-section">
       <div class="container contact-grid">
         <div class="contact-heading">
@@ -873,5 +1207,38 @@
       <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://devsraga.github.io/robotics-portfolio/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://devsraga.github.io/robotics-portfolio/#dev-kunwar-singh-chauhan",
+        "url": "https://devsraga.github.io/robotics-portfolio/",
+        "name": "Dev Kunwar Singh Chauhan",
+        "image": "https://devsraga.github.io/robotics-portfolio/assets/faculty-portrait.jpg",
+        "jobTitle": "Assistant Professor of Mechanical Engineering",
+        "worksFor": {
+          "@type": "CollegeOrUniversity",
+          "name": "Amrita Vishwa Vidyapeetham",
+          "url": "https://www.amrita.edu/campus/chennai/"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology Bhubaneswar",
+          "url": "https://www.iitbbs.ac.in/"
+        },
+        "sameAs": [
+          "https://www.amrita.edu/faculty/c-devsingh/",
+          "https://orcid.org/0000-0002-1466-4567",
+          "https://scholar.google.com/citations?user=YZ3T8bUAAAAJ",
+          "https://www.scopus.com/authid/detail.uri?authorId=57742781100",
+          "https://www.linkedin.com/in/devkschauhan/",
+          "https://github.com/devsraga"
+        ]
+      }
+    }
+  </script>
 </body>
 </html>

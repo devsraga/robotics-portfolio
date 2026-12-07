@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Stewart platform moves a forming tool along a planned path. The simulated profile can be compared with the resulting workpiece.">
+  <title>Incremental Forming | Dr. Dev Kunwar Singh Chauhan</title>
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/projects/incremental-forming.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/projects/incremental-forming.html">
+  <meta property="og:title" content="Incremental Forming | Dr. Dev Kunwar Singh Chauhan">
+  <meta property="og:description" content="A Stewart platform moves a forming tool along a planned path. The simulated profile can be compared with the resulting workpiece.">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/assets/aim-lab/forming-test-rig.jpg">
+  <meta property="og:image:alt" content="Stewart platform and tooling used in the incremental-forming test rig">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../assets/css/video-previews.css?v=2">
+  <link rel="stylesheet" href="../assets/css/aim-lab-gallery.css?v=5">
+  <script src="../assets/js/navigation.js?v=3" defer></script>
+  <script src="../assets/js/video-previews.js" defer></script>
+  <script src="../assets/js/gallery.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../#selected-work">Selected Work</a></li>
+        <li><a href="../#research">Publications</a></li>
+        <li><a href="../#teaching">Teaching</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="gold" tabindex="-1">
+    <header class="project-hero">
+      <div class="container">
+        <p class="project-back"><a href="../#selected-work">← Selected Work</a></p>
+        <div class="project-hero-grid">
+          <div>
+            <span class="eyebrow">Robotic manufacturing</span>
+            <h1>Incremental Forming</h1>
+            <p class="hero-copy">A Stewart platform moves a forming tool along a planned path. The simulated profile can be compared with the resulting workpiece.</p>
+            <p class="project-institution">AIM Lab · IIT Bhubaneswar</p>
+          </div>
+          <figure>
+            <a data-gallery-image href="../assets/aim-lab/forming-test-rig.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Stewart platform and tooling used in the incremental-forming test rig">
+              <img src="../assets/aim-lab/forming-test-rig-472.webp" srcset="../assets/aim-lab/forming-test-rig-400.webp 400w, ../assets/aim-lab/forming-test-rig-472.webp 472w" sizes="(max-width: 760px) 92vw, 530px" width="472" height="354" alt="Stewart platform and tooling used in the incremental-forming test rig" decoding="async">
+            </a>
+            <figcaption>The incremental-forming test rig, documented by AIM Lab.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <div class="container project-content">
+      <section class="project-section" aria-labelledby="project-overview">
+        <h2 id="project-overview">Research overview</h2>
+        <div class="project-overview">
+          <article class="text-panel"><h3>Research question</h3><p>Can a Stewart platform form a sheet along a planned tool path, and how does the physical result compare with the simulated deformation?</p></article>
+          <article class="text-panel"><h3>My contribution and team</h3><p>I worked on the Stewart-platform forming experiments with Avinash Vanjari. AIM Lab lists Dr. Gaurav Bartarya and Prof. Pandu R. Vundavilli as project supervisors.</p></article>
+          <article class="text-panel"><h3>Approach</h3><p>The platform moved a forming tool along a planned trajectory to deform the sheet progressively. The lab documented a finite-element mesh, a simulated side profile, and a side-view photograph of the formed sheet.</p></article>
+          <article class="text-panel"><h3>Documented results</h3><p>The gallery shows the predicted and physical profiles from the lab demonstration. The related published path-tracking study reports that the controller formed a circular feature in an aluminium disc.</p></article>
+        </div>
+      </section>
+      <section class="project-section" aria-labelledby="project-comparison">
+        <h2 id="project-comparison">Simulation and workpiece</h2>
+        <p>Compare the two side profiles. Select either view for a closer look or open a full-size image.</p>
+        <div class="forming-views" data-forming-views>
+          <fieldset class="forming-controls" hidden>
+            <legend>Comparison view</legend>
+            <label><input type="radio" name="forming-detail-view" value="both" checked> Side by side</label>
+            <label><input type="radio" name="forming-detail-view" value="simulation"> Simulation</label>
+            <label><input type="radio" name="forming-detail-view" value="workpiece"> Workpiece</label>
+          </fieldset>
+          <div class="aim-lab-figures forming-comparison">
+            <figure>
+              <a data-gallery-image href="../assets/aim-lab/forming-simulation-profile.png" target="_blank" rel="noopener" aria-label="Open full-size image: Side profile of the simulated sheet deformation">
+                <img src="../assets/aim-lab/forming-simulation-profile-800.webp" srcset="../assets/aim-lab/forming-simulation-profile-400.webp 400w, ../assets/aim-lab/forming-simulation-profile-800.webp 800w" sizes="(max-width: 760px) 92vw, 530px" width="865" height="198" alt="Side profile of the simulated sheet deformation" decoding="async" loading="lazy">
+              </a>
+              <figcaption><strong>Simulated profile</strong>Finite-element prediction of the sheet deformation.</figcaption>
+            </figure>
+            <figure>
+              <a data-gallery-image href="../assets/aim-lab/forming-sheet-profile.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Side view of the physically formed sheet">
+                <img src="../assets/aim-lab/forming-sheet-profile-800.webp" srcset="../assets/aim-lab/forming-sheet-profile-400.webp 400w, ../assets/aim-lab/forming-sheet-profile-800.webp 800w" sizes="(max-width: 760px) 92vw, 530px" width="865" height="147" alt="Side view of the physically formed sheet" decoding="async" loading="lazy">
+              </a>
+              <figcaption><strong>Formed workpiece</strong>Side-view photograph of the sheet after forming.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="project-section" aria-labelledby="project-papers">
+        <h2 id="project-papers">Publications</h2>
+        <ul class="project-resources">
+            <li><a href="https://doi.org/10.1002/rob.70207" target="_blank" rel="noopener">Related path-tracking and forming study · Journal of Field Robotics, 2026</a></li>
+        </ul>
+      </section>
+      <section class="project-section" aria-labelledby="project-demos">
+        <h2 id="project-demos">Video demonstrations</h2>
+        <ul class="video-list project-videos">
+          <li>
+            <a class="video-preview" href="https://www.youtube.com/watch?v=0EKy4VbXYSg" target="_blank" rel="noopener" data-video-id="0EKy4VbXYSg" data-video-title="Incremental-forming demonstration" aria-label="Play video: Incremental-forming demonstration">
+              <img src="https://i.ytimg.com/vi/0EKy4VbXYSg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=0EKy4VbXYSg" target="_blank" rel="noopener">Incremental-forming demonstration on YouTube</a>
+          </li>
+        </ul>
+        <p class="source-links">Images, video and project credits from <a href="https://airoboiitbbs.wixsite.com/aiml" target="_blank" rel="noopener">AIM Lab, IIT Bhubaneswar</a>.</p>
+      </section>
+      <section class="project-section" aria-labelledby="related-projects">
+        <h2 id="related-projects">Related projects</h2>
+        <ul class="project-resources">
+          <li><a href="stewart-platform.html">Stewart Platform Spatial Tracking</a></li>
+          <li><a href="active-lower-limb-exoskeleton.html">Active Lower-Limb Exoskeleton</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

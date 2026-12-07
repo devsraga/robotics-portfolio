@@ -115,3 +115,107 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.forming-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.forming-controls[hidden],
+.forming-comparison figure[hidden] {
+  display: none;
+}
+
+.forming-controls legend {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.forming-controls label {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.forming-controls label:has(input:checked) {
+  border-color: var(--teal);
+  background: var(--discipline-background);
+}
+
+.forming-controls input {
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.forming-views[data-view="simulation"] .forming-comparison,
+.forming-views[data-view="workpiece"] .forming-comparison {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-viewer {
+  width: min(96vw, 1100px);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--navy);
+}
+
+.gallery-viewer::backdrop {
+  background: rgb(7 15 23 / 80%);
+}
+
+.gallery-viewer-content {
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.gallery-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gallery-viewer h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.gallery-viewer figure {
+  margin: 0 0 8px;
+}
+
+.gallery-viewer img {
+  display: block;
+  width: 100%;
+  max-height: 62dvh;
+  object-fit: contain;
+  background: var(--section-tint);
+}
+
+.gallery-viewer figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.gallery-viewer-content > a {
+  display: inline-block;
+  padding-block: 8px;
+  color: var(--teal);
+}

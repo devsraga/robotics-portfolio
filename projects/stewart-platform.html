@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A six-axis Stewart platform follows a moving target using stereo vision and a controller tested on physical hardware.">
+  <title>Stewart Platform Spatial Tracking | Dr. Dev Kunwar Singh Chauhan</title>
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/projects/stewart-platform.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/projects/stewart-platform.html">
+  <meta property="og:title" content="Stewart Platform Spatial Tracking | Dr. Dev Kunwar Singh Chauhan">
+  <meta property="og:description" content="A six-axis Stewart platform follows a moving target using stereo vision and a controller tested on physical hardware.">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/assets/aim-lab/stewart-tracking.jpg">
+  <meta property="og:image:alt" content="Stewart platform and a yellow handheld target used in the tracking demonstration">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../assets/css/video-previews.css?v=2">
+  <link rel="stylesheet" href="../assets/css/aim-lab-gallery.css?v=5">
+  <script src="../assets/js/navigation.js?v=3" defer></script>
+  <script src="../assets/js/video-previews.js" defer></script>
+  <script src="../assets/js/gallery.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../#selected-work">Selected Work</a></li>
+        <li><a href="../#research">Publications</a></li>
+        <li><a href="../#teaching">Teaching</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header class="project-hero">
+      <div class="container">
+        <p class="project-back"><a href="../#selected-work">← Selected Work</a></p>
+        <div class="project-hero-grid">
+          <div>
+            <span class="eyebrow">Robotics and control</span>
+            <h1>Stewart Platform Spatial Tracking</h1>
+            <p class="hero-copy">A six-axis Stewart platform follows a moving target using stereo vision and a controller tested on physical hardware.</p>
+            <p class="project-institution">AIM Lab · IIT Bhubaneswar</p>
+          </div>
+          <figure>
+            <a data-gallery-image href="../assets/aim-lab/stewart-tracking.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Stewart platform and a yellow handheld target used in the tracking demonstration">
+              <img src="../assets/aim-lab/stewart-tracking-480.webp" srcset="../assets/aim-lab/stewart-tracking-400.webp 400w, ../assets/aim-lab/stewart-tracking-480.webp 480w" sizes="(max-width: 760px) 92vw, 530px" width="480" height="360" alt="Stewart platform and a yellow handheld target used in the tracking demonstration" decoding="async">
+            </a>
+            <figcaption>A frame from the AIM Lab handheld-target demonstration.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <div class="container project-content">
+      <section class="project-section" aria-labelledby="project-overview">
+        <h2 id="project-overview">Research overview</h2>
+        <div class="project-overview">
+          <article class="text-panel"><h3>Research question</h3><p>How can a six-degree-of-freedom parallel robot follow a moving object in three-dimensional space and execute paths across multiple planes?</p></article>
+          <article class="text-panel"><h3>My contribution and team</h3><p>I developed and tested the spatial tracking controller during my doctoral research. I worked on vision-assisted target tracking and co-authored the experimental path-tracking study with Prof. Pandu R. Vundavilli, my doctoral supervisor.</p></article>
+          <article class="text-panel"><h3>Approach</h3><p>The object-tracking study used stereo vision to estimate the target position. A feed-forward neural network predicted the platform orientation, which an inverse-kinematics controller translated into actuator motion. A separate path-tracking study combined inverse kinematics with PID control at each actuator.</p></article>
+          <article class="text-panel"><h3>Documented results</h3><p>The object-tracking experiments demonstrated tracking of a moving target on the physical platform. The path-tracking study tested circular paths in multiple planes and used the controller to form a circular feature in an aluminium disc.</p></article>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="project-papers">
+        <h2 id="project-papers">Publications</h2>
+        <ul class="project-resources">
+            <li><a href="https://doi.org/10.1002/rob.70207" target="_blank" rel="noopener">Spatial path tracking study · Journal of Field Robotics, 2026</a></li>
+            <li><a href="https://doi.org/10.1007/s11709-024-1086-y" target="_blank" rel="noopener">Vision-assisted controller study · Frontiers of Structural and Civil Engineering, 2024</a></li>
+        </ul>
+      </section>
+      <section class="project-section" aria-labelledby="project-demos">
+        <h2 id="project-demos">Video demonstrations</h2>
+        <ul class="video-list project-videos">
+          <li>
+            <a class="video-preview" href="https://www.youtube.com/watch?v=dPjrIVUh3xo" target="_blank" rel="noopener" data-video-id="dPjrIVUh3xo" data-video-title="Tracking setup and controller demonstration" aria-label="Play video: Tracking setup and controller demonstration">
+              <img src="../assets/aim-lab/stewart-tracking-setup.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=dPjrIVUh3xo" target="_blank" rel="noopener">Tracking setup and controller demonstration on YouTube</a>
+          </li>
+          <li>
+            <a class="video-preview" href="https://www.youtube.com/watch?v=BV1Z6S3bkKM" target="_blank" rel="noopener" data-video-id="BV1Z6S3bkKM" data-video-title="Handheld-target tracking demonstration" aria-label="Play video: Handheld-target tracking demonstration">
+              <img src="../assets/aim-lab/stewart-tracking.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=BV1Z6S3bkKM" target="_blank" rel="noopener">Handheld-target tracking demonstration on YouTube</a>
+          </li>
+        </ul>
+        <p class="source-links">Images, video and project credits from <a href="https://airoboiitbbs.wixsite.com/aiml" target="_blank" rel="noopener">AIM Lab, IIT Bhubaneswar</a>.</p>
+      </section>
+      <section class="project-section" aria-labelledby="related-projects">
+        <h2 id="related-projects">Related projects</h2>
+        <ul class="project-resources">
+          <li><a href="incremental-forming.html">Incremental Forming</a></li>
+          <li><a href="active-lower-limb-exoskeleton.html">Active Lower-Limb Exoskeleton</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
