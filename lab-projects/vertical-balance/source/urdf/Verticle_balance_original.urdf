@@ -1,0 +1,316 @@
+<?xml version="1.0"?>
+
+<robot name="Verticle_balance">
+
+  <!-- ===================================================== -->
+  <!-- MATERIAL DEFINITIONS                                  -->
+  <!-- ===================================================== -->
+
+  <material name="blue">
+    <color rgba="0 0 1 1"/>
+  </material>
+
+  <material name="green">
+    <color rgba="0 1 0 1"/>
+  </material>
+
+  <material name="red">
+    <color rgba="1 0 0 1"/>
+  </material>
+
+  <material name="rail_yellow">
+    <color rgba="1 0.78 0.05 1"/>
+  </material>
+
+
+  <!-- ===================================================== -->
+  <!-- BASE LINK                                              -->
+  <!-- ===================================================== -->
+
+  <link name="base_link">
+
+    <!-- Visual -->
+    <visual>
+      <geometry>
+        <box size="0.015 1.5 0.25"/>
+      </geometry>
+
+      <origin
+        rpy="0 0 0"
+        xyz="0.0225 0 0"/>
+
+      <material name="rail_yellow">
+        <color rgba="1 0.78 0.05 1"/>
+      </material>
+    </visual>
+
+
+    <!-- Collision -->
+    <collision>
+      <geometry>
+        <box size="0.015 1.5 0.25"/>
+      </geometry>
+
+      <origin
+        rpy="0 0 0"
+        xyz="0.0225 0 0"/>
+    </collision>
+
+
+    <!-- Inertial -->
+    <inertial>
+      <origin
+        xyz="0.0225 0 0"
+        rpy="0 0 0"/>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.19270833"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00522708"
+        iyz="0.0"
+        izz="0.18751875"/>
+
+    </inertial>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- SLIDER LINK                                            -->
+  <!-- ===================================================== -->
+
+  <link name="slider_link">
+
+    <!-- Visual -->
+    <visual>
+      <geometry>
+        <cylinder length="0.015" radius="0.12"/>
+      </geometry>
+
+      <origin
+        rpy="0 1.570796 0"
+        xyz="0.0075 0 0"/>
+
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material>
+    </visual>
+
+
+    <!-- Collision -->
+    <collision>
+      <geometry>
+        <cylinder length="0.015" radius="0.12"/>
+      </geometry>
+
+      <origin
+        rpy="0 1.570796 0"
+        xyz="0.0075 0 0"/>
+    </collision>
+
+
+    <!-- Inertial -->
+    <inertial>
+      <origin
+        xyz="0.0075 0 0"
+        rpy="0 0 0"/>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.00720000"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00361875"
+        iyz="0.0"
+        izz="0.00361875"/>
+    </inertial>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 11                                                 -->
+  <!-- ===================================================== -->
+
+  <link name="link11">
+
+    <!-- Visual -->
+    <visual>
+      <geometry>
+        <cylinder length="0.015" radius="0.1"/>
+      </geometry>
+
+      <origin
+        rpy="0 1.570796 0"
+        xyz="-0.0075 0 0"/>
+
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+    </visual>
+
+
+    <!-- Collision -->
+    <collision>
+      <geometry>
+        <cylinder length="0.015" radius="0.1"/>
+      </geometry>
+
+      <origin
+        rpy="0 1.570796 0"
+        xyz="-0.0075 0 0"/>
+    </collision>
+
+
+    <!-- Inertial -->
+    <inertial>
+      <origin
+        xyz="-0.0075 0 0"
+        rpy="0 0 0"/>
+
+      <mass value="1.0"/>
+
+      <inertia
+        ixx="0.00500000"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00251875"
+        iyz="0.0"
+        izz="0.00251875"/>
+    </inertial>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 12                                                 -->
+  <!-- ===================================================== -->
+
+  <link name="link12">
+
+    <!-- Visual -->
+    <visual>
+      <geometry>
+        <box size="0.015 0.7 0.05"/>
+      </geometry>
+
+      <origin
+        rpy="0 0 0"
+        xyz="-0.0075 0.3 0"/>
+
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material>
+    </visual>
+
+
+    <!-- Collision -->
+    <collision>
+      <geometry>
+        <box size="0.015 0.7 0.05"/>
+      </geometry>
+
+      <origin
+        rpy="0 0 0"
+        xyz="-0.0075 0.3 0"/>
+    </collision>
+
+
+    <!-- Inertial -->
+    <inertial>
+      <origin
+        xyz="-0.0075 0.3 0"
+        rpy="0 0 0"/>
+
+      <mass value="0.5"/>
+
+      <inertia
+        ixx="0.02052083"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00011354"
+        iyz="0.0"
+        izz="0.02042604"/>
+    </inertial>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- PRISMATIC JOINT: BASE → SLIDER LINK                  -->
+  <!-- ===================================================== -->
+
+  <joint
+    name="base_to_slider"
+    type="prismatic">
+
+    <parent link="base_link"/>
+    <child link="slider_link"/>
+
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0"/>
+
+    <!-- Translation axis = Y -->
+    <axis xyz="0 1 0"/>
+
+    <!-- Joint limits: -0.6 m to +0.6 m -->
+    <limit
+      lower="-0.6"
+      upper="0.6"
+      effort="10.0"
+      velocity="1.0"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- REVOLUTE JOINT: SLIDER → LINK 11                     -->
+  <!-- ===================================================== -->
+
+  <joint
+    name="slider_to_link11"
+    type="continuous">
+
+    <parent link="slider_link"/>
+    <child link="link11"/>
+
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0"/>
+
+    <!-- Rotation axis = X -->
+    <axis xyz="1 0 0"/>
+
+    <!-- Joint limits: -180° to +180° -->
+    <limit
+
+      effort="10.0"
+      velocity="1.0"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- FIXED JOINT: LINK 11 → LINK 12                       -->
+  <!-- ===================================================== -->
+
+  <joint
+    name="link11_to_link12"
+    type="fixed">
+
+    <parent link="link11"/>
+    <child link="link12"/>
+
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0"/>
+
+  </joint>
+
+
+</robot>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Lab | Dr. Dev Kunwar Singh Chauhan</title>
+  <meta name="description" content="Hands-on robotics experiments with models, controller code, teaching manuals, and recorded results.">
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Project Lab | Dr. Dev Kunwar Singh Chauhan">
+  <meta property="og:description" content="Robotics experiments for students, starting with the Vertical Balance cart–pole simulation.">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/vertical-balance/media/vertical-balance-rig.png">
+  <meta property="og:image:alt" content="Color-coded cart–pole model with an upright pendulum">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=1">
+  <script src="../assets/js/navigation.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../">Portfolio</a></li>
+        <li><a href="./" aria-current="page">Project Lab</a></li>
+        <li><a href="../#teaching">Teaching</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header class="project-hero lab-heading">
+      <div class="container">
+        <h1>Project Lab</h1>
+        <p class="hero-copy">Hands-on robotics experiments for students. Open a project to find the model, setup instructions, recorded results, and exercises you can try.</p>
+      </div>
+    </header>
+    <section class="container project-content" aria-labelledby="experiments-title">
+      <div class="section-head">
+        <h2 id="experiments-title" class="section-title">Experiments</h2>
+        <p>Newest first</p>
+      </div>
+      <!-- Add each new project as the first list item, with a date and a link to its own folder. -->
+      <ol class="lab-list">
+        <li>
+          <article class="card lab-entry">
+            <a class="lab-entry-image" href="vertical-balance/" aria-label="Open Vertical Balance in CoppeliaSim">
+              <img src="vertical-balance/media/vertical-balance-rig.png" width="1122" height="1122" alt="Cart–pole rig with a motorized red slider and a green upright rod" decoding="async">
+            </a>
+            <div>
+              <p class="meta"><time datetime="2026-12-06">6 December 2026</time> · Simulation and control</p>
+              <h3><a href="vertical-balance/">Vertical Balance in CoppeliaSim</a></h3>
+              <p>Use a single motorized slider to swing a passive rod toward vertical. Compare PID and state feedback using the same test conditions and analyze why the saved runs did not settle.</p>
+              <a class="btn btn-primary" href="vertical-balance/">Open experiment <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

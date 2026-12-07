@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vertical Balance in CoppeliaSim | Project Lab</title>
+  <meta name="description" content="Run a cart–pole swing-up experiment in CoppeliaSim. Download the teaching manual, simulator scene, Python controllers, and sample results.">
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/vertical-balance/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Vertical Balance in CoppeliaSim | Project Lab">
+  <meta property="og:description" content="A cart–pole simulation with state feedback, PID, recorded data, and a reproducible student experiment.">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/vertical-balance/">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/vertical-balance/media/vertical-balance-rig.png">
+  <meta property="og:image:alt" content="Color-coded cart–pole model with an upright pendulum">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=1">
+  <script src="../../assets/js/navigation.js?v=3" defer></script>
+  <script src="../../assets/js/gallery.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header class="project-hero lab-heading">
+      <div class="container">
+        <p class="project-back"><a href="../">← Project Lab</a></p>
+        <div class="project-hero-grid">
+          <div>
+            <span class="eyebrow">Simulation and control</span>
+            <h1>Vertical Balance in CoppeliaSim</h1>
+            <p class="hero-copy">An underactuated cart–pole experiment. Use one motorized slider to swing a passive rod from horizontal toward upright, then compare two feedback controllers.</p>
+            <p class="project-institution"><time datetime="2026-12-06">6 December 2026</time> · Python and URDF</p>
+            <div class="hero-actions lab-actions">
+              <a class="btn btn-primary" href="downloads/vertical-balance-student-kit.zip" download>Download simulation kit (ZIP)</a>
+              <a class="btn btn-light" href="downloads/vertical-balance-teaching-manual.docx" download>Teaching manual (Word)</a>
+            </div>
+          </div>
+          <figure>
+            <a href="media/vertical-balance-rig.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the cart–pole rig illustration">
+              <img src="media/vertical-balance-rig.png" width="1122" height="1122" alt="A green upright rod on a blue passive hinge, mounted on a red slider that moves along a yellow rail" decoding="async">
+            </a>
+            <figcaption>URDF rendering of the cart–pole rig in the upright position.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <nav class="section-index" aria-label="Experiment sections">
+      <div class="container">
+        <a href="#setup">Run the simulation</a>
+        <a href="#control">How it works</a>
+        <a href="#results">Results and data</a>
+        <a href="#exercises">Student exercises</a>
+        <a href="#files">Project files</a>
+      </div>
+    </nav>
+    <div class="container project-content">
+      <section id="setup" class="project-section" aria-labelledby="setup-title">
+        <h2 id="setup-title">Run the simulation</h2>
+        <ol class="lab-steps">
+          <li>Install <a href="https://www.coppeliarobotics.com/" target="_blank" rel="noopener">CoppeliaSim</a> and Python. Extract the simulation kit and open a terminal in its <code>source</code> folder.</li>
+          <li>On macOS or Linux, create the project environment and install its pinned dependencies.
+            <pre><code>python3 -m venv .coppelia-venv
+.coppelia-venv/bin/python -m pip install -r requirements.txt</code></pre>
+            <details>
+              <summary>Windows commands</summary>
+              <pre><code>py -m venv .coppelia-venv
+.\.coppelia-venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre>
+            </details>
+          </li>
+          <li>Open <code>verticle_balance_machine.ttt</code> in CoppeliaSim. Keep the scene and Python scripts together. The scene looks for <code>.coppelia-venv</code> beside the scene file.</li>
+          <li>For a matched comparison, use Bullet 2.78 and a 0.05 s simulation time step. Start with the rod horizontal (0°) and the slider at the center (0 m).</li>
+          <li>Press <strong>Play</strong>. Choose <strong>Yes</strong> for PID or <strong>No</strong> for state feedback. Use <strong>Tune controller</strong> to change gains, and <strong>Show settling plots</strong> to export PNG and CSV when the capture is ready.</li>
+        </ol>
+        <p>The kit also includes a one-second slider direction test, an 85° recovery example, and the Lua importer for rebuilding the scene from the URDF. See the teaching manual for the sequence.</p>
+      </section>
+      <section id="control" class="project-section" aria-labelledby="control-title">
+        <h2 id="control-title">How the controller works</h2>
+        <div class="project-overview">
+          <article class="text-panel">
+            <h3>Energy-based swing-up</h3>
+            <p>The rod swings around a free hinge. The controller times slider acceleration to add energy as the rod swings, while limiting slider speed and slowing its outward motion near the rail ends.</p>
+          </article>
+          <article class="text-panel">
+            <h3>Upright feedback</h3>
+            <p>Near +90°, the controller switches the slider from velocity to force control. Compare state feedback, which uses four measurements, with a PID angle controller that also keeps the slider near center.</p>
+          </article>
+        </div>
+        <figure class="lab-figure">
+          <a href="media/controller-loop.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the controller loop diagram">
+            <img src="media/controller-loop.png" width="1430" height="430" alt="The controller reads both joints, computes a slider command, and the simulator advances the physics and records the measurements" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Simulation cycle from joint measurements to the next motor command.</figcaption>
+        </figure>
+        <details class="lab-details">
+          <summary>Joint axes and angle convention</summary>
+          <p>The rail translates along local +Y and the passive hinge rotates about local X. The hinge angle is 0° at horizontal and +90° at upright.</p>
+          <figure class="lab-figure">
+            <a href="media/joint-axes.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the rig coordinate diagram">
+              <img src="media/joint-axes.png" width="989" height="625" alt="Side view showing slider motion along Y, up along Z, and hinge rotation about X" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Coordinate convention for the URDF and angle measurements.</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section id="results" class="project-section" aria-labelledby="results-title">
+        <h2 id="results-title">Recorded results</h2>
+        <p>Both saved runs switched to force control at 3.90 s and reached the upright region. Neither met the settling criterion within 30 s. The CSVs record the motor mode but omit the selected controller and gains, so the runs are identified by capture order.</p>
+        <figure class="lab-figure">
+          <a href="media/late-upright-response.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the two-run upright error plot">
+            <img src="media/late-upright-response.png" width="1807" height="1037" alt="Late response for Runs A and B, showing repeated upright-error excursions outside the shaded ±1° band" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Upright error over the last 10 seconds. The shaded band is the ±1° target.</figcaption>
+        </figure>
+        <table class="lab-results">
+          <caption>Metrics over 20–30 s of simulation time</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Run A</th><th scope="col">Run B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Peak absolute upright error</th><td>2.50°</td><td>2.41°</td></tr>
+            <tr><th scope="row">RMS upright error</th><td>1.85°</td><td>1.89°</td></tr>
+            <tr><th scope="row">Samples within ±1°</th><td>20.4%</td><td>15.4%</td></tr>
+            <tr><th scope="row">Slider range</th><td>−0.237 to +0.244 m</td><td>−0.382 to +0.435 m</td></tr>
+          </tbody>
+        </table>
+        <div class="link-row lab-actions">
+          <a class="btn btn-light" href="data/run-a.csv" download>Run A (CSV)</a>
+          <a class="btn btn-light" href="data/run-b.csv" download>Run B (CSV)</a>
+        </div>
+        <details class="lab-details">
+          <summary>Motor effort and readback</summary>
+          <figure class="lab-figure">
+            <a href="media/motor-effort.png" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the measured slider effort plot">
+              <img src="media/motor-effort.png" width="1807" height="1005" alt="Run A slider effort over time, and the signed force command compared with the measured force during balance" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Run A illustrates why students should check the force readback sign with a known slider command.</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section id="exercises" class="project-section" aria-labelledby="exercises-title">
+        <h2 id="exercises-title">Student exercises</h2>
+        <ol class="lab-steps">
+          <li>Run both controllers from the same starting pose. For each run, note the controller, gains, physics engine, time step, and run ID.</li>
+          <li>Compare peak and RMS angle error, slider excursion, fraction of samples in band, and settling time. Report whether swing-up reached the target separately from whether the run settled.</li>
+          <li>Change one gain and repeat. Explain what improved or worsened in terms of angle, rail travel, and motor effort.</li>
+        </ol>
+        <p><strong>Settling test:</strong> While balance control is active, hold the angle within ±1°, slider position within ±0.020 m, slider speed at or below 0.020 m/s, and hinge angular speed at or below 5°/s for two continuous simulated seconds.</p>
+      </section>
+      <section id="files" class="project-section" aria-labelledby="files-title">
+        <h2 id="files-title">Project files and references</h2>
+        <ul class="project-resources">
+          <li><a href="downloads/vertical-balance-student-kit.zip" download>Simulation kit (ZIP)</a> with scene, controller scripts, URDF models, manual, diagrams, and both CSV runs.</li>
+          <li><a href="downloads/vertical-balance-teaching-manual.docx" download>Teaching manual (Word)</a> with mechanics, derivations, controller design, and lab exercises.</li>
+          <li><a href="source/urdf/Verticle_balance.urdf" download>Current robot model (URDF)</a></li>
+          <li><a href="https://manual.coppeliarobotics.com/en/importExport.htm" target="_blank" rel="noopener">CoppeliaSim model import documentation</a></li>
+          <li><a href="https://underactuated.mit.edu/acrobot.html" target="_blank" rel="noopener">MIT Underactuated Robotics notes on cart–pole dynamics</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
