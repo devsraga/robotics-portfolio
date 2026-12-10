@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Lab | Dr. Dev Kunwar Singh Chauhan</title>
-  <meta name="description" content="Browse hands-on projects by subject in Robot Operating System, Introduction to AI Robotics, Advanced Robotics, and Control System.">
+  <meta name="description" content="Explore hands-on robotics projects by subject. Each experiment brings together setup instructions, results, and exercises you can try.">
   <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Project Lab | Dr. Dev Kunwar Singh Chauhan">
-  <meta property="og:description" content="Browse robotics projects by subject or try the Vertical Balance cart–pole simulation under Control System.">
+  <meta property="og:description" content="Explore hands-on robotics projects by subject. Each experiment brings together setup instructions, results, and exercises you can try.">
   <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/">
-  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/vertical-balance/media/vertical-balance-rig.png">
-  <meta property="og:image:alt" content="Color-coded cart–pole model with an upright pendulum">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/media/hero.webp">
+  <meta property="og:image:alt" content="A robotic manipulator and a compact mobile robot on a laboratory workbench">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <script src="../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../assets/css/portfolio.css?v=15">
-  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=5">
+  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=6">
   <script src="../assets/js/navigation.js?v=3" defer></script>
 </head>
-<body class="lab-index-page">
+<body class="lab-directory-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav aria-label="Main navigation">
     <div class="container nav-inner">
@@ -39,51 +39,43 @@
     </div>
   </nav>
   <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
-    <header class="project-hero lab-heading">
+    <header class="project-hero lab-heading lab-directory-hero">
       <div class="container">
-        <h1>Project Lab</h1>
-        <p class="hero-copy">Browse hands-on robotics projects by subject. Open a project to find setup instructions, results, and exercises you can try.</p>
+        <div class="lab-hero-grid">
+          <div>
+            <span class="eyebrow">Robotics education</span>
+            <h1>Project Lab</h1>
+            <p class="hero-copy">Explore hands-on robotics projects by subject. Each experiment brings together setup instructions, results, and exercises you can try.</p>
+          </div>
+          <img class="lab-hero-art" src="media/hero.webp" width="1200" height="800" alt="A robotic manipulator and a compact mobile robot on a laboratory workbench" fetchpriority="high" decoding="async">
+        </div>
       </div>
     </header>
-    <nav class="section-index" aria-label="Project subjects">
-      <div class="container">
-        <a href="#robot-operating-system">Robot Operating System</a>
-        <a href="#introduction-to-ai-robotics">Introduction to AI Robotics</a>
-        <a href="#advanced-robotics">Advanced Robotics</a>
-        <a href="#control-system">Control System</a>
+    <nav class="container lab-subject-nav" aria-labelledby="subjects-title">
+      <h2 id="subjects-title">Choose a subject</h2>
+      <div class="lab-subject-grid">
+        <a class="lab-subject-button" id="robot-operating-system" href="robot-operating-system/" data-project-tone="jade">
+          <strong>Robot Operating System</strong>
+          <span>Nodes, topics, and simulation</span>
+          <span class="lab-subject-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lab-subject-button" id="introduction-to-ai-robotics" href="introduction-to-ai-robotics/" data-project-tone="blue">
+          <strong>Introduction to AI Robotics</strong>
+          <span>Perception and decision-making</span>
+          <span class="lab-subject-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lab-subject-button" id="advanced-robotics" href="advanced-robotics/" data-project-tone="plum">
+          <strong>Advanced Robotics</strong>
+          <span>Kinematics and motion planning</span>
+          <span class="lab-subject-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lab-subject-button" id="control-system" href="control-system/" data-project-tone="gold">
+          <strong>Control System</strong>
+          <span>Feedback, stability, and response</span>
+          <span class="lab-subject-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </nav>
-    <!-- Add each project to its subject's .lab-list, newest first. Remove the empty message when a project is added. -->
-    <section id="robot-operating-system" class="container project-section lab-topic" aria-labelledby="robot-operating-system-title">
-      <h2 id="robot-operating-system-title">Robot Operating System</h2>
-      <p>No projects published yet.</p>
-    </section>
-    <section id="introduction-to-ai-robotics" class="container project-section lab-topic" aria-labelledby="introduction-to-ai-robotics-title">
-      <h2 id="introduction-to-ai-robotics-title">Introduction to AI Robotics</h2>
-      <p>No projects published yet.</p>
-    </section>
-    <section id="advanced-robotics" class="container project-section lab-topic" aria-labelledby="advanced-robotics-title">
-      <h2 id="advanced-robotics-title">Advanced Robotics</h2>
-      <p>No projects published yet.</p>
-    </section>
-    <section id="control-system" class="container project-section lab-topic" aria-labelledby="control-system-title">
-      <h2 id="control-system-title">Control System</h2>
-      <ol class="lab-list">
-        <li>
-          <article class="card lab-entry">
-            <a class="lab-entry-image" href="vertical-balance/" aria-label="Open Vertical Balance in CoppeliaSim">
-              <img src="vertical-balance/media/vertical-balance-rig.png" width="1122" height="1122" alt="Cart–pole rig with a motorized red slider and a green upright rod" decoding="async">
-            </a>
-            <div>
-              <p class="meta"><time datetime="2026-12-06">6 December 2026</time> · Simulation and control</p>
-              <h3><a href="vertical-balance/">Vertical Balance in CoppeliaSim</a></h3>
-              <p>Use a single motorized slider to swing a passive rod toward vertical. Compare PID and state feedback using the same test conditions and analyze why the saved runs did not settle.</p>
-              <a class="btn btn-primary" href="vertical-balance/">Open experiment <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </li>
-      </ol>
-    </section>
   </main>
   <footer>
     <div class="container footer-inner">
@@ -91,5 +83,13 @@
       <a href="../#contact">Contact</a>
     </div>
   </footer>
+  <script>
+    function openBookmarkedSubject() {
+      const subject = document.getElementById(window.location.hash.slice(1));
+      if (subject?.matches('.lab-subject-button')) window.location.replace(subject.href);
+    }
+    window.addEventListener('hashchange', openBookmarkedSubject);
+    openBookmarkedSubject();
+  </script>
 </body>
 </html>
