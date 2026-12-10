@@ -16,7 +16,7 @@
   <script src="../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../assets/css/portfolio.css?v=15">
-  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=7">
   <script src="../assets/js/navigation.js?v=3" defer></script>
 </head>
 <body class="lab-directory-page">
@@ -51,8 +51,8 @@
         </div>
       </div>
     </header>
-    <nav class="container lab-subject-nav" aria-labelledby="subjects-title">
-      <h2 id="subjects-title">Choose a subject</h2>
+    <nav class="container lab-subject-nav" aria-label="Project Lab subjects">
+      <p class="lab-subject-intro">Start with a subject that matches your course or sparks your curiosity. Each subject page introduces the field and brings its projects together in one place.</p>
       <div class="lab-subject-grid">
         <a class="lab-subject-button" id="robot-operating-system" href="robot-operating-system/" data-project-tone="jade">
           <strong>Robot Operating System</strong>
@@ -75,6 +75,36 @@
           <span class="lab-subject-arrow" aria-hidden="true">→</span>
         </a>
       </div>
+    </nav>
+    <section class="container lab-learning" aria-labelledby="lab-learning-title">
+      <h2 id="lab-learning-title">Learn robotics by experimenting</h2>
+      <div class="lab-learning-row">
+        <div class="lab-learning-copy">
+          <p>Start with a question you can test. What does a robot need to know before it can move? How does it turn a sensor reading into a useful action? A small simulation gives you a place to try an answer and see what happens.</p>
+          <p>Pick the part that interests you most. Trace a message between ROS nodes, test how a robot recognizes an object, plan a manipulator’s motion, or see how feedback changes the response of a system.</p>
+        </div>
+        <figure class="lab-learning-figure">
+          <img class="lab-hero-art" src="media/ros.webp" width="1200" height="800" alt="Illustration of a LiDAR-equipped mobile robot and a point-cloud map" loading="lazy" decoding="async">
+          <figcaption>A LiDAR map is one way for a mobile robot to represent its surroundings.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-learning-row lab-learning-row-reverse">
+        <div class="lab-learning-copy">
+          <p>Run the original experiment before making changes. In Vertical Balance, watch the green rod swing upright, then pause the replay to compare its motion with the measured angular error.</p>
+          <p>Change one variable and repeat the run. Compare the response with your first result. Even when the rod fails to settle, the measurements can help you explain what changed and decide what to test next.</p>
+          <p>Keep a short record of your setup, what you observed, and what you would try next. That record gives a classmate enough information to reproduce your result or build on it.</p>
+        </div>
+        <figure class="lab-learning-figure">
+          <img class="lab-hero-art" src="vertical-balance/media/state-feedback-replay.webp" width="960" height="640" alt="The green rod near upright in the Vertical Balance CoppeliaSim recording" loading="lazy" decoding="async">
+          <figcaption>A frame from the Vertical Balance simulation during upright feedback.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <nav class="container lab-quick-nav" aria-label="Quick links to Project Lab subjects">
+      <a class="btn btn-light" href="robot-operating-system/" aria-label="ROS, Robot Operating System" title="Robot Operating System">ROS</a>
+      <a class="btn btn-light" href="introduction-to-ai-robotics/" aria-label="AI, Introduction to AI Robotics" title="Introduction to AI Robotics">AI</a>
+      <a class="btn btn-light" href="advanced-robotics/" aria-label="AR, Advanced Robotics" title="Advanced Robotics">AR</a>
+      <a class="btn btn-light" href="control-system/" aria-label="CS, Control System" title="Control System">CS</a>
     </nav>
   </main>
   <footer>
