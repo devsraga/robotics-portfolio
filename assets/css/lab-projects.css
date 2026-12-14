@@ -192,6 +192,21 @@
   padding-block: clamp(28px, 5vw, 48px);
 }
 
+.urdf-workshop-page .project-section {
+  max-width: none;
+}
+
+.urdf-workshop-page .project-section > p {
+  max-width: 82ch;
+}
+
+.urdf-workshop-page .lab-details > pre {
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+}
+
 .lab-projects-list > .lab-empty {
   margin: 0;
   padding: 16px 20px;

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="my_dream_robot">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.32 0.22 0.08" />
+      </geometry>
+      <material name="chassis_color">
+        <color rgba="0.10 0.55 0.48 1" />
+      </material>
+    </visual>
+  </link>
+</robot>

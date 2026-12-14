@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Your First URDF in VS Code | Project Lab</title>
+  <meta name="description" content="Learn URDF through the eight ROS tutorial files, build an original rover, and design a robot of your own. Includes VS Code and Ubuntu 24.04 preview instructions.">
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/urdf-workshop/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Build Your First URDF in VS Code | Project Lab">
+  <meta property="og:description" content="Learn URDF through the eight ROS tutorial files, build an original rover, and design a robot of your own. Includes VS Code and Ubuntu 24.04 preview instructions.">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/urdf-workshop/">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/urdf-workshop/media/beacon-rover.webp">
+  <meta property="og:image:alt" content="Rendering of the Beacon Rover URDF model">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=8">
+  <script src="../../assets/js/navigation.js?v=3" defer></script>
+</head>
+<body class="lab-directory-page urdf-workshop-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header class="project-hero lab-heading lab-directory-hero">
+      <div class="container">
+        <p class="project-back"><a href="../robot-operating-system/">← Robot Operating System</a></p>
+        <div class="lab-hero-grid">
+          <div>
+            <span class="eyebrow">Robot modeling</span>
+            <h1>Build Your First URDF in VS Code</h1>
+            <p class="hero-copy">Learn to describe a robot with links, joints, and simple shapes. Work through the eight official ROS examples, build the Beacon Rover, then design your own robot from scratch.</p>
+            <div class="hero-actions lab-actions">
+              <a class="btn btn-primary" href="models/beacon-rover.urdf" download>Download Beacon Rover</a>
+              <a class="btn btn-light" href="models/dream-robot-starter.urdf" download>Download a one-link starter</a>
+            </div>
+          </div>
+          <figure class="lab-learning-figure">
+            <img class="lab-hero-art" src="media/beacon-rover.webp" width="1200" height="800" alt="The Beacon Rover with a green box chassis, cylindrical wheels, and a spherical gold beacon" fetchpriority="high" decoding="async">
+            <figcaption>Beacon Rover rendered from its URDF at the zero joint pose.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <nav class="section-index" aria-label="Workshop sections">
+      <div class="container">
+        <a href="#vscode">VS Code setup</a>
+        <a href="#official-exercises">Eight ROS exercises</a>
+        <a href="#ubuntu">Ubuntu 24.04</a>
+        <a href="#beacon-rover">Build Beacon Rover</a>
+        <a href="#assignment">Dream robot assignment</a>
+      </div>
+    </nav>
+    <div class="container project-content">
+      <section id="vscode" class="project-section" aria-labelledby="vscode-title">
+        <h2 id="vscode-title">Set up the VS Code preview</h2>
+        <ol class="lab-steps">
+          <li>Get the complete <a href="https://github.com/ros/urdf_tutorial/tree/ros2" target="_blank" rel="noopener">official ROS 2 tutorial package</a> using <strong>Code → Download ZIP</strong> and unzip it. In VS Code, use <strong>File → Open Folder</strong> and select the extracted folder that contains <code>package.xml</code>, <code>urdf/</code>, and <code>meshes/</code>.</li>
+          <li>In <strong>Extensions</strong>, install <a href="https://marketplace.visualstudio.com/items?itemName=smilerobotics.urdf" target="_blank" rel="noopener">URDF by Smile Robotics</a> (<code>smilerobotics.urdf</code>) for XML recognition and snippets. Install <a href="https://marketplace.visualstudio.com/items?itemName=deyuf.urdf-studio" target="_blank" rel="noopener">URDF Studio by Deyu Fu</a> (<code>deyuf.urdf-studio</code>) for the 3D preview, joint controls, link outline, and model checks.</li>
+          <li>Open <code>urdf/01-myfirst.urdf</code>. URDF Studio can open the preview by default. To read or edit the XML, right-click the tab and choose <strong>Reopen Editor With… → Text Editor</strong>. From the source tab, run <strong>URDF Studio: Open Preview</strong> in the Command Palette to bring up the model.</li>
+          <li>Put the XML and preview side by side. Save after each change, check the preview and the Problems panel, and keep a separate practice copy when you edit an upstream file. If you see a missing mesh, reopen the full package folder and check the <code>package://</code> path.</li>
+        </ol>
+      </section>
+      <section id="official-exercises" class="project-section" aria-labelledby="official-title">
+        <h2 id="official-title">Work through the eight official exercises</h2>
+        <p>Read, preview, and try the suggested change in each file before moving to the next. The last file uses xacro to generate the URDF from reusable definitions.</p>
+        <ol class="lab-steps">
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/01-myfirst.urdf" target="_blank" rel="noopener"><code>01-myfirst.urdf</code></a><br>Identify the root link and the geometry inside its visual element. Change one dimension and preview it.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/02-multipleshapes.urdf" target="_blank" rel="noopener"><code>02-multipleshapes.urdf</code></a><br>Find the different primitive shapes and the fixed joints that connect them. Trace each parent and child.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/03-origins.urdf" target="_blank" rel="noopener"><code>03-origins.urdf</code></a><br>Change one translation and one rotation. Predict what moves when you edit a joint origin versus a visual origin.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/04-materials.urdf" target="_blank" rel="noopener"><code>04-materials.urdf</code></a><br>Find a reusable material and change its RGBA color. Check which parts update.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/05-visual.urdf" target="_blank" rel="noopener"><code>05-visual.urdf</code></a><br>Find the mesh references. Keep the original package folder intact so the viewer can load its resources.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/06-flexible.urdf" target="_blank" rel="noopener"><code>06-flexible.urdf</code></a><br>Identify movable joints. Use the joint sliders to test axes and limits.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/07-physics.urdf" target="_blank" rel="noopener"><code>07-physics.urdf</code></a><br>Compare visual and collision shapes. Locate the mass and inertia values and relate them to each link.</li>
+          <li><a href="https://github.com/ros/urdf_tutorial/blob/ros2/urdf/08-macroed.urdf.xacro" target="_blank" rel="noopener"><code>08-macroed.urdf.xacro</code></a><br>Find the repeated parts expressed as xacro macros. Change a property and inspect the expanded model.</li>
+        </ol>
+      </section>
+      <section id="ubuntu" class="project-section" aria-labelledby="ubuntu-title">
+        <h2 id="ubuntu-title">Preview on Ubuntu 24.04</h2>
+        <div class="project-overview">
+          <article class="text-panel">
+            <h3>Browser preview</h3>
+            <p>Open <a href="https://urdf.deyuf.org/" target="_blank" rel="noopener">URDF Studio in the browser</a> if the VS Code preview fails. In a browser with WebGL 2, pick the Beacon Rover file directly. For the ROS examples that reference meshes, open the entire extracted package folder in Chrome or Chromium, then choose the model inside it.</p>
+          </article>
+          <article class="text-panel">
+            <h3>ROS 2 Jazzy and RViz</h3>
+            <p>If the browser preview also fails, use RViz with <a href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html" target="_blank" rel="noopener">ROS 2 Jazzy on Ubuntu 24.04</a>. The tutorial launch file starts the model publisher and joint sliders. Use <code>check_urdf</code> to check the link tree from the terminal.</p>
+          </article>
+        </div>
+        <details class="lab-details">
+          <summary>Ubuntu commands for RViz and validation</summary>
+          <ol class="lab-steps">
+            <li>With the official Jazzy package repository configured, install the tutorial and tools.
+              <pre><code>sudo apt update
+sudo apt install ros-jazzy-urdf-tutorial ros-jazzy-rviz2 ros-jazzy-xacro liburdfdom-tools
+source /opt/ros/jazzy/setup.bash</code></pre>
+            </li>
+            <li>Open an installed example. In RViz, use <code>base_link</code> as the Fixed Frame if needed. Close the launch with <kbd>Ctrl</kbd>+<kbd>C</kbd> before starting another one.
+              <pre><code>ros2 launch urdf_tutorial display.launch.py model:=urdf/01-myfirst.urdf</code></pre>
+            </li>
+            <li>Open a terminal in the folder containing your downloaded <code>beacon-rover.urdf</code>. For this launch command, use a folder path without spaces.
+              <pre><code>check_urdf beacon-rover.urdf
+ros2 launch urdf_tutorial display.launch.py model:="$(realpath beacon-rover.urdf)"</code></pre>
+            </li>
+            <li>To check the downloaded xacro example, run these commands from the extracted tutorial package root.
+              <pre><code>xacro urdf/08-macroed.urdf.xacro -o /tmp/urdf-tutorial-08.urdf
+check_urdf /tmp/urdf-tutorial-08.urdf</code></pre>
+            </li>
+          </ol>
+        </details>
+      </section>
+      <section id="beacon-rover" class="project-section" aria-labelledby="beacon-title">
+        <h2 id="beacon-title">Build the Beacon Rover</h2>
+        <p>Beacon Rover is an original inspection rover with a box chassis, two cylindrical wheels, a spherical rear caster, and a turret carrying a gold beacon. It uses procedural primitives, so the preview needs no mesh files. Keep the completed file open as a reference and build in a separate file.</p>
+        <ol class="lab-steps">
+          <li><strong>Start with one box.</strong> Create a <code>&lt;robot&gt;</code> with a <code>base_link</code> and a box inside <code>&lt;visual&gt;</code>. Start with the dimensions <code>0.32 0.22 0.08</code> m. Preview the box first. Use +X forward, +Y left, and +Z up.</li>
+          <li><strong>Attach the wheels.</strong> Add two cylinder links with radius <code>0.06</code> m and length <code>0.035</code> m. Use continuous joints to attach them to the chassis. Place their centres at <code>0.07 ±0.135 −0.04</code> m in the chassis frame. Rotate each wheel’s visual and collision cylinders by about 90° around X so the cylinders’ physical axles align with the joint axis along Y.</li>
+          <li><strong>Add fixed and movable parts.</strong> Mount the rear sphere with a fixed joint. Add a cylindrical turret with a revolute joint about Z and limits from <code>−1.57</code> to <code>+1.57</code> rad. Attach the beacon slightly forward of the turret axis so the pan is easy to see in the preview.</li>
+          <li><strong>Check each link.</strong> Inspect the tree for one root and a single parent joint per child. Compare visual and collision geometry and inspect each link’s mass and inertia in the completed model. Move the wheels and turret separately and check that the fixed parts follow their parents.</li>
+        </ol>
+        <details class="lab-details">
+          <summary>Example XML for the turret joint</summary>
+          <p>The joint origin places the turret relative to the chassis. The axis and limits define how the turret rotates. The parent and child links must already be defined in the model.</p>
+          <pre><code>&lt;joint name="turret_pan" type="revolute"&gt;
+  &lt;parent link="base_link"/&gt;
+  &lt;child link="sensor_turret"/&gt;
+  &lt;origin xyz="0 0 0.065" rpy="0 0 0"/&gt;
+  &lt;axis xyz="0 0 1"/&gt;
+  &lt;limit lower="-1.57" upper="1.57" effort="1.0" velocity="2.0"/&gt;
+&lt;/joint&gt;</code></pre>
+        </details>
+      </section>
+      <section id="assignment" class="project-section" aria-labelledby="assignment-title">
+        <h2 id="assignment-title">Class assignment · Design your dream robot</h2>
+        <p>Choose a job for your robot and sketch what it should do. Create your own URDF from a blank file or the one-link starter. Use the upstream models and Beacon Rover to check your understanding as you build your own design.</p>
+        <ul class="project-resources">
+          <li>Combine at least three links using boxes, cylinders, or spheres. Include a fixed joint and at least one movable joint with a sensible axis and limits where required.</li>
+          <li>Use meaningful link and joint names, label your dimensions in metres, and add materials so the parts are easy to distinguish. Check for broken references and preview the movement before class.</li>
+          <li>Bring your <code>.urdf</code> file and a screenshot. Demonstrate the model in class and explain its purpose, the link tree, one joint choice, and one change you made after testing.</li>
+        </ul>
+        <p><strong>Class assessment:</strong> Marks are given in class based on the model and demonstration. Be ready to show a working preview and explain your design choices.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
