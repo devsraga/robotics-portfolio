@@ -70,7 +70,7 @@
 
 .lab-subject-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -192,11 +192,13 @@
   padding-block: clamp(28px, 5vw, 48px);
 }
 
-.urdf-workshop-page .project-section {
+.urdf-workshop-page .project-section,
+.line-following-page .project-section {
   max-width: none;
 }
 
-.urdf-workshop-page .project-section > p {
+.urdf-workshop-page .project-section > p,
+.line-following-page .project-section > p {
   max-width: 82ch;
 }
 
@@ -495,6 +497,10 @@
 @media (max-width: 900px) {
   .lab-subject-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-subject-button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .vertical-balance-page .section-index .container {

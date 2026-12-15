@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Differential-Drive Line Following | Project Lab</title>
+  <meta name="description" content="Tune a 3D line-following robot in CoppeliaSim and compare sensor error, wheel speeds, and lap time. Includes the three-hour student lab manual and complete project kit.">
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/3d-line-following/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="3D Differential-Drive Line Following | Project Lab">
+  <meta property="og:description" content="Tune a 3D line-following robot in CoppeliaSim and compare sensor error, wheel speeds, and lap time. Includes the three-hour student lab manual and complete project kit.">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/3d-line-following/">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/3d-line-following/media/rover-detail.webp">
+  <meta property="og:image:alt" content="Blue differential-drive rover with two powered wheels and a front bar of five vision sensors">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=9">
+  <script src="../../assets/js/navigation.js?v=3" defer></script>
+</head>
+<body class="lab-directory-page line-following-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header class="project-hero lab-heading lab-directory-hero">
+      <div class="container">
+        <p class="project-back"><a href="../mobile-robotics/">← Mobile Robotics</a></p>
+        <div class="lab-hero-grid">
+          <div>
+            <span class="eyebrow">Mobile Robotics Lab</span>
+            <h1>3D Differential-Drive Line Following</h1>
+            <p class="hero-copy">Follow a black oval with a two-wheel robot in CoppeliaSim. Tune its proportional steering controller and use the performance plots to explain how your changes affect tracking.</p>
+            <div class="hero-actions lab-actions">
+              <a class="btn btn-primary" href="downloads/REI_3D_Line_Following_Student_Kit.zip" download>Download student kit (ZIP)</a>
+              <a class="btn btn-light" href="downloads/REI_3D_Line_Following_Student_Lab_Manual.docx" download>Lab manual (Word)</a>
+            </div>
+          </div>
+          <img class="lab-hero-art" src="media/rover-detail.webp" width="1000" height="700" alt="Blue differential-drive rover with two powered wheels and a front bar of five vision sensors" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </header>
+    <nav class="section-index" aria-label="Experiment sections">
+      <div class="container">
+        <a href="#setup">Run the simulation</a>
+        <a href="#control">How it works</a>
+        <a href="#performance">Performance plots</a>
+        <a href="#trials">Student trials</a>
+      </div>
+    </nav>
+    <div class="container project-content">
+      <section id="setup" class="project-section" aria-labelledby="setup-title">
+        <h2 id="setup-title">Run the simulation</h2>
+        <ol class="lab-steps">
+          <li>Extract the student kit and start with the three-hour lab manual. The kit includes the tested scene, editable Lua controller and dashboard, a VS Code workspace, and example CSV files.</li>
+          <li>In the CoppeliaSim desktop app, open <code>scene/REI_3D_Line_Following.ttt</code> and press <strong>Play</strong>. Use the kit’s setup instructions for macOS, Windows, or Ubuntu Linux. The reference run was verified in CoppeliaSim 4.10 on macOS.</li>
+          <li>Watch the amber front marker and the five sensor LEDs. A green LED means that sensor sees the line. Move the performance dashboard beside the simulation so both are visible.</li>
+        </ol>
+      </section>
+      <section id="control" class="project-section" aria-labelledby="control-title">
+        <h2 id="control-title">From sensor readings to wheel motion</h2>
+        <div class="project-overview">
+          <article class="text-panel">
+            <h3>Find the line</h3>
+            <p>Five downward-facing vision sensors look for a 48 mm-wide black strip. A reading of <code>01100</code> means the inner-left and centre sensors see the line. Their positions, +30 mm and 0 mm, give an estimated offset of +15 mm.</p>
+          </article>
+          <article class="text-panel">
+            <h3>Steer with proportional feedback</h3>
+            <p>The signed sensor offset sets the requested turn rate. The controller then computes a separate speed for each wheel. CoppeliaSim models the rover’s motion through wheel–floor contact. If the line disappears, the rover searches briefly before requesting zero wheel speed.</p>
+          </article>
+        </div>
+      </section>
+      <section id="performance" class="project-section" aria-labelledby="performance-title">
+        <h2 id="performance-title">Read the performance plots</h2>
+        <p>Compare sensor offset with the target and measured speeds of both wheels. The dashboard shows the latest 20 simulated seconds and reports RMS sensor offset and the percentage of samples where the line was lost. Click <strong>Export CSV</strong> after Stop to save the full run before starting another.</p>
+        <figure class="lab-figure">
+          <a href="media/baseline-plot.webp" target="_blank" rel="noopener" aria-label="Open the baseline plots in a new tab">
+            <img src="media/baseline-plot.webp" width="1330" height="779" loading="lazy" decoding="async" alt="Three plots showing sensor offset and target versus measured left and right wheel speeds over time">
+          </a>
+          <figcaption>Excerpt from an actual baseline run. The rover completed a lap in about 37.8 simulated seconds. The dashboard’s example CSV records 8.18 mm RMS sensor offset and zero line-loss samples.</figcaption>
+        </figure>
+        <div class="link-row lab-actions">
+          <a class="btn btn-light" href="downloads/performance_baseline.csv" download>Download baseline data (CSV)</a>
+        </div>
+      </section>
+      <section id="trials" class="project-section" aria-labelledby="trials-title">
+        <h2 id="trials-title">Student trials</h2>
+        <p>Start at 0.21 m/s, steering gain 36, and dark threshold 0.38. Change one setting at a time and click <strong>Apply tuning</strong>. Record lap time, RMS sensor offset, and line-loss percentage for each run.</p>
+        <ul class="project-resources">
+          <li>Compare steering gains of 24 and 48 at the baseline speed.</li>
+          <li>Restore the default gain and try a forward speed of 0.26 m/s.</li>
+          <li>Start off-centre in a copy of the scene and observe whether the rover reacquires the line or stops.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

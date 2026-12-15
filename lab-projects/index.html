@@ -16,7 +16,7 @@
   <script src="../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../assets/css/portfolio.css?v=15">
-  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=7">
+  <link rel="stylesheet" href="../assets/css/lab-projects.css?v=9">
   <script src="../assets/js/navigation.js?v=3" defer></script>
 </head>
 <body class="lab-directory-page">
@@ -74,6 +74,11 @@
           <span>Feedback, stability, and response</span>
           <span class="lab-subject-arrow" aria-hidden="true">→</span>
         </a>
+        <a class="lab-subject-button" id="mobile-robotics" href="mobile-robotics/" data-project-tone="jade">
+          <strong>Mobile Robotics</strong>
+          <span>Locomotion, sensing, and navigation</span>
+          <span class="lab-subject-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </nav>
     <section class="container lab-learning" aria-labelledby="lab-learning-title">
@@ -109,12 +114,23 @@
           <figcaption>Beacon Rover rendered from the workshop’s URDF model.</figcaption>
         </figure>
       </div>
+      <div class="lab-learning-row lab-learning-row-reverse" id="line-following-preview">
+        <div class="lab-learning-copy">
+          <h3 class="portfolio-subheading">Tune a robot to follow a line</h3>
+          <p>Five sensors tell a two-wheel rover where the black line is. In the <a href="3d-line-following/">3D Line Following lab</a>, change the steering gain or speed and compare the rover’s motion with its live sensor and wheel-speed plots.</p>
+        </div>
+        <figure class="lab-learning-figure">
+          <img class="lab-hero-art" src="3d-line-following/media/rover-detail.webp" width="1000" height="700" alt="A blue differential-drive rover with five front sensors positioned over the black track in CoppeliaSim" loading="lazy" decoding="async">
+          <figcaption>The line-following rover and its five-sensor bar in CoppeliaSim.</figcaption>
+        </figure>
+      </div>
     </section>
     <nav class="container lab-quick-nav" aria-label="Quick links to Project Lab subjects">
       <a class="btn btn-light" href="robot-operating-system/" aria-label="ROS, Robot Operating System" title="Robot Operating System">ROS</a>
       <a class="btn btn-light" href="introduction-to-ai-robotics/" aria-label="AI, Introduction to AI Robotics" title="Introduction to AI Robotics">AI</a>
       <a class="btn btn-light" href="advanced-robotics/" aria-label="AR, Advanced Robotics" title="Advanced Robotics">AR</a>
       <a class="btn btn-light" href="control-system/" aria-label="CS, Control System" title="Control System">CS</a>
+      <a class="btn btn-light" href="mobile-robotics/" aria-label="MR, Mobile Robotics" title="Mobile Robotics">MR</a>
     </nav>
   </main>
   <footer>
