@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3D Differential-Drive Line Following | Project Lab</title>
-  <meta name="description" content="Tune a 3D line-following robot in CoppeliaSim and compare sensor error, wheel speeds, and lap time. Includes the three-hour student lab manual and complete project kit.">
+  <meta name="description" content="Tune a 3D line-following robot in CoppeliaSim and compare sensor error, wheel speeds, and lap time. Includes a three-hour lab manual, a five-sensor student handout, and the complete project kit.">
   <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/3d-line-following/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="3D Differential-Drive Line Following | Project Lab">
-  <meta property="og:description" content="Tune a 3D line-following robot in CoppeliaSim and compare sensor error, wheel speeds, and lap time. Includes the three-hour student lab manual and complete project kit.">
+  <meta property="og:description" content="Tune a 3D line-following robot in CoppeliaSim and compare sensor error, wheel speeds, and lap time. Includes a three-hour lab manual, a five-sensor student handout, and the complete project kit.">
   <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/3d-line-following/">
   <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/3d-line-following/media/rover-detail.webp">
   <meta property="og:image:alt" content="Blue differential-drive rover with two powered wheels and a front bar of five vision sensors">
@@ -16,8 +16,10 @@
   <script src="../../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
-  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=9">
+  <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=10">
   <script src="../../assets/js/navigation.js?v=3" defer></script>
+  <script src="../../assets/js/gallery.js?v=1" defer></script>
 </head>
 <body class="lab-directory-page line-following-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -49,7 +51,7 @@
             <p class="hero-copy">Follow a black oval with a two-wheel robot in CoppeliaSim. Tune its proportional steering controller and use the performance plots to explain how your changes affect tracking.</p>
             <div class="hero-actions lab-actions">
               <a class="btn btn-primary" href="downloads/REI_3D_Line_Following_Student_Kit.zip" download>Download student kit (ZIP)</a>
-              <a class="btn btn-light" href="downloads/REI_3D_Line_Following_Student_Lab_Manual.docx" download>Lab manual (Word)</a>
+              <a class="btn btn-light" href="#resources">Manual and handout</a>
             </div>
           </div>
           <img class="lab-hero-art" src="media/rover-detail.webp" width="1000" height="700" alt="Blue differential-drive rover with two powered wheels and a front bar of five vision sensors" fetchpriority="high" decoding="async">
@@ -59,54 +61,140 @@
     <nav class="section-index" aria-label="Experiment sections">
       <div class="container">
         <a href="#setup">Run the simulation</a>
-        <a href="#control">How it works</a>
+        <a href="#sensors">Five sensors</a>
+        <a href="#control">Steering and control</a>
         <a href="#performance">Performance plots</a>
         <a href="#trials">Student trials</a>
+        <a href="#resources">Downloads</a>
       </div>
     </nav>
     <div class="container project-content">
       <section id="setup" class="project-section" aria-labelledby="setup-title">
         <h2 id="setup-title">Run the simulation</h2>
-        <ol class="lab-steps">
-          <li>Extract the student kit and start with the three-hour lab manual. The kit includes the tested scene, editable Lua controller and dashboard, a VS Code workspace, and example CSV files.</li>
-          <li>In the CoppeliaSim desktop app, open <code>scene/REI_3D_Line_Following.ttt</code> and press <strong>Play</strong>. Use the kit’s setup instructions for macOS, Windows, or Ubuntu Linux. The reference run was verified in CoppeliaSim 4.10 on macOS.</li>
-          <li>Watch the amber front marker and the five sensor LEDs. A green LED means that sensor sees the line. Move the performance dashboard beside the simulation so both are visible.</li>
-        </ol>
+        <div class="project-overview lesson-setup">
+          <ol class="lab-steps">
+            <li>Extract the student kit. Read the handout for the sensing and steering principles, then use the three-hour manual for the lab procedure and observation tables.</li>
+            <li>Open <code>scene/REI_3D_Line_Following.ttt</code> in the CoppeliaSim desktop app and press <strong>Play</strong>. The kit includes instructions for macOS, Windows, and Ubuntu. The reference configuration was tested on macOS with CoppeliaSim 4.10 and Bullet 2.78.</li>
+            <li>Find the amber front marker and five sensor LEDs. Move the performance dashboard beside the scene and watch the first lap before changing settings.</li>
+          </ol>
+          <figure class="lab-figure">
+            <a href="media/oval-track.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the CoppeliaSim course overview">
+              <img src="media/oval-track.webp" width="1000" height="700" loading="lazy" decoding="async" alt="Overhead simulation view of the rover on the black oval">
+            </a>
+            <figcaption>The CoppeliaSim course has a 48 mm-wide strip and a centreline about 7.70 m long.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="sensors" class="project-section" aria-labelledby="sensors-title">
+        <h2 id="sensors-title">Read the five-sensor array</h2>
+        <p>Read the mask from the robot’s far left to its far right. A <code>1</code> means that the sensor sees dark. The bar is 156 mm across and 38 mm deep, with sensor centres 30 mm apart. Each sensor samples an 18 × 18 mm patch using an 8 × 8 image. Select the diagram for a closer look.</p>
+        <figure class="lab-figure">
+          <a href="media/sensor-bar.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the dimensioned sensor diagram">
+            <img src="media/sensor-bar.webp" width="2002" height="1364" loading="lazy" decoding="async" alt="Top-view diagram showing the five sensing positions, sensor spacing, and how the line produces 01100, 00100, and 00000">
+          </a>
+          <figcaption>Dimensioned sensor bar and worked readings from the three-hour lab manual.</figcaption>
+        </figure>
+        <table class="lab-results lesson-mask-table">
+          <caption>Using the mean position of all dark readings</caption>
+          <thead><tr><th scope="col">Mask</th><th scope="col">Estimated offset</th><th scope="col">Rover response</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>01100</code></th><td>(+30 + 0) ÷ 2 = +15 mm</td><td>Steer left</td></tr>
+            <tr><th scope="row"><code>00100</code></th><td>0 mm</td><td>Drive straight</td></tr>
+            <tr><th scope="row"><code>00110</code></th><td>(0 − 30) ÷ 2 = −15 mm</td><td>Steer right</td></tr>
+            <tr><th scope="row"><code>00000</code></th><td>Undefined</td><td>Search briefly, then stop if the line remains lost</td></tr>
+          </tbody>
+        </table>
+        <p>An all-dark reading can also average to zero. Check the mask when interpreting the plots, especially at a wide strip or junction.</p>
       </section>
       <section id="control" class="project-section" aria-labelledby="control-title">
         <h2 id="control-title">From sensor readings to wheel motion</h2>
         <div class="project-overview">
           <article class="text-panel">
-            <h3>Find the line</h3>
-            <p>Five downward-facing vision sensors look for a 48 mm-wide black strip. A reading of <code>01100</code> means the inner-left and centre sensors see the line. Their positions, +30 mm and 0 mm, give an estimated offset of +15 mm.</p>
+            <h3>Proportional steering</h3>
+            <p>The simulation uses the current offset <var>e</var> in metres to set the yaw rate, <var>ω</var> = <var>K</var><sub>p</sub><var>e</var>. For <code>01100</code>, the default gain of 36 gives 36 × 0.015 = +0.54 rad/s. The controller slows the rover during turns and limits the commanded yaw rate.</p>
           </article>
           <article class="text-panel">
-            <h3>Steer with proportional feedback</h3>
-            <p>The signed sensor offset sets the requested turn rate. The controller then computes a separate speed for each wheel. CoppeliaSim models the rover’s motion through wheel–floor contact. If the line disappears, the rover searches briefly before requesting zero wheel speed.</p>
+            <h3>Differential drive</h3>
+            <p>The wheels are 246 mm apart and each has a 54 mm radius. With the curved-path speed reduced to about 0.192 m/s in this example, the left wheel targets 2.33 rad/s and the right targets 4.79 rad/s. The faster right wheel turns the robot left.</p>
           </article>
         </div>
+        <details class="lab-details lesson-hardware">
+          <summary>How the same feedback loop works on hardware</summary>
+          <p>The student handout uses a physical robot to explain infrared reflectance, feedback, and PWM. In the CoppeliaSim lab, rendered vision sensors supply the readings and the controller sends angular-speed targets to the wheel joints.</p>
+          <figure class="lab-figure">
+            <a href="media/hardware-feedback.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the hardware feedback diagram">
+              <img src="media/hardware-feedback.webp" width="1246" height="366" loading="lazy" decoding="async" alt="A block diagram with line reference, error calculation, controller, PWM motor driver, robot motion, and infrared sensor feedback">
+            </a>
+            <figcaption>The hardware feedback loop from the student handout. The simulation implements proportional steering.</figcaption>
+          </figure>
+          <div class="project-overview lesson-figures">
+            <figure class="lab-figure">
+              <a href="media/ir-reflectance.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the infrared reflectance diagram">
+                <img src="media/ir-reflectance.webp" width="1246" height="467" loading="lazy" decoding="async" alt="Schematic showing stronger infrared return from a light surface and weaker return from a dark strip">
+              </a>
+              <figcaption>Reflectance sensing. Calibrate against your actual floor and strip when working with hardware.</figcaption>
+            </figure>
+            <figure class="lab-figure">
+              <a href="media/pwm-waveforms.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the PWM waveforms">
+                <img src="media/pwm-waveforms.webp" width="1246" height="442" loading="lazy" decoding="async" alt="Three pulse-width modulation waveforms with 25, 50, and 75 percent duty cycles">
+              </a>
+              <figcaption>PWM changes how long the motor driver applies voltage in each switching period.</figcaption>
+            </figure>
+          </div>
+        </details>
       </section>
       <section id="performance" class="project-section" aria-labelledby="performance-title">
         <h2 id="performance-title">Read the performance plots</h2>
-        <p>Compare sensor offset with the target and measured speeds of both wheels. The dashboard shows the latest 20 simulated seconds and reports RMS sensor offset and the percentage of samples where the line was lost. Click <strong>Export CSV</strong> after Stop to save the full run before starting another.</p>
+        <p>Use the offset plot to see how far the line is estimated to be from the sensor centre. The wheel plots compare target and measured speeds over the latest 20 simulated seconds. The full CSV carries every sample from the run.</p>
         <figure class="lab-figure">
-          <a href="media/baseline-plot.webp" target="_blank" rel="noopener" aria-label="Open the baseline plots in a new tab">
-            <img src="media/baseline-plot.webp" width="1330" height="779" loading="lazy" decoding="async" alt="Three plots showing sensor offset and target versus measured left and right wheel speeds over time">
+          <a href="media/baseline-plot.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the baseline performance plots">
+            <img src="media/baseline-plot.webp" width="1330" height="779" loading="lazy" decoding="async" alt="Baseline time traces for sensor offset and target and measured speeds of the left and right wheels">
           </a>
-          <figcaption>Excerpt from an actual baseline run. The rover completed a lap in about 37.8 simulated seconds. The dashboard’s example CSV records 8.18 mm RMS sensor offset and zero line-loss samples.</figcaption>
+          <figcaption>Baseline excerpt from the lab manual. The reference lap took about 37.8 simulated seconds. The example CSV reports 8.18 mm RMS sensor offset and zero line-loss samples.</figcaption>
         </figure>
+        <div class="project-overview">
+          <article class="text-panel">
+            <h3>Compare tracking</h3>
+            <p>Use RMS sensor offset for valid detections and report line-loss percentage alongside it. Keep valid zero readings and skip blank offsets when calculating RMS.</p>
+          </article>
+          <article class="text-panel">
+            <h3>Keep your data</h3>
+            <p>After Stop, click <strong>Export CSV</strong> before starting another run. Import the sensor-mask column as text so patterns such as <code>00100</code> retain their leading zeros.</p>
+          </article>
+        </div>
         <div class="link-row lab-actions">
           <a class="btn btn-light" href="downloads/performance_baseline.csv" download>Download baseline data (CSV)</a>
         </div>
       </section>
       <section id="trials" class="project-section" aria-labelledby="trials-title">
-        <h2 id="trials-title">Student trials</h2>
-        <p>Start at 0.21 m/s, steering gain 36, and dark threshold 0.38. Change one setting at a time and click <strong>Apply tuning</strong>. Record lap time, RMS sensor offset, and line-loss percentage for each run.</p>
-        <ul class="project-resources">
-          <li>Compare steering gains of 24 and 48 at the baseline speed.</li>
-          <li>Restore the default gain and try a forward speed of 0.26 m/s.</li>
-          <li>Start off-centre in a copy of the scene and observe whether the rover reacquires the line or stops.</li>
-        </ul>
+        <h2 id="trials-title">Plan your three-hour lab</h2>
+        <ol class="lab-steps">
+          <li><strong>0–45 min</strong> Open the scene, identify the sensors and wheel joints, and predict the turn for <code>00110</code>.</li>
+          <li><strong>45–80 min</strong> Record two baseline runs at 0.21 m/s, gain 36, and threshold 0.38. Run each for about 45 simulated seconds and time the first complete lap.</li>
+          <li><strong>80–120 min</strong> Compare gains of 24 and 48. Then restore the default gain and try 0.26 m/s. Change one variable per trial and compare the same time window.</li>
+          <li><strong>120–145 min</strong> In a scene copy, test the 30 mm and 210 mm starting offsets from the manual. Note whether the rover recovers or finishes its search and stops.</li>
+          <li><strong>145–180 min</strong> Complete the observation tables and compare lap time, RMS offset, and line loss. Bring annotated plots and the exported CSVs to your demonstration.</li>
+        </ol>
+      </section>
+      <section id="resources" class="project-section" aria-labelledby="resources-title">
+        <h2 id="resources-title">Student downloads and references</h2>
+        <div class="lesson-resource-grid">
+          <article class="text-panel lesson-resource">
+            <h3>Three-hour lab manual</h3>
+            <p>Session plan, worked calculations, run instructions, observation tables, and troubleshooting.</p>
+            <a class="btn btn-light" href="downloads/REI_3D_Line_Following_Student_Lab_Manual.docx" download>Download manual (Word)</a>
+          </article>
+          <article class="text-panel lesson-resource">
+            <h3>Five-sensor student handout</h3>
+            <p>Read before the lab for reflectance sensing, differential-drive kinematics, PWM, and feedback control.</p>
+            <a class="btn btn-light" href="downloads/Line_Following_Robot_Student_Handout_5_Sensors.docx" download>Download handout (Word)</a>
+          </article>
+          <article class="text-panel lesson-resource">
+            <h3>Complete CoppeliaSim kit</h3>
+            <p>Ready-to-run scene, editable Lua, VS Code workspace, lab manual, and baseline CSVs.</p>
+            <a class="btn btn-primary" href="downloads/REI_3D_Line_Following_Student_Kit.zip" download>Download kit (ZIP)</a>
+          </article>
+        </div>
       </section>
     </div>
   </main>

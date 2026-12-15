@@ -202,6 +202,65 @@
   max-width: 82ch;
 }
 
+.line-following-page .project-section {
+  padding-bottom: clamp(26px, 4vw, 40px);
+}
+
+.line-following-page .project-section + .project-section {
+  padding-top: clamp(26px, 4vw, 40px);
+}
+
+.line-following-page .project-section > :last-child {
+  margin-bottom: 0;
+}
+
+.lesson-setup {
+  align-items: center;
+}
+
+.lesson-setup .lab-steps,
+.lesson-setup .lab-figure {
+  margin-block: 0;
+}
+
+.lesson-mask-table {
+  margin-block: 18px 16px;
+}
+
+.lesson-mask-table th:first-child {
+  width: 18%;
+}
+
+.lesson-mask-table :is(th, td):not(:first-child) {
+  width: 41%;
+}
+
+.lesson-hardware {
+  margin-top: 18px;
+}
+
+.lesson-figures .lab-figure a {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 5 / 2;
+}
+
+.lesson-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lesson-resource {
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-resource .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .urdf-workshop-page .lab-details > pre {
   overflow: auto;
   padding: 12px;
@@ -480,13 +539,15 @@
   margin-bottom: 0;
 }
 
-.vertical-balance-page .section-index .container {
+.vertical-balance-page .section-index .container,
+.line-following-page .section-index .container {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0 8px;
 }
 
-.vertical-balance-page .section-index a {
+.vertical-balance-page .section-index a,
+.line-following-page .section-index a {
   justify-content: center;
   min-height: 44px;
   padding: 4px;
@@ -503,7 +564,8 @@
     grid-column: 1 / -1;
   }
 
-  .vertical-balance-page .section-index .container {
+  .vertical-balance-page .section-index .container,
+  .line-following-page .section-index .container {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -514,7 +576,8 @@
 
 @media (max-width: 760px) {
   .lab-hero-grid,
-  .lab-learning-row {
+  .lab-learning-row,
+  .lesson-resource-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -533,7 +596,8 @@
     min-height: 72px;
   }
 
-  .vertical-balance-page .section-index .container {
+  .vertical-balance-page .section-index .container,
+  .line-following-page .section-index .container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
