@@ -17,9 +17,10 @@
   <link rel="stylesheet" href="../../assets/css/site.css?v=6">
   <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
   <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
-  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=10">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=11">
   <script src="../../assets/js/navigation.js?v=3" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
+  <script src="lap-loop.js?v=1" defer></script>
 </head>
 <body class="lab-directory-page line-following-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -77,11 +78,17 @@
             <li>Open <code>scene/REI_3D_Line_Following.ttt</code> in the CoppeliaSim desktop app and press <strong>Play</strong>. The kit includes instructions for macOS, Windows, and Ubuntu. The reference configuration was tested on macOS with CoppeliaSim 4.10 and Bullet 2.78.</li>
             <li>Find the amber front marker and five sensor LEDs. Move the performance dashboard beside the scene and watch the first lap before changing settings.</li>
           </ol>
-          <figure class="lab-figure">
-            <a href="media/oval-track.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the CoppeliaSim course overview">
-              <img src="media/oval-track.webp" width="1000" height="700" loading="lazy" decoding="async" alt="Overhead simulation view of the rover on the black oval">
+          <figure class="lab-figure lesson-loop">
+            <a href="media/oval-track.webp" data-gallery-image target="_blank" rel="noopener" aria-label="Enlarge the still view of the CoppeliaSim course">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/line-following-lap-still.webp">
+                <img src="media/line-following-lap.gif" width="640" height="448" loading="lazy" decoding="async" alt="Overhead view of the differential-drive rover following the black oval in CoppeliaSim">
+              </picture>
             </a>
-            <figcaption>The CoppeliaSim course has a 48 mm-wide strip and a centreline about 7.70 m long.</figcaption>
+            <figcaption>
+              One lap recorded in CoppeliaSim. The strip is 48 mm wide and its centreline is about 7.70 m long.
+              <button class="btn btn-light" type="button" hidden>Stop animation</button>
+            </figcaption>
           </figure>
         </div>
       </section>

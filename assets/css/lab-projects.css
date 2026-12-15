@@ -387,6 +387,16 @@
   text-align: center;
 }
 
+.lesson-loop figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.lesson-loop button[hidden] {
+  display: none;
+}
+
 .lab-details {
   margin-top: 16px;
   padding: 0 clamp(12px, 2vw, 20px);
