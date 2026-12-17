@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptable Robotic Manipulation | Project Lab</title>
+  <meta name="description" content="K Vinoth Kumar’s B.Tech project on vision-conditioned Diffusion Policy for a physical robot arm, supervised by Dr. Dev Kunwar Singh Chauhan.">
+  <link rel="canonical" href="https://devsraga.github.io/robotics-portfolio/lab-projects/adaptable-robotic-manipulation/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Adaptable Robotic Manipulation Using Imitation Learning and Meta-Learning">
+  <meta property="og:description" content="A B.Tech project by K Vinoth Kumar at Amrita Vishwa Vidyapeetham, with a physical robot demonstration and two simulated Panda tasks.">
+  <meta property="og:url" content="https://devsraga.github.io/robotics-portfolio/lab-projects/adaptable-robotic-manipulation/">
+  <meta property="og:image" content="https://devsraga.github.io/robotics-portfolio/lab-projects/adaptable-robotic-manipulation/media/hardware.webp">
+  <meta property="og:image:alt" content="K Vinoth Kumar operating a robot arm with a handheld controller">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/video-previews.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=12">
+  <script src="../../assets/js/navigation.js?v=3" defer></script>
+  <script src="../../assets/js/video-previews.js?v=1" defer></script>
+</head>
+<body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="plum" tabindex="-1">
+    <header class="project-hero lab-heading lab-directory-hero">
+      <div class="container">
+        <p class="project-back"><a href="../advanced-robotics/">← Advanced Robotics</a></p>
+        <div class="lab-hero-grid">
+          <div>
+            <span class="eyebrow">B.Tech student project · April 2026</span>
+            <h1>Adaptable Robotic Manipulation Using Imitation Learning and Meta-Learning</h1>
+            <p class="hero-copy">Can a robot arm learn manipulation from joystick demonstrations and use camera feedback to guide its actions? K Vinoth Kumar built and tested the pipeline on a physical arm.</p>
+            <div class="hero-actions lab-actions">
+              <a class="btn btn-primary" href="#demonstrations">Watch the demonstrations</a>
+            </div>
+          </div>
+          <figure class="lab-learning-figure">
+            <img class="lab-hero-art" src="media/hardware.webp" width="480" height="360" alt="K Vinoth Kumar with a handheld controller beside a white robot arm on the lab bench" fetchpriority="high" decoding="async">
+            <figcaption>Joystick teleoperation on the physical robot. Image from the AI and Robotics Lab demonstration.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <div class="container project-content">
+      <section class="project-section" aria-labelledby="approach-title">
+        <h2 id="approach-title">From demonstrations to robot control</h2>
+        <ol class="lab-steps">
+          <li><strong>Record demonstrations.</strong> Vinoth built a two-camera setup and used joystick teleoperation to collect visual observations and corresponding actions on the physical robot.</li>
+          <li><strong>Train the policy.</strong> A conditional U-Net learned to denoise and predict sequences of robot actions from camera observations using Diffusion Policy.</li>
+          <li><strong>Deploy on the arm.</strong> The trained policy ran in closed loop, using fresh visual observations to update the predicted actions during execution.</li>
+        </ol>
+        <div class="project-overview">
+          <article class="text-panel">
+            <h3>Demonstrated on hardware</h3>
+            <p>The report describes smooth, visually conditioned motion on the physical robot and a working pipeline from demonstration collection to on-robot inference.</p>
+          </article>
+          <article class="text-panel">
+            <h3>Meta-learning work in progress</h3>
+            <p>Vinoth partially implemented Model-Agnostic Meta-Learning (MAML) to explore whether the policy could adapt to task variants with fewer demonstrations. Rapid adaptation remains an open question for this project.</p>
+          </article>
+        </div>
+      </section>
+      <section id="demonstrations" class="project-section" aria-labelledby="demos-title">
+        <h2 id="demos-title">Video demonstrations</h2>
+        <ul class="video-list manipulation-videos">
+          <li>
+            <a class="video-preview" href="https://youtu.be/YlkQ1u9DEh0" target="_blank" rel="noopener" data-video-id="YlkQ1u9DEh0" data-video-title="Physical robot imitation learning demonstration" aria-label="Play the physical robot imitation learning demonstration">
+              <img src="media/hardware.webp" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+            <h3>Physical robot</h3>
+            <p>Vinoth’s imitation-learning demonstration on the lab arm.</p>
+            <a href="https://youtu.be/YlkQ1u9DEh0" target="_blank" rel="noopener">Watch the physical robot on YouTube</a>
+          </li>
+          <li>
+            <a class="video-preview" href="https://www.youtube.com/shorts/AdGB0-OURWE" target="_blank" rel="noopener" data-video-id="AdGB0-OURWE" data-video-title="Simulated Panda can task" aria-label="Play the simulated Panda can task">
+              <img src="media/panda-can.webp" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+            <h3>Panda can task</h3>
+            <p>Simulated Panda arm with a diffusion policy trained for 250 epochs, as labeled in the clip.</p>
+            <a href="https://www.youtube.com/shorts/AdGB0-OURWE" target="_blank" rel="noopener">Watch the can task on YouTube</a>
+          </li>
+          <li>
+            <a class="video-preview" href="https://www.youtube.com/shorts/L44pT3xj10k" target="_blank" rel="noopener" data-video-id="L44pT3xj10k" data-video-title="Simulated Panda square task" aria-label="Play the simulated Panda square task">
+              <img src="media/panda-square.webp" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true">▶</span>
+            </a>
+            <h3>Panda square task</h3>
+            <p>Simulated Panda arm with a diffusion policy trained for 200 epochs, as labeled in the clip.</p>
+            <a href="https://www.youtube.com/shorts/L44pT3xj10k" target="_blank" rel="noopener">Watch the square task on YouTube</a>
+          </li>
+        </ul>
+        <p class="source-links">Videos and preview images from the <a href="https://www.youtube.com/@aiandroboticslab206" target="_blank" rel="noopener">AI and Robotics Lab YouTube channel</a>.</p>
+      </section>
+      <section class="project-section" aria-labelledby="credits-title">
+        <h2 id="credits-title">Project credits</h2>
+        <ul class="project-resources">
+          <li><strong>Student</strong> · K Vinoth Kumar, B.Tech in Automation &amp; Robotics Engineering</li>
+          <li><strong>Project supervisor</strong> · Dr. Dev Kunwar Singh Chauhan, Department of Mechanical Engineering</li>
+          <li><strong>Institution</strong> · Amrita School of Engineering, Amrita Vishwa Vidyapeetham, Chennai</li>
+          <li><strong>Source</strong> · <cite>Adaptable Robotic Manipulation Using Imitation Learning and Meta Learning</cite>, B.Tech project report, April 2026</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -319,6 +319,27 @@
   margin-top: 16px;
 }
 
+.manipulation-videos {
+  --media-gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.manipulation-videos > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.manipulation-videos > li > a:last-child {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 760px) {
+  .manipulation-videos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .lab-heading .project-institution {
   margin-top: 14px;
 }
