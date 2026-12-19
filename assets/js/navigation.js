@@ -1,3 +1,21 @@
+function removeFacebookClickId() {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("fbclid")) return;
+
+  // Preserve the exact spelling and encoding of the other query parameters.
+  url.search = url.search.slice(1).split("&")
+    .filter((field) => !new URLSearchParams("?" + field).has("fbclid"))
+    .join("&");
+
+  try {
+    window.history.replaceState(window.history.state, "", url);
+  } catch {
+    // Navigation should still work if an embedded browser blocks history changes.
+  }
+}
+
+removeFacebookClickId();
+
 const menuButton = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector("#site-links");
 const compactNav = window.matchMedia("(max-width: 1150px)");
