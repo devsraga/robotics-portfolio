@@ -19,9 +19,11 @@
   <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
   <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=11">
   <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <link rel="stylesheet" href="trial-check.css?v=1">
   <script src="../../assets/js/navigation.js?v=4" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
   <script src="lap-loop.js?v=1" defer></script>
+  <script src="trial-check.js?v=1" defer></script>
 </head>
 <body class="lab-directory-page line-following-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -54,6 +56,7 @@
             <div class="hero-actions lab-actions">
               <a class="btn btn-primary" href="downloads/REI_3D_Line_Following_Student_Kit.zip" download>Download student kit (ZIP)</a>
               <a class="btn btn-light" href="#resources">Manual and handout</a>
+              <a class="btn btn-light" href="#check-results">Check your results</a>
             </div>
           </div>
           <img class="lab-hero-art" src="media/rover-detail.webp" width="1000" height="700" alt="Blue differential-drive rover with two powered wheels and a front bar of five vision sensors" fetchpriority="high" decoding="async">
@@ -183,6 +186,57 @@
           <li><strong>120–145 min</strong> In a scene copy, test the 30 mm and 210 mm starting offsets from the manual. Note whether the rover recovers or finishes its search and stops.</li>
           <li><strong>145–180 min</strong> Complete the observation tables and compare lap time, RMS offset, and line loss. Bring annotated plots and the exported CSVs to your demonstration.</li>
         </ol>
+      </section>
+      <section id="check-results" class="project-section" aria-labelledby="check-title">
+        <h2 id="check-title">Check your results</h2>
+        <p><strong>Practice only.</strong> Use your instructor’s private classroom link for submission. This check runs in your browser. It never sends or saves your files or results. <a href="#classroom">See what to submit</a>.</p>
+        <div class="project-overview">
+          <article class="text-panel trial-reader">
+            <h3>Preview your runs</h3>
+            <p id="trial-help">Choose one to five original CSV files from <strong>Export CSV</strong> in CoppeliaSim, up to 2 MiB each. Each selection replaces the previous preview.</p>
+            <div class="link-row" id="trial-controls" hidden>
+              <input type="file" id="trial-files" accept=".csv,text/csv" multiple hidden aria-label="Simulation CSV files">
+              <button type="button" class="btn btn-primary" id="trial-choose" aria-describedby="trial-help">Choose CSV files</button>
+              <button type="button" class="btn btn-light" id="trial-clear" hidden>Clear preview</button>
+            </div>
+            <noscript>Enable JavaScript to preview your files in this browser.</noscript>
+            <p role="status" id="trial-status"></p>
+            <p class="trial-reference"><a href="downloads/performance_baseline.csv" download>Try the reference CSV</a> · 42.20 s recorded, 8.18 mm RMS offset and 0% line loss.</p>
+          </article>
+          <article class="text-panel">
+            <h3>Five comparison runs</h3>
+            <p>Keep the dark threshold at 0.38. Aim for 45 simulated seconds per run.</p>
+            <dl class="trial-list">
+              <div><dt>B1 &amp; B2</dt><dd>Two baselines · 0.21 m/s, gain 36</dd></div>
+              <div><dt>G24</dt><dd>Lower gain · 0.21 m/s, gain 24</dd></div>
+              <div><dt>G48</dt><dd>Higher gain · 0.21 m/s, gain 48</dd></div>
+              <div><dt>S26</dt><dd>Higher speed · 0.26 m/s, gain 36</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div id="trial-results"></div>
+        <p class="trial-explanation">The check uses the first 45 simulated seconds available. It calculates RMS offset from valid sensor masks, including centred readings. Line loss counts both search and stopped samples. Time your lap separately at the start marker.</p>
+        <div class="project-overview" id="classroom">
+          <article class="text-panel">
+            <h3>Private classroom submission</h3>
+            <p>Use the link and deadline your instructor gives you in class. If you need access, ask your instructor before the deadline.</p>
+            <ul class="trial-checklist">
+              <li>Keep five separate CSVs. Save B1 and B2 as <code>Baseline_1.csv</code> and <code>Baseline_2.csv</code>.</li>
+              <li>Complete the observation and recovery tables in the <a href="#resources">lab manual</a>.</li>
+              <li>Annotate two plots and prepare to explain your results in the viva.</li>
+            </ul>
+          </article>
+          <article class="text-panel">
+            <h3>Lab assessment</h3>
+            <p>The manual allocates 50 marks. Your instructor reviews the evidence and confirms your marks privately.</p>
+            <dl class="trial-list trial-rubric">
+              <div><dt>Diagram, table and observations</dt><dd>10</dd></div>
+              <div><dt>Conduct and safety</dt><dd>15</dd></div>
+              <div><dt>Results</dt><dd>15</dd></div>
+              <div><dt>Questions and viva</dt><dd>10</dd></div>
+            </dl>
+          </article>
+        </div>
       </section>
       <section id="resources" class="project-section" aria-labelledby="resources-title">
         <h2 id="resources-title">Student downloads and references</h2>
