@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 680" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="haze" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <path id="bank" fill="url(#mist)" d="M0 135Q9 76 73 82Q104 16 171 46C196 -15 293 -20 323 59Q371 38 397 90Q466 71 492 135Q317 188 0 135Z"/>
+    <path id="wisp" fill="url(#mist)" d="M0 76Q15 44 59 50Q62 12 110 23C137 -13 203 -4 210 41Q244 28 259 60Q292 53 312 77Q183 107 0 76Z"/>
+  </defs>
+  <g filter="url(#haze)" opacity=".76">
+    <use href="#bank" x="-165" y="-32"/>
+    <use href="#bank" x="1134" y="58"/>
+    <use href="#bank" x="399" y="484"/>
+    <use href="#bank" x="907" y="537"/>
+  </g>
+  <g filter="url(#soft)">
+    <use href="#wisp" x="-155" y="151" opacity=".68"/>
+    <use href="#wisp" x="1282" y="296" opacity=".77"/>
+    <use href="#bank" transform="translate(-164 480) scale(1.12 .95)" opacity=".82"/>
+    <use href="#bank" transform="translate(1200 498) scale(1.1)" opacity=".87"/>
+    <use href="#wisp" transform="translate(672 110) scale(.65)" opacity=".65"/>
+    <use href="#wisp" transform="translate(788 402) scale(.53)" opacity=".77"/>
+    <use href="#wisp" transform="translate(434 36) scale(.48)" opacity=".51"/>
+  </g>
+</svg>
