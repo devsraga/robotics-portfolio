@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18-DOF Hexapod Locomotion | Project Lab</title>
+  <meta name="description" content="Run an 18-joint hexapod in CoppeliaSim and compare three gaits using the offline dashboard. Includes a student manual and recorded trials.">
+  <link rel="canonical" href="https://devraga.in/lab-projects/hexapod/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="18-DOF Hexapod Locomotion | Project Lab">
+  <meta property="og:description" content="Run an 18-joint hexapod in CoppeliaSim and compare three gaits using the offline dashboard. Includes a student manual and recorded trials.">
+  <meta property="og:url" content="https://devraga.in/lab-projects/hexapod/">
+  <meta property="og:image" content="https://devraga.in/lab-projects/hexapod/Hexapod.png">
+  <meta property="og:image:alt" content="An 18-joint hexapod walking on a level surface in CoppeliaSim">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=11">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+  <script src="../../assets/js/gallery.js?v=1" defer></script>
+</head>
+<body class="lab-directory-page line-following-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header class="project-hero lab-heading lab-directory-hero">
+      <div class="container">
+        <p class="project-back"><a href="../mobile-robotics/">← Mobile Robotics</a></p>
+        <div class="lab-hero-grid">
+          <div>
+            <span class="eyebrow">Mobile Robotics Lab</span>
+            <h1>18-DOF Hexapod Locomotion</h1>
+            <p class="hero-copy">Which gait would you trust with a fragile load? Walk a six-legged robot across a test floor, then measure its speed, body tilt and support margin.</p>
+            <div class="hero-actions lab-actions">
+              <a class="btn btn-primary" href="RAI_Hexapod_Student_Kit.zip" download>Download student kit (ZIP)</a>
+              <a class="btn btn-light" href="#resources">Manual and slides</a>
+              <a class="btn btn-light" href="#check-results">Compare gaits</a>
+            </div>
+          </div>
+          <img class="lab-hero-art" src="Hexapod.png" width="1000" height="700" alt="An 18-joint hexapod walking on a level surface in CoppeliaSim" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </header>
+
+    <div class="container project-content">
+      <section class="project-section">
+        <h2>Start the three-hour lab</h2>
+        <ol class="lab-steps">
+          <li>Extract the ZIP into a writable folder. Open a terminal there and run <code>python3 dashboard.py</code> on macOS or Linux, or <code>py -3 dashboard.py</code> on Windows. Keep the terminal open.</li>
+          <li>Open <code>Hexapod.ttt</code> in CoppeliaSim Edu 4.10. Choose Latest in the local dashboard, restore the defaults and press Play in the simulator. Each run saves its own file.</li>
+          <li>Try the three sample recordings if you want to explore the plots before installing the simulator. The dashboard uses Python 3.9 or later and works offline.</li>
+        </ol>
+        <figure class="lab-figure"><a href="Dashboard.png" data-gallery-image><img src="Dashboard.png" width="1366" height="768" loading="lazy" alt="Hexapod dashboard with a time interval selector and distance plot"></a>
+        <figcaption>Collapse unused graphs, isolate a joint or save the same time interval from several plots.</figcaption></figure>
+      </section>
+      <section class="project-section" id="check-results">
+        <h2>Which feet support the robot?</h2>
+        <p>Read the chart vertically at 1.5 seconds. Count the coloured bars, then check again near 2.3 seconds. Why do the two groups overlap?</p>
+        <figure class="lab-figure"><a href="Tripod_Contacts.png" data-gallery-image><img src="Tripod_Contacts.png" width="1030" height="330" loading="lazy" alt="Measured contact of six feet over ten seconds of tripod walking"></a>
+        <figcaption>Each bar marks ground contact. The left front, left rear and right middle feet swing together.</figcaption></figure>
+        <p>Keep the stroke at 80 mm, lift at 35 mm and frequency at 0.50 Hz. Record 12 seconds per gait. Compare seconds 2 to 10 and test whether the fastest gait also produces the least roll.</p>
+      </section>
+      <section class="project-section" id="resources">
+        <h2>Downloads</h2>
+        <div class="hero-actions lab-actions">
+          <a class="btn btn-primary" href="RAI_Hexapod_Student_Kit.zip" download>Complete student kit (ZIP)</a>
+          <a class="btn btn-light" href="Student_Lab_Manual.pdf">Lab manual (PDF)</a>
+          <a class="btn btn-light" href="Student_Lab_Manual.docx" download>Worksheet and manual (Word)</a>
+          <a class="btn btn-light" href="Classroom.pptx" download>Classroom slides (PowerPoint)</a>
+        </div>
+        <p>The kit includes the simulation scene, editable Lua scripts, dashboard and three recorded trials. The reference runs used macOS and Bullet 2.78.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
