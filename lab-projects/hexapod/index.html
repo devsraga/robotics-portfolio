@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
   <script src="../../assets/js/navigation.js?v=4" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
+  <link rel="stylesheet" href="replay.css">
+  <script defer src="replay.js"></script>
 </head>
 <body class="lab-directory-page line-following-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -42,21 +44,38 @@
     </div>
   </nav>
   <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
-    <header class="project-hero lab-heading lab-directory-hero">
+    <header id="walk-header" class="project-hero lab-heading lab-directory-hero">
       <div class="container">
         <p class="project-back"><a href="../mobile-robotics/">← Mobile Robotics</a></p>
-        <div class="lab-hero-grid">
-          <div>
-            <span class="eyebrow">Mobile Robotics Lab</span>
-            <h1>18-DOF Hexapod Locomotion</h1>
-            <p class="hero-copy">Which gait would you trust with a fragile load? Walk a six-legged robot across a test floor, then measure its speed, body tilt and support margin.</p>
-            <div class="hero-actions lab-actions">
-              <a class="btn btn-primary" href="RAI_Hexapod_Student_Kit.zip" download>Download student kit (ZIP)</a>
-              <a class="btn btn-light" href="#resources">Manual and slides</a>
-              <a class="btn btn-light" href="#check-results">Compare gaits</a>
+        <span class="eyebrow">Mobile Robotics Lab · Experiment 5</span>
+        <h1>18-DOF Hexapod Locomotion</h1>
+        <p class="hero-copy">Can a hexapod carry a ball over steps with one leg unpowered? Follow the orange left rear leg and watch how the tray tilts as the other legs take the load.</p>
+        <div class="run-view" role="group" aria-label="Synchronized CoppeliaSim replay">
+          <div class="run-grid">
+            <div class="run-scene">
+              <img id="run-still" src="wave-still.png" width="720" height="504" alt="Hexapod with a ball tray, foot trajectories and support polygon on a stepped course">
+              <canvas id="run-frame" hidden width="560" height="392" role="img" aria-label="Wave gait with the left rear motors off and a ball rolling on the tray"></canvas>
+              <span class="run-flag">Wave gait · LR off · 0.50 kg payload</span>
+            </div>
+            <div class="run-traces">
+              <div class="run-top">Simulation replay <output id="clock" aria-live="off">Loading…</output></div>
+              <div class="run-readout"><span><i style="--swatch:#6de3c6"></i>Roll <b id="roll"></b></span><span><i style="--swatch:#ffb45b"></i>Pitch <b id="pitch"></b></span></div>
+              <svg id="angles" viewBox="0 0 406 125" role="img" aria-label="Body roll and pitch in degrees over simulation time in seconds"></svg>
+              <div class="run-readout"><span><i style="--swatch:#96caff"></i>Feet in contact <b id="feet"></b></span></div>
+              <svg id="contacts" viewBox="0 0 406 125" role="img" aria-label="Feet touching the ground over simulation time in seconds"></svg>
             </div>
           </div>
-          <img class="lab-hero-art" src="Hexapod.png" width="1000" height="700" alt="An 18-joint hexapod walking on a level surface in CoppeliaSim" fetchpriority="high" decoding="async">
+          <div class="run-controls">
+            <button type="button" id="run-toggle" disabled>Play</button>
+            <input type="range" min="0" max="149" value="0" id="run-seek" aria-label="Simulation time" disabled>
+            <a href="walk.gif" download>Save GIF</a>
+          </div>
+        </div>
+        <p class="run-caption">Drag the time slider to inspect seconds 14–26. The coloured trails trace each foot. The dashed outline connects feet in contact, and the red dot marks the projected centre of mass. An unpowered foot can still touch the ground.</p>
+        <div class="hero-actions lab-actions">
+          <a class="btn btn-primary" href="RAI_Hexapod_Student_Kit.zip" download>Download student kit (ZIP)</a>
+          <a class="btn btn-light" href="#resources">Manual, worksheet and slides</a>
+          <a class="btn btn-light" href="#check-results">Compare gaits</a>
         </div>
       </div>
     </header>
@@ -74,7 +93,8 @@
       </section>
       <section class="project-section" id="check-results">
         <h2>Which feet support the robot?</h2>
-        <p>Read the chart vertically at 1.5 seconds. Count the coloured bars, then check again near 2.3 seconds. Why do the two groups overlap?</p>
+        <p>To reproduce the replay, set Wave to 0.50 Hz with an 80 mm stroke and 35 mm lift. Turn on Steps, Ball tray and Trails &amp; support. Set the payload to 0.50 kg, disable LR, apply the controls and start a new run. The curves above use measurements from the same simulation as the GIF.</p>
+        <p>For comparison, the following chart shows a healthy tripod gait. Read the chart vertically at 1.5 seconds. Count the coloured bars, then check again near 2.3 seconds. Why do the two groups overlap?</p>
         <figure class="lab-figure"><a href="Tripod_Contacts.png" data-gallery-image><img src="Tripod_Contacts.png" width="1030" height="330" loading="lazy" alt="Measured contact of six feet over ten seconds of tripod walking"></a>
         <figcaption>Each bar marks ground contact. The left front, left rear and right middle feet swing together.</figcaption></figure>
         <p>Keep the stroke at 80 mm, lift at 35 mm and frequency at 0.50 Hz. Record 12 seconds per gait. Compare seconds 2 to 10 and test whether the fastest gait also produces the least roll.</p>
@@ -84,7 +104,9 @@
         <div class="hero-actions lab-actions">
           <a class="btn btn-primary" href="RAI_Hexapod_Student_Kit.zip" download>Complete student kit (ZIP)</a>
           <a class="btn btn-light" href="Student_Lab_Manual.pdf">Lab manual (PDF)</a>
-          <a class="btn btn-light" href="Student_Lab_Manual.docx" download>Worksheet and manual (Word)</a>
+          <a class="btn btn-light" href="Student_Lab_Manual.docx" download>Lab manual (Word)</a>
+          <a class="btn btn-light" href="Hexapod_Worksheet.docx" download>Worksheet (Word)</a>
+          <a class="btn btn-light" href="Hexapod_Worksheet.pdf">Worksheet (PDF)</a>
           <a class="btn btn-light" href="Classroom.pptx" download>Classroom slides (PowerPoint)</a>
         </div>
         <p>The kit includes the simulation scene, editable Lua scripts, dashboard and three recorded trials. The reference runs used macOS and Bullet 2.78.</p>

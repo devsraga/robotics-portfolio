@@ -1,0 +1,28 @@
+#walk-header{padding-block:clamp(24px,4vw,52px)}
+#walk-header h1{font-size:clamp(2.1rem,4.7vw,3.25rem);margin:0 0 .5rem}
+#walk-header .project-back{margin-bottom:1rem}
+#walk-header .hero-copy{font-size:1.05rem;max-width:78ch;margin-bottom:1.4rem}
+.run-view{background:#102c40;color:#f6fafc;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px #0d405e24;font-size:15px;font-variant-numeric:tabular-nums}
+.run-grid{display:grid;grid-template-columns:54% 46%;align-items:center}
+.run-scene{position:relative;aspect-ratio:10/7}
+.run-scene img,.run-scene canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.run-scene [hidden]{display:none}
+.run-flag{position:absolute;top:14px;left:14px;color:white;background:#0b2339e8;border-radius:8px;font-size:13px;font-weight:650;padding:6px 11px}
+.run-traces{padding:10px 5%;min-width:0}
+.run-top,.run-readout,.run-controls{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.run-top{font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase;color:#a8c7d9}
+.run-top output{font-size:16px;color:white;letter-spacing:normal;text-transform:none}
+.run-readout{margin-top:10px;justify-content:flex-start}
+.run-readout span{display:flex;align-items:center;gap:6px}
+.run-readout b{font-weight:650}
+.run-readout i{width:12px;height:3px;background:var(--swatch);border-radius:4px}
+.run-traces svg{display:block;width:100%;overflow:visible;margin:3px 0}
+.run-traces svg text{font:13px system-ui;fill:#b4d0e2}
+.run-controls{padding:12px 18px;border-top:1px solid #385266}
+.run-controls button,.run-controls a{font:inherit;font-weight:650;color:#effaff;background:none;border:1px solid #537287;border-radius:10px;padding:6px 12px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.run-controls button:first-child{min-width:74px;color:#102c40;background:#8eecd7;border-color:transparent}
+.run-controls input{flex:1;min-width:35px;accent-color:#79e6cf;cursor:pointer}
+.run-controls button:focus-visible,.run-controls input:focus-visible,.run-controls a:focus-visible{outline:3px solid #f7b35d}
+.run-caption{font-size:.95rem;margin:12px 0;line-height:1.5}
+@media(max-width:800px){.run-grid{grid-template-columns:1fr}.run-traces{padding:12px 5%}.run-traces svg{max-height:120px}.run-controls{gap:7px;padding:10px}.run-controls button,.run-controls a{font-size:13px;padding:7px 8px}.run-readout{font-size:13px}.run-top{font-size:11px}.run-flag{font-size:11px;top:8px;left:8px}}
+#walk-header .eyebrow{margin-bottom:12px}
