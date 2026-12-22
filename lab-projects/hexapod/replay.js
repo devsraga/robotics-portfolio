@@ -88,3 +88,17 @@
  }
  init().catch(()=>{byId('clock').textContent='Open GIF to replay';if(!motion.matches)byId('run-still').src='walk.gif'})
 })()
+
+;(() => {
+  const img=document.getElementById('avoid-demo'), btn=document.getElementById('avoid-toggle')
+  if(!img || !btn)return
+  let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches
+  btn.hidden=false
+  function update(){
+    img.parentElement.querySelector('source').srcset=moving?'Avoidance.gif':'Avoidance.png'
+    img.src=moving?'Avoidance.gif':'Avoidance.png'
+    btn.textContent=moving?'Stop replay':'Play replay'
+  }
+  btn.onclick=()=>{moving=!moving;update()}
+  update()
+})()

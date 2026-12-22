@@ -22,7 +22,7 @@
   <script src="../../assets/js/navigation.js?v=4" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
   <link rel="stylesheet" href="replay.css">
-  <script defer src="replay.js"></script>
+  <script defer src="replay.js?v=2"></script>
 </head>
 <body class="lab-directory-page line-following-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -75,6 +75,7 @@
         <div class="hero-actions lab-actions">
           <a class="btn btn-primary" href="RAI_Hexapod_Student_Kit.zip" download>Download student kit (ZIP)</a>
           <a class="btn btn-light" href="#resources">Manual, worksheet and slides</a>
+          <a class="btn btn-light" href="#drive">Drive the hexapod</a>
           <a class="btn btn-light" href="#check-results">Compare gaits</a>
         </div>
       </div>
@@ -88,8 +89,24 @@
           <li>Open <code>Hexapod.ttt</code> in CoppeliaSim Edu 4.10. Choose Latest in the local dashboard, restore the defaults and press Play in the simulator. Each run saves its own file.</li>
           <li>Try the three sample recordings if you want to explore the plots before installing the simulator. The dashboard uses Python 3.9 or later and works offline.</li>
         </ol>
-        <figure class="lab-figure"><a href="Dashboard.png" data-gallery-image><img src="Dashboard.png" width="1366" height="768" loading="lazy" alt="Hexapod dashboard with a time interval selector and distance plot"></a>
+        <figure class="lab-figure"><a href="Dashboard.png" data-gallery-image><img src="Dashboard.png?v=2" width="1366" height="768" loading="lazy" alt="Dashboard with a directional pad, live LiDAR scan and distance plot"></a>
         <figcaption>Collapse unused graphs, isolate a joint or save the same time interval from several plots.</figcaption></figure>
+      </section>
+      <section class="project-section" id="drive">
+        <h2>Steer the hexapod around obstacles</h2>
+        <p>Download the updated kit and open the new scene. Select Tripod, Ripple or Wave in <strong>Drive pad &amp; 360° LiDAR</strong>, then choose <strong>Enable keyboard</strong>. Press Play in CoppeliaSim and click the dashboard to give it keyboard focus.</p>
+        <div class="project-overview lesson-setup">
+          <ul class="lab-steps">
+            <li>Hold ↑ or ↓ to walk forward or backward. Hold ← or → to turn. Combine keys to follow a curve or hold an on-screen arrow.</li>
+            <li>Release the keys or press Space to stand. Choose Auto walk to resume automatic motion.</li>
+            <li>Approach an orange block. Watch the scan and heading as the robot pivots. Reset and reverse toward a wall. Which range tells you when to turn?</li>
+          </ul>
+          <figure class="lab-figure">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="Avoidance.png"><img id="avoid-demo" src="Avoidance.gif" width="680" height="480" loading="lazy" alt="Overhead replay of the hexapod changing direction before reaching an orange block"></picture>
+            <figcaption>The dashed trail shows the route during 30 simulated seconds at about 3× speed. <button type="button" class="btn btn-light" id="avoid-toggle" hidden>Stop replay</button></figcaption>
+          </figure>
+        </div>
+        <p>The 5.50 × 3.90 m arena has four walls and five blocks. A 72-ray scan checks the direction of travel every 0.05 simulated seconds. A return within 0.58 m in the travel corridor triggers a turn toward the clearer side.</p>
       </section>
       <section class="project-section" id="check-results">
         <h2>Which feet support the robot?</h2>
@@ -109,7 +126,7 @@
           <a class="btn btn-light" href="Hexapod_Worksheet.pdf">Worksheet (PDF)</a>
           <a class="btn btn-light" href="Classroom.pptx" download>Classroom slides (PowerPoint)</a>
         </div>
-        <p>The kit includes the simulation scene, editable Lua scripts, dashboard and three recorded trials. The reference runs used macOS and Bullet 2.78.</p>
+        <p>The kit includes the walled arena, teleoperation controls, worksheet, editable Lua scripts, dashboard and three recorded trials. The reference runs used macOS and Bullet 2.78.</p>
       </section>
     </div>
   </main>
