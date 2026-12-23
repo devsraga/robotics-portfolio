@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream Robot Design Lab | Project Lab</title>
+  <meta name="description" content="Design a mobile robot in URDF and test two revisions in CoppeliaSim. Experiment 6 includes a dashboard, examples and worksheets.">
+  <link rel="canonical" href="https://devraga.in/lab-projects/dream-robot/">
+  <meta property="og:image" content="https://devraga.in/lab-projects/dream-robot/still.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/aim-lab-gallery.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=11">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+
+<style>
+.dream{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;text-align:left;margin:2rem 0 4rem}
+.dream img{width:100%;height:auto;border-radius:20px;display:block}
+.dream h2{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15;margin:1.4rem 0 .6rem}
+.dream p{line-height:1.65;margin:1rem 0}
+.dream a:not(.btn){text-decoration:underline;text-underline-offset:4px}
+.dream button{cursor:pointer;margin-top:12px;padding:8px 12px;border-radius:10px;color:inherit;background:transparent;border:1px solid currentColor}
+@media(max-width:800px){.dream{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="lab-directory-page line-following-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
+    <header id="walk-header" class="project-hero lab-heading lab-directory-hero">
+      <div class="container">
+        <p class="project-back"><a href="../mobile-robotics/">← Mobile Robotics</a></p>
+        <span class="eyebrow">Mobile Robotics Lab · Experiment 6</span>
+        <h1>Dream Robot Design Lab</h1>
+        <p class="hero-copy">How much more work does your robot do when it carries a load? Build a robot in URDF and compare two designs in CoppeliaSim.</p>
+        <div class="dream">
+          <div><img id="trial" src="still.png" width="640" height="570" alt="Scout4 follows a route around orange obstacles. The plots show speed and nearest range over time.">
+          <button id="play">Play replay</button>
+          <p>Scout4 obstacle run at twice the simulated speed. The animation uses the recorded position and heading. Range measures distance from the robot’s centre to the nearest mapped obstacle or wall.</p></div>
+          <div><h2>Test a design of your own</h2>
+          <p>Start with one of five editable robots or write your own primitive-based URDF. Check the wheel axes in the 3D preview, drive with the keyboard and compare predictions with measured motion.</p>
+          <p>In two six-second trials, Scout4 travelled about 2.15 m both times. Adding 50% payload raised estimated positive motor work from 0.91 J to 1.31 J.</p>
+          <a class="btn btn-primary" href="Dream_Robot_Student_Kit.zip" download>Download the student kit (ZIP)</a>
+          <p>Extract the folder first. Install CoppeliaSim Edu 4.10 and Python 3.11 or 3.12. Run Start Lab.command on macOS or Start-Lab.bat on Windows. See README.md for Linux and setup help.</p>
+          <h2>Class materials</h2>
+          <p><a href="Student_Lab_Manual.pdf">Student manual</a> · <a href="URDF_Tutorial.pdf">URDF tutorial</a></p>
+          <p>Worksheet in <a href="Dream_Robot_Worksheet.docx">Word</a> or <a href="Dream_Robot_Worksheet.pdf">PDF</a></p>
+          <p>Slides in <a href="Classroom.pptx">PowerPoint</a> or <a href="Classroom.pdf">PDF</a></p>
+          </div>
+        </div>
+      </div>
+    </header>
+  </main>
+  <script>
+    const trial=document.getElementById('trial'),play=document.getElementById('play')
+    let running=false
+    play.onclick=()=>{running=!running;trial.src=running?'trial.gif':'still.png';play.textContent=running?'Stop replay':'Play replay'}
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play.click()
+  </script>
+  <footer><div class="container footer-inner"><p>© 2026 Dr. Dev Kunwar Singh Chauhan</p><a href="../mobile-robotics/">Mobile Robotics</a></div></footer>
+</body></html>
