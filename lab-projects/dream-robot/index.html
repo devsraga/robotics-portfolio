@@ -6,6 +6,10 @@
   <title>Dream Robot Design Lab | Project Lab</title>
   <meta name="description" content="Design a mobile robot in URDF and test two revisions in CoppeliaSim. Experiment 6 includes a dashboard, examples and worksheets.">
   <link rel="canonical" href="https://devraga.in/lab-projects/dream-robot/">
+  <meta property="og:title" content="Dream Robot Design Lab">
+  <meta property="og:description" content="Replay a recorded robot trial, predict a turn and build a mobile robot in CoppeliaSim.">
+  <meta property="og:url" content="https://devraga.in/lab-projects/dream-robot/">
+  <meta property="og:type" content="article">
   <meta property="og:image" content="https://devraga.in/lab-projects/dream-robot/still.png">
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
   <script src="../../assets/js/theme.js?v=1"></script>
@@ -16,15 +20,9 @@
   <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
   <script src="../../assets/js/navigation.js?v=4" defer></script>
 
-<style>
-.dream{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;text-align:left;margin:2rem 0 4rem}
-.dream img{width:100%;height:auto;border-radius:20px;display:block}
-.dream h2{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15;margin:1.4rem 0 .6rem}
-.dream p{line-height:1.65;margin:1rem 0}
-.dream a:not(.btn){text-decoration:underline;text-underline-offset:4px}
-.dream button{cursor:pointer;margin-top:12px;padding:8px 12px;border-radius:10px;color:inherit;background:transparent;border:1px solid currentColor}
-@media(max-width:800px){.dream{grid-template-columns:1fr}}
-</style>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="measurements.js"></script>
+  <script defer src="lesson.js"></script>
 </head>
 <body class="lab-directory-page line-following-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -45,36 +43,100 @@
       </select>
     </div>
   </nav>
-  <main id="main-content" class="project-page" data-project-tone="jade" tabindex="-1">
-    <header id="walk-header" class="project-hero lab-heading lab-directory-hero">
-      <div class="container">
-        <p class="project-back"><a href="../mobile-robotics/">← Mobile Robotics</a></p>
-        <span class="eyebrow">Mobile Robotics Lab · Experiment 6</span>
-        <h1>Dream Robot Design Lab</h1>
-        <p class="hero-copy">How much more work does your robot do when it carries a load? Build a robot in URDF and compare two designs in CoppeliaSim.</p>
-        <div class="dream">
-          <div><img id="trial" src="still.png" width="640" height="570" alt="Scout4 follows a route around orange obstacles. The plots show speed and nearest range over time.">
-          <button id="play">Play replay</button>
-          <p>Scout4 obstacle run at twice the simulated speed. The animation uses the recorded position and heading. Range measures distance from the robot’s centre to the nearest mapped obstacle or wall.</p></div>
-          <div><h2>Test a design of your own</h2>
-          <p>Start with one of five editable robots or write your own primitive-based URDF. Check the wheel axes in the 3D preview, drive with the keyboard and compare predictions with measured motion.</p>
-          <p>In two six-second trials, Scout4 travelled about 2.15 m both times. Adding 50% payload raised estimated positive motor work from 0.91 J to 1.31 J.</p>
-          <a class="btn btn-primary" href="Dream_Robot_Student_Kit.zip" download>Download the student kit (ZIP)</a>
-          <p>Extract the folder first. Install CoppeliaSim Edu 4.10 and Python 3.11 or 3.12. Run Start Lab.command on macOS or Start-Lab.bat on Windows. See README.md for Linux and setup help.</p>
-          <h2>Class materials</h2>
-          <p><a href="Student_Lab_Manual.pdf">Student manual</a> · <a href="URDF_Tutorial.pdf">URDF tutorial</a></p>
-          <p>Worksheet in <a href="Dream_Robot_Worksheet.docx">Word</a> or <a href="Dream_Robot_Worksheet.pdf">PDF</a></p>
-          <p>Slides in <a href="Classroom.pptx">PowerPoint</a> or <a href="Classroom.pdf">PDF</a></p>
+<main id="main-content" tabindex="-1">
+  <header class="project-hero">
+    <div class="container">
+      <div class="trail"><a href="../mobile-robotics/">← Mobile Robotics</a><span>23RAI382 / Experiment 06</span></div>
+      <div class="title-line">
+        <div><h1>Dream Robot Design Lab</h1>
+        <p>Design a mobile robot in URDF. Test how it turns, climbs and carries a load in CoppeliaSim, then improve one feature and run the same test again.</p></div>
+        <div class="actions"><a class="btn btn-primary" href="Dream_Robot_Student_Kit.zip" download>Download student kit ↓</a><a href="#materials">Manual and class files</a></div>
+      </div>
+      <section id="studio" aria-labelledby="replay-title" class="dark">
+        <div class="bar"><h2 id="replay-title">Scout4 replay</h2>
+          <label>Trial <select id="trial" aria-label="Trial">
+            <option value="obstacles0">Obstacle course</option><option value="turn0">Left turn</option>
+            <option value="ramp0">Ramp climb</option><option value="steps0">Steps</option>
+            <option value="sprint0">Sprint · no load</option><option value="sprint50">Sprint · 50% load</option>
+          </select></label>
+        </div>
+        <div class="replay">
+          <div class="stage">
+            <picture id="fallback"><source media="(prefers-reduced-motion: reduce)" srcset="still.png"><img src="trial.gif" width="560" height="392" alt="Scout4 follows the obstacle course with recorded speed trace"></picture>
+            <canvas id="world" hidden width="840" height="504" aria-label="Three-dimensional reconstruction of recorded vehicle motion"></canvas>
+            <canvas id="plan" hidden width="840" height="504" aria-label="Overhead map with the recorded path and current position"></canvas>
+            <div class="views" hidden><button id="orbit" type="button" aria-pressed="true">Follow</button><button type="button" id="map" aria-pressed="false">Map</button></div>
           </div>
+          <div id="plots"><p>Open the student kit for the recorded data and dashboard.</p></div>
+        </div>
+        <div id="transport" hidden>
+          <button id="play" type="button">Pause</button>
+          <label class="time"><span class="sr">Replay time</span><input type="range" id="seek" min="0" value="0"><output id="clock" for="seek"></output></label>
+          <label><span class="sr">Playback speed</span><select id="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        </div>
+      </section>
+      <div id="scene-note" class="caption"><p id="note">The replay uses the recorded poses and wheel angles from a CoppeliaSim trial.</p><div hidden id="jump-links"><button type="button" id="jump">Closest pass</button><button type="button" id="save">Trial CSV ↓</button></div></div>
+      <p class="source">Select a point on a trace or drag the time slider to inspect a sample. Recorded in CoppeliaSim. The illustration adds paint, tread and a direction marker. CSV downloads contain the plotted samples and pose. The student kit includes the full sensor logs.</p>
+    </div>
+  </header>
+  <div class="container">
+    <section class="lesson" aria-labelledby="turn-heading">
+      <div class="text">
+        <span class="code">6B–6C / Wheel speeds</span>
+        <h2 id="turn-heading">Can you predict the turn?</h2>
+        <p>Set the left and right wheel speeds. The diagram predicts where the robot would go in three seconds on a level surface with no slip.</p>
+        <div class="sliders">
+          <label for="left">Left wheel <output id="left-val" for="left"></output></label><input type="range" min="-8" max="8" step="0.5" value="2" id="left">
+          <label for="right">Right wheel <output id="right-val" for="right"></output></label><input type="range" min="-8" max="8" step="0.5" value="6" id="right">
+        </div>
+        <div id="examples"><button type="button" data-pair="4,4">Straight</button><button type="button" data-pair="2,6">Left turn</button><button type="button" data-pair="-4,4">Spin</button></div>
+      </div>
+      <div class="diagram">
+        <svg id="trajectory" viewBox="0 0 460 254" role="img" aria-label="Ideal path in the horizontal plane, starting towards the right"></svg>
+        <div class="prediction">
+          <div>Forward speed<strong id="v"></strong></div><div>Yaw rate<strong id="omega"></strong></div><div>Turn radius<strong id="radius"></strong></div>
+        </div>
+        <p id="prediction-note" aria-live="polite"></p>
+      </div>
+    </section>
+    <details>
+      <summary>Check the calculation against the recorded left turn</summary>
+      <p>Scout4 has a wheel radius <em>r</em> of 0.09 m and a track width <em>b</em> of 0.42 m. With left and right wheel speeds <em>L</em> and <em>R</em> in rad/s, the ideal forward speed is <b>v = r(R + L)/2</b> and the yaw rate is <b>Ω = r(R − L)/b</b>. For nonzero Ω the turning radius is <b>|v/Ω|</b>.</p>
+      <p id="turn-finding"></p><p>A four-wheel chassis can slide sideways as it turns. Inspect the wheel slip signals in the local dashboard before attributing a difference to motor speed.</p>
+    </details>
+    <section class="lesson" aria-labelledby="load-heading">
+      <div class="text">
+        <span class="code">6D / Payload</span>
+        <h2 id="load-heading">What does the load cost?</h2>
+        <p>Both runs use the same wheel command, 4 rad/s per side. The second run adds half the robot’s original mass at the chassis centre of mass.</p>
+        <p id="load-finding"></p><p>Positive work adds the energy delivered by the motors during driving. It excludes battery losses and energy recovery.</p>
+      </div>
+      <div class="comparison">
+        <h3>Cumulative positive motor work</h3>
+        <div id="energy-plot"></div><div id="comparison"></div>
+      </div>
+    </section>
+    <section id="materials" aria-labelledby="files-heading">
+      <span class="code">Three-hour practical / Semester 6</span>
+      <h2 id="files-heading">Run the experiment</h2>
+      <div class="files">
+        <ol>
+          <li><b>Sketch your design.</b> Mark the forward axis, track width and wheel radius. Write the chassis, a wheel and its joint in URDF before using a template.</li>
+          <li><b>Set up the lab.</b> Extract the student ZIP. Install CoppeliaSim Edu 4.10 and Python 3.11 or 3.12. Run <code>Start Lab.command</code> on macOS or <code>Start-Lab.bat</code> on Windows. The README covers Linux and setup issues.</li>
+          <li><b>Check the assembly.</b> Open your URDF, validate it and check the wheel axes and signs. Start with a short straight run. Switch to keyboard control to practise steering.</li>
+          <li><b>Collect evidence.</b> Try turns, payloads, obstacles, slopes and steps. Change one design variable and repeat the same trial. Use matching time windows and include the run IDs in your worksheet.</li>
+        </ol>
+        <div class="resources">
+          <a class="btn btn-primary" href="Dream_Robot_Student_Kit.zip" download>Download complete lab (ZIP) ↓</a>
+          <div>Student manual <span><a href="Student_Lab_Manual.pdf" aria-label="Student manual PDF">PDF</a><a href="Student_Lab_Manual.docx" aria-label="Student manual Word">Word</a></span></div>
+          <div>URDF tutorial <span><a href="URDF_Tutorial.pdf" aria-label="URDF tutorial PDF">PDF</a><a href="URDF_Tutorial.docx" aria-label="URDF tutorial Word">Word</a></span></div>
+          <div>Worksheet <span><a href="Dream_Robot_Worksheet.pdf" aria-label="Worksheet PDF">PDF</a><a href="Dream_Robot_Worksheet.docx" aria-label="Worksheet Word">Word</a></span></div>
+          <div>Class slides <span><a href="Classroom.pdf" aria-label="Class slides PDF">PDF</a><a href="Classroom.pptx" aria-label="Class slides PowerPoint">PPTX</a></span></div>
+          <p>The first setup needs internet access for Python dependencies. Keep the terminal open while working.</p>
         </div>
       </div>
-    </header>
-  </main>
-  <script>
-    const trial=document.getElementById('trial'),play=document.getElementById('play')
-    let running=false
-    play.onclick=()=>{running=!running;trial.src=running?'trial.gif':'still.png';play.textContent=running?'Stop replay':'Play replay'}
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play.click()
-  </script>
-  <footer><div class="container footer-inner"><p>© 2026 Dr. Dev Kunwar Singh Chauhan</p><a href="../mobile-robotics/">Mobile Robotics</a></div></footer>
+    </section>
+  </div>
+</main>
+<footer><div class="container footer-inner"><p>© 2026 Dr. Dev Kunwar Singh Chauhan</p><a href="../mobile-robotics/">Mobile Robotics</a></div></footer>
 </body></html>
