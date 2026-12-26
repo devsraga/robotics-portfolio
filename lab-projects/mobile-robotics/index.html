@@ -49,7 +49,10 @@
             <h1>Mobile Robotics</h1>
             <p class="hero-copy">Explore how mobile robots sense their surroundings and turn those measurements into motion. Compare wheeled steering with six-legged walking, then build and test a robot of your own.</p>
           </div>
-          <img class="lab-hero-art" src="../3d-line-following/media/oval-track.webp" width="1000" height="700" alt="Overhead view of a simulated differential-drive rover following a black oval course" fetchpriority="high" decoding="async">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../3d-line-following/media/oval-track.webp">
+            <img class="lab-hero-art" src="../3d-line-following/media/line-following-lap.gif" width="640" height="448" alt="Overhead view of the rover following the oval track in CoppeliaSim" fetchpriority="high" decoding="async">
+          </picture>
         </div>
       </div>
     </header>

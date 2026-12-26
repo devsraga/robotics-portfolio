@@ -94,7 +94,10 @@
         </div>
         <figure class="lab-learning-figure">
           <a href="urdf-workshop/#vscode" aria-label="Set up the URDF preview">
-            <img class="lab-hero-art" src="media/ros.webp" width="1200" height="800" alt="A mobile robot with a LiDAR sensor beside a point-cloud map" loading="lazy" decoding="async">
+            <video class="lab-hero-art" muted loop playsinline preload="none" poster="media/ros.webp" width="900" height="600" aria-label="Illustration of a mobile robot scanning a point-cloud map with LiDAR">
+              <source src="media/lidar-scan.mp4" type="video/mp4">
+              <img src="media/ros.webp" alt="A mobile robot beside a point-cloud map">
+            </video>
           </a>
           <figcaption>A mobile robot needs a model of where its sensors sit to place readings on a map.</figcaption>
         </figure>
@@ -222,6 +225,19 @@
     </div>
   </footer>
   <script>
+    const scanner = document.querySelector('#ros-preview video');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function updateScan() {
+      if (reducedMotion.matches) {
+        scanner.pause();
+      } else {
+        scanner.muted = true;
+        scanner.play().catch(() => {}); // The poster remains available if autoplay is blocked.
+      }
+    }
+    reducedMotion.addEventListener('change', updateScan);
+    updateScan();
+
     function openBookmarkedSubject() {
       const subject = document.getElementById(window.location.hash.slice(1));
       if (subject?.matches('.lab-subject-button')) window.location.replace(subject.href);
