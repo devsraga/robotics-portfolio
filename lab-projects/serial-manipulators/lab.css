@@ -1,0 +1,86 @@
+.serial{width:min(1140px,92%);margin:26px auto 64px;font:17px/1.65 system-ui;overflow-wrap:anywhere;color:var(--text,#14304a)}
+.serial *{box-sizing:border-box;min-width:0}
+.serial .line,.serial .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.serial .line{justify-content:space-between;font-size:15px;font-weight:600}
+.serial .chapters{display:grid;grid-template-columns:repeat(4,1fr);position:static;background:transparent;box-shadow:none;border:0;gap:4px;margin:22px 0 34px;padding:0}
+.serial .chapters a{display:block;background:#7b9ab41a;color:inherit;text-decoration:none;font:600 14px/1.45 system-ui;padding:8px 10px;border-radius:8px}
+.serial .chapters small{font:12px monospace;opacity:.8;margin-right:6px}
+.serial .chapters a:hover,.serial .chapters a[aria-current]{color:white;background:#13536b}
+.serial h1,.serial h2,.serial h3{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.1}
+.serial h1{font-size:clamp(38px,5vw,68px);margin:10px 0 14px}
+.serial h2{font-size:clamp(28px,3vw,39px);margin:28px 0 14px}
+.serial h3{font-size:23px;margin-top:28px}
+.serial p,.serial ol{max-width:79ch;margin:12px 0 18px}
+.serial .lead{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:80ch;margin-bottom:24px}
+.serial .eyeline,.serial #signature{font:600 12px/1.4 monospace;letter-spacing:.11em;text-transform:uppercase}
+.serial .bench{background:#0b2034;box-shadow:0 12px 35px #12375521;border-radius:22px;overflow:hidden;color:#eef9ff;display:grid;grid-template-columns:1.68fr 1fr;font:15px/1.5 system-ui}
+.serial .viewport{display:flex;flex-direction:column;justify-content:center}
+.serial #stage{display:grid;align-items:center;flex:1;position:relative;min-height:410px}
+.serial canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+.serial canvas:active{cursor:grabbing}
+.serial .toolbar{margin:14px 0}
+.serial .viewport .toolbar{margin:16px 18px 0}
+.serial .views{justify-content:center}
+.serial .legend{text-align:center;font:13px/1.5 system-ui;color:#b7d9ec;padding:12px}
+.serial button,.serial select{cursor:pointer;border:0;background:#154665;color:white;border-radius:9px;padding:10px 13px;font:600 14px system-ui;max-width:100%}
+.serial .bench button,.serial .bench select{background:#214762;color:#f5fbff}
+.serial button:hover,.serial #record,.serial #play{background:#68e9ca;color:#0a2d3d}
+.serial button:disabled,.serial select:disabled{opacity:.58;cursor:default}
+.serial #record{width:100%;padding:13px;margin-bottom:8px}
+.serial .controls{background:#102d46;padding:10px 22px 18px}
+.serial .controls .toolbar{justify-content:space-between}
+.serial #sliders label{display:grid;grid-template-columns:1fr auto;align-items:center;margin:12px 0}
+.serial input[type=range]{width:100%;grid-column:1/-1;margin:6px 0;cursor:pointer}
+.serial input{accent-color:#57ddc7}
+.serial output{font:600 15px monospace;color:#7ff4d6}
+.serial .bench small{font-size:12px;color:#bfdae9}
+.serial .metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-column:1/-1;padding:18px 22px;border-top:1px solid #30536a;color:#c6e4f3;gap:14px}
+.serial .metrics strong{display:block;font:600 clamp(16px,1.7vw,21px)/1.6 monospace;color:#78f3d9}
+.serial details,.serial .math{background:#739db915;border:1px solid #7594ad54;padding:14px 20px;margin:14px 0;border-radius:13px}
+.serial summary{cursor:pointer;font-weight:650}
+.serial pre,.serial .math{white-space:pre-wrap;font:15px/1.6 monospace}
+.serial .reading{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.serial ol{padding-left:24px}.serial li{margin-bottom:12px}
+.serial .question{border-left:5px solid #14a38e}
+.serial #records{margin-top:44px;border-top:1px solid #7594ad54;padding-top:26px;scroll-margin-top:80px}
+.serial .scroll{overflow:auto}
+.serial table{width:100%;font-size:15px;border-collapse:collapse}
+.serial th,.serial td{padding:10px 6px;text-align:left;border-bottom:1px solid #7594ad54}
+.serial .scroll table{white-space:nowrap}
+.serial #bars{font:14px/1.8 monospace}
+.serial #bars i{display:block;height:9px;background:#159c90;border-radius:4px}
+.serial textarea{width:100%;display:block;font:16px/1.5 system-ui;padding:10px;margin:5px 0 20px;border:1px solid #7992a4;border-radius:8px;color:#113049;background:#fff}
+.serial .paper{display:none}
+.serial .end{margin-top:35px}
+html[data-theme=dark] .serial{color:#e6f6fe}
+@media(max-width:850px){
+.serial .bench,.serial .reading{grid-template-columns:1fr;gap:0}
+.serial .chapters{grid-template-columns:repeat(2,1fr);margin:15px 0 24px}
+.serial .chapters a{font-size:12px;padding:6px}
+.serial #stage{min-height:0;aspect-ratio:1.2}
+.serial .metrics{grid-template-columns:1fr 1fr;font-size:13px;padding:14px}
+.serial .metrics div:first-child{grid-column:1/-1}
+.serial .views button{padding:9px;font-size:12px}
+.serial .toolbar{gap:6px}
+.serial .viewport .toolbar{margin:12px 8px 0}
+.serial .controls{padding:6px 14px 15px}
+.serial{font-size:16px}
+.serial .line{font-size:13px}
+.serial pre{font-size:12px}
+.serial details{padding:13px}
+}
+@media print{
+body>nav,footer,.serial>:not(#records),.serial button,.serial textarea,.serial #records .toolbar,.serial #notice,.skip-link{display:none!important}
+.serial,.serial *{color:#111!important;background:white!important;box-shadow:none!important}
+.serial .paper{display:block;white-space:pre-wrap;min-height:55px;margin:5px 0 15px;border-bottom:1px solid #999}
+.serial .scroll{overflow:visible}.serial .scroll table{white-space:normal;font-size:10px}
+.serial #records{margin:0;padding:0}.serial #bars i{border:3px solid #555}
+}
+.serial section{padding:0}
+.serial .controls label:has(select){display:flex;align-items:center;gap:8px;justify-content:space-between}
+.serial .toolbar input[type=number]{width:82px;padding:9px;border-radius:8px;border:1px solid #8daac2;font:15px system-ui}
+.serial .chapters{z-index:auto;backdrop-filter:none}
+.serial .toolbar .download{background:#155960}
+.serial .extra:empty{display:none}
+.serial .bench #signature{letter-spacing:.03em}
+@media(max-width:520px){.serial #signature{font-size:10px}.serial #model{max-width:210px}}

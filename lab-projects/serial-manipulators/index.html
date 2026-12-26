@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial manipulators | Serial manipulator lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="lab.css"></head><body data-model="RRR" data-page="index" class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+
+<main id="main-content" class="serial">
+<div class="line"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><a href="worksheet.html#records">Notebook · <span id="total">0</span></a></div>
+<nav class="chapters" aria-label="Serial manipulator lessons"><a href="index.html" aria-current="page"><small>01</small> Start here</a><a href="ppp.html" ><small>02</small> PPP · Gantry</a><a href="ppr.html" ><small>03</small> PPR · Tilt</a><a href="prp.html" ><small>04</small> PRP · Swing</a><a href="prr.html" ><small>05</small> PRR · Lift</a><a href="rpp.html" ><small>06</small> RPP · Cylinder</a><a href="rpr.html" ><small>07</small> RPR · Boom</a><a href="rrp.html" ><small>08</small> RRP · Polar</a><a href="rrr.html" ><small>09</small> RRR · Elbow</a><a href="scara.html" ><small>10</small> SCARA · RRPR</a><a href="workspace.html" ><small>11</small> Work volume</a><a href="kuka.html" ><small>12</small> KUKA · 6R</a><a href="wrist.html" ><small>13</small> Wrist & RPY</a><a href="tools.html" ><small>14</small> End effectors</a><a href="worksheet.html" ><small>15</small> Worksheet</a><a href="reading.html" ><small>16</small> Research</a></nav>
+<div class="eyeline">Serial manipulator lab &nbsp; / &nbsp; 01 of 16</div>
+<h1>Serial manipulators</h1><p class="lead">Can two arms with the same joint letters reach different places? Start with a three-joint arm. Move one joint, then switch on the workspace to see the positions that all three joints can reach together.</p>
+<section class="bench" aria-label="Virtual robot workbench">
+<div class="viewport">
+<div class="toolbar"><select id="model" aria-label="Model"></select><button id="match" hidden>Lesson model</button><span id="signature"></span></div>
+<div id="stage"><canvas id="robot" aria-label="3D robot. Drag to orbit or choose a view below."></canvas></div>
+<div class="toolbar views"><button data-cam="3D">3D</button><button data-cam="Top">Top</button><button data-cam="Front">Front</button><button data-cam="in" aria-label="Zoom in">+</button><button data-cam="out" aria-label="Zoom out">−</button><button id="png">Save PNG</button><button class="download" id="cloudcsv">XYZ CSV</button></div>
+<div class="legend">Drag to orbit · 100 mm grid &nbsp; <b style="color:#ff9288">X</b> &nbsp; <b style="color:#7af3aa">Y</b> &nbsp; <b style="color:#8ecaff">Z</b> &nbsp; · &nbsp; Mint dot = TCP</div>
+</div>
+<div class="controls"><div class="toolbar"><strong>Joint controls</strong><button id="zero">Zero*</button><button id="reset">Reset</button></div>
+<div id="sliders"></div>
+<div class="toolbar"><select id="axis" aria-label="Joint to sweep"></select><button id="play">▶ Sweep</button></div>
+<label>End effector <select id="tool"></select></label>
+<div class="toolbar"><label><input type="checkbox" id="cloud" > Workspace</label><label><input type="checkbox" id="axes" checked> Joint axes</label></div>
+<button id="record">＋ Record trial</button>
+<small id="notice" role="status">* Zero uses the nearest permitted value. Tools fit SCARA and six-axis arms. Use arrow keys for 1° or 1 mm steps.</small></div>
+<div class="metrics"><div>TCP · X / Y / Z (mm)<strong id="position"></strong></div><div>Distance from origin<strong id="radius"></strong></div><div>Estimated work volume<strong id="volume"></strong><small id="cells"></small></div></div>
+</section>
+<details ><summary>Workspace settings and sampled bounds</summary>
+<div class="toolbar"><label>Samples <select id="samples"><option value="2048">2,048</option><option value="16384" selected>16,384</option><option value="32768">32,768</option></select></label>
+<label>Cell edge (mm) <select id="size"><option>25</option><option selected>50</option><option>100</option></select></label>
+</div>
+<p id="bounds"></p><p>Sampled bounds in the base frame. Volume counts occupied grid cells for the selected tool across the joint limits. It stays fixed as one pose moves. <a href="workspace.html">Check the estimation method</a>.</p></details>
+<details ><summary>Tool frame and target challenge</summary>
+<pre id="frame"></pre><p id="error"></p><button id="target">New reachable target</button> <button id="hide">Clear target</button>
+<form class="toolbar" id="custom"><label>X <input type="number" id="targetX" value="200" min="-2000" max="2000" required></label><label>Y <input type="number" id="targetY" value="100" min="-2000" max="2000" required></label><label>Z <input type="number" id="targetZ" value="200" min="-2000" max="2000" required></label><button>Set XYZ (mm)</button></form>
+<p>Custom targets may be unreachable. Match the mint dot to the pink cross. Try the Top and Front views. The challenge scores position only.</p></details>
+<div class="reading"><article><h2>How it works</h2><p>Read a serial chain from its fixed base towards its tool. A prismatic joint (P) slides along an axis. A revolute joint (R) turns about an axis. Each joint carries every link that follows it. Three joint positions in the chain and two joint types give eight ordered strings. A string leaves the axis directions, link offsets and travel limits unspecified.</p><div class="math">2³ = 8 sequences   ·   PPP  PPR  PRP  PRR  RPP  RPR  RRP  RRR</div></article>
+<article><h2>Try it yourself</h2><ol><li>Set J1 to 0°. Sweep J3 and watch the elbow arc.</li><li>Pause, record the pose, then choose PPP. Sweep J3 again and compare the paths.</li><li>Open the workspace view. Try Top and Front before deciding whether the points occupy a plane or a volume.</li></ol></article></div>
+<details class="question"><summary>Does a chain with three joints always reach a three-dimensional volume?</summary><p>Three independent actuator coordinates can still produce fewer than three independent translations. A planar RRR arm has three joint variables but every tip position stays in one plane.</p></details>
+<section class="extra"><h2>How to use the lab</h2><p>Allow about 75 minutes. Spend 20 minutes exploring the eight chains, 20 on reach and volume, 20 on wrists and tooling and 15 recording a conclusion. The model selector lets you compare arms without leaving a lesson. Return to the lesson model before following its numerical instructions.</p>
+<p>The green marker is the tool centre point (TCP). Red, green and blue lines show local X, Y and Z. The grid spacing is 100 mm. Joint labels refer to moving axes before each joint acts. Positive rotations follow the right-hand rule. The negative sign on −Y reverses that axis. A positive elevation about −Y lifts a link pointing along X.</p>
+<h2>From motion to coordinates</h2><p>A rotation changes the directions of downstream axes. A translation adds distance along the current axis. If the current frame is at p with orientation R, a local displacement d moves it to p + R d. Repeat from base to tool. Expand the frame readout to see the three columns of R.</p></section>
+<section id="records"><div class="eyeline">Your experiment</div><h2>Trial notebook</h2>
+<p>Records follow you between lessons in this browser. R uses degrees and P uses mm. Save your files before switching devices or clearing browser data.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Model</th><th>Tool</th><th>Joints in order</th><th>XYZ (mm)</th><th>Samples</th><th>Cell mm</th><th>m³</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="toolbar"><button id="csv">Download trials CSV</button><button id="undo">Remove last</button><select id="measure" aria-label="Compare measurement"><option value="16">Volume (m³)</option><option value="12">Origin distance (mm)</option><option value="9">X (mm)</option><option value="10">Y (mm)</option><option value="11">Z (mm)</option></select></div>
+<div id="bars"></div><p id="summary"></p>
+<details  id="sheet"><summary>Student worksheet</summary>
+<p>Answers are stored locally in this browser. On a shared device, export your work and remove personal details before leaving.</p><label><b>Name or roll number and class</b><textarea id="note0" rows="1"></textarea><span class="paper"></span></label><label><b>What do you predict? Include the joint sequence and axis directions.</b><textarea id="note1" rows="3"></textarea><span class="paper"></span></label><label><b>Which poses reached each target? Give XYZ and the orientation change.</b><textarea id="note2" rows="3"></textarea><span class="paper"></span></label><label><b>Compare two volume estimates. Include units, settings and a possible error source.</b><textarea id="note3" rows="3"></textarea><span class="paper"></span></label><label><b>Which robot would you choose? Support your choice with measurements.</b><textarea id="note4" rows="3"></textarea><span class="paper"></span></label>
+<button id="notes">Save worksheet text</button> <button id="print">Print / PDF</button> <button id="clear">Clear this notebook</button></details></section>
+<div class="line end"><a href="../introduction-to-ai-robotics/">← Projects</a><a href="ppp.html">PPP · Gantry →</a></div>
+</main><script type="module" src="lab.js"></script><footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
