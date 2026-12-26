@@ -22,6 +22,7 @@
   <script src="../../assets/js/navigation.js?v=4" defer></script>
   <script src="../../assets/js/gallery.js?v=1" defer></script>
   <script src="replay.js?v=1" defer></script>
+  <script src="loop.js" defer></script>
 </head>
 <body class="vertical-balance-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -82,7 +83,7 @@
         <p>Watch the green rod swing up from horizontal and balance near upright. Play, pause, or scrub the recording to see the measured hinge error at the same instant in both plots. Zero error corresponds to a hinge angle of +90°.</p>
         <div class="lab-replay">
           <figure class="lab-replay-video">
-            <video controls playsinline preload="none" width="960" height="640" poster="media/state-feedback-replay.webp" aria-label="CoppeliaSim cart–pole swing-up and balance replay">
+            <video data-balance controls muted loop playsinline preload="metadata" width="960" height="640" poster="media/state-feedback-replay.webp" aria-label="CoppeliaSim cart–pole swing-up and balance replay">
               <source src="media/state-feedback-replay.mp4" type="video/mp4">
               <a href="media/state-feedback-replay.mp4">Download the CoppeliaSim replay (MP4)</a>
             </video>

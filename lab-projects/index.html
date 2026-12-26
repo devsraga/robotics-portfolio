@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../assets/css/lab-projects.css?v=9">
   <link rel="stylesheet" href="../assets/css/glass.css?v=1">
   <script src="../assets/js/navigation.js?v=4" defer></script>
+  <script src="vertical-balance/loop.js" defer></script>
 </head>
 <body class="lab-directory-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -105,10 +106,11 @@
           <a class="btn btn-light" href="vertical-balance/">Open Vertical Balance <span aria-hidden="true">→</span></a>
         </div>
         <figure class="lab-learning-figure">
-          <a href="vertical-balance/" aria-label="Open Vertical Balance">
-            <img class="lab-hero-art" src="vertical-balance/media/state-feedback-replay.webp" width="960" height="640" alt="The green rod near upright in the Vertical Balance simulation" loading="lazy" decoding="async">
-          </a>
-          <figcaption>The rod near upright during feedback control in CoppeliaSim.</figcaption>
+          <video class="lab-hero-art" data-balance controls muted loop playsinline preload="metadata" width="960" height="640" poster="vertical-balance/media/state-feedback-replay.webp" aria-label="Vertical Balance cart and rod simulation">
+            <source src="vertical-balance/media/state-feedback-replay.mp4" type="video/mp4">
+            <a href="vertical-balance/media/state-feedback-replay.mp4">Watch the replay</a>
+          </video>
+          <figcaption><a href="vertical-balance/#replay">Watch with synchronised angular error plots →</a></figcaption>
         </figure>
       </div>
       <div class="lab-learning-row" id="beacon-rover-preview">
@@ -119,9 +121,12 @@
         </div>
         <figure class="lab-learning-figure">
           <a href="urdf-workshop/#beacon-rover" aria-label="Build Beacon Rover">
-            <img class="lab-hero-art" src="urdf-workshop/media/beacon-rover.webp" width="1200" height="800" alt="Beacon Rover with a green box chassis, a cylindrical wheel and a gold beacon" loading="lazy" decoding="async">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="urdf-workshop/media/beacon-rover.webp">
+              <img class="lab-hero-art" src="urdf-workshop/media/beacon-rover.gif" width="600" height="400" alt="Beacon Rover moves along a short arc as its gold beacon turns" loading="lazy" decoding="async">
+            </picture>
           </a>
-          <figcaption>Beacon Rover rendered from the workshop’s URDF model.</figcaption>
+          <figcaption>The turret turns independently as Beacon Rover moves.</figcaption>
         </figure>
       </div>
       <div class="lab-learning-row lab-learning-row-reverse" id="line-following-preview">
