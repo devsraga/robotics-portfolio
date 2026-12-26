@@ -84,54 +84,120 @@
     </nav>
     <section class="container lab-learning" aria-labelledby="lab-learning-title">
       <h2 id="lab-learning-title">Learn robotics by experimenting</h2>
-      <div class="lab-learning-row">
+      <p>Start with a question you can test. Run the experiment once, change one setting, then compare the two results.</p>
+      <div class="lab-learning-row" id="ros-preview">
         <div class="lab-learning-copy">
-          <p>Start with a question you can test. What does a robot need to know before it can move? How does it turn a sensor reading into a useful action? A small simulation gives you a place to try an answer and see what happens.</p>
-          <p>Pick the part that interests you most. Trace a message between ROS nodes, test how a robot recognizes an object, plan a manipulator’s motion, or see how feedback changes the response of a system.</p>
+          <h3 class="portfolio-subheading">See how a robot model fits together</h3>
+          <p>In the <a href="urdf-workshop/">URDF workshop</a>, open a model in VS Code. Find the joint that attaches a wheel to the chassis. Which way should its axis point for the wheel to roll forward?</p>
+          <a class="btn btn-light" href="urdf-workshop/#vscode">Set up the URDF preview <span aria-hidden="true">→</span></a>
         </div>
         <figure class="lab-learning-figure">
-          <img class="lab-hero-art" src="media/ros.webp" width="1200" height="800" alt="Illustration of a LiDAR-equipped mobile robot and a point-cloud map" loading="lazy" decoding="async">
-          <figcaption>A LiDAR map is one way for a mobile robot to represent its surroundings.</figcaption>
+          <a href="urdf-workshop/#vscode" aria-label="Set up the URDF preview">
+            <img class="lab-hero-art" src="media/ros.webp" width="1200" height="800" alt="A mobile robot with a LiDAR sensor beside a point-cloud map" loading="lazy" decoding="async">
+          </a>
+          <figcaption>A mobile robot needs a model of where its sensors sit to place readings on a map.</figcaption>
         </figure>
       </div>
-      <div class="lab-learning-row lab-learning-row-reverse">
+      <div class="lab-learning-row lab-learning-row-reverse" id="vertical-balance-preview">
         <div class="lab-learning-copy">
-          <p>Run the original experiment before making changes. In Vertical Balance, watch the green rod swing upright, then pause the replay to compare its motion with the measured angular error.</p>
-          <p>Change one variable and repeat the run. Compare the response with your first result. Even when the rod fails to settle, the measurements can help you explain what changed and decide what to test next.</p>
-          <p>Keep a short record of your setup, what you observed, and what you would try next. That record gives a classmate enough information to reproduce your result or build on it.</p>
+          <h3 class="portfolio-subheading">Catch the rod as it swings upright</h3>
+          <p>Watch the green rod in Vertical Balance. Pause the replay when the rod first reaches the upright position. Does it stay there? Use the angular error plot to explain what happens next.</p>
+          <a class="btn btn-light" href="vertical-balance/">Open Vertical Balance <span aria-hidden="true">→</span></a>
         </div>
         <figure class="lab-learning-figure">
-          <img class="lab-hero-art" src="vertical-balance/media/state-feedback-replay.webp" width="960" height="640" alt="The green rod near upright in the Vertical Balance CoppeliaSim recording" loading="lazy" decoding="async">
-          <figcaption>A frame from the Vertical Balance simulation during upright feedback.</figcaption>
+          <a href="vertical-balance/" aria-label="Open Vertical Balance">
+            <img class="lab-hero-art" src="vertical-balance/media/state-feedback-replay.webp" width="960" height="640" alt="The green rod near upright in the Vertical Balance simulation" loading="lazy" decoding="async">
+          </a>
+          <figcaption>The rod near upright during feedback control in CoppeliaSim.</figcaption>
         </figure>
       </div>
       <div class="lab-learning-row" id="beacon-rover-preview">
         <div class="lab-learning-copy">
           <h3 class="portfolio-subheading">Build a robot from simple shapes</h3>
-          <p>Beacon Rover starts with a box chassis, cylindrical wheels, and a spherical beacon. In the <a href="urdf-workshop/">URDF workshop</a>, you’ll connect the parts with joints, preview the model in VS Code, and use what you learn to build your own dream robot.</p>
+          <p>Combine a box chassis, cylindrical wheels and a spherical beacon in the URDF workshop. Predict where the beacon will move if you change its joint origin, then check your prediction in the preview.</p>
+          <a class="btn btn-light" href="urdf-workshop/#beacon-rover">Build Beacon Rover <span aria-hidden="true">→</span></a>
         </div>
         <figure class="lab-learning-figure">
-          <img class="lab-hero-art" src="urdf-workshop/media/beacon-rover.webp" width="1200" height="800" alt="Beacon Rover with a green box chassis, a cylindrical wheel, and a gold spherical beacon" loading="lazy" decoding="async">
+          <a href="urdf-workshop/#beacon-rover" aria-label="Build Beacon Rover">
+            <img class="lab-hero-art" src="urdf-workshop/media/beacon-rover.webp" width="1200" height="800" alt="Beacon Rover with a green box chassis, a cylindrical wheel and a gold beacon" loading="lazy" decoding="async">
+          </a>
           <figcaption>Beacon Rover rendered from the workshop’s URDF model.</figcaption>
         </figure>
       </div>
       <div class="lab-learning-row lab-learning-row-reverse" id="line-following-preview">
         <div class="lab-learning-copy">
           <h3 class="portfolio-subheading">Tune a robot to follow a line</h3>
-          <p>Five sensors tell a two-wheel rover where the black line is. In the <a href="3d-line-following/">3D Line Following lab</a>, change the steering gain or speed and compare the rover’s motion with its live sensor and wheel-speed plots.</p>
+          <p>Five sensors tell the rover where the line is. Increase the speed, keep the steering gain fixed and watch the wheel speeds. Where does the rover first struggle to stay on the line?</p>
+          <a class="btn btn-light" href="3d-line-following/">Open 3D Line Following <span aria-hidden="true">→</span></a>
         </div>
         <figure class="lab-learning-figure">
-          <img class="lab-hero-art" src="3d-line-following/media/rover-detail.webp" width="1000" height="700" alt="A blue differential-drive rover with five front sensors positioned over the black track in CoppeliaSim" loading="lazy" decoding="async">
-          <figcaption>The line-following rover and its five-sensor bar in CoppeliaSim.</figcaption>
+          <a href="3d-line-following/" aria-label="Open 3D Line Following">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="3d-line-following/media/line-following-lap-still.webp">
+              <img class="lab-hero-art" style="aspect-ratio:auto" loading="lazy" src="3d-line-following/media/line-following-lap.gif" width="640" height="448" alt="A differential-drive rover following the black oval in CoppeliaSim" decoding="async">
+            </picture>
+          </a>
+          <figcaption>The five-sensor rover completes a lap of the oval track.</figcaption>
         </figure>
       </div>
-      <div class="lab-learning-row" id="robotic-manipulation-preview">
+      <div class="lab-learning-row" id="hexapod-preview">
         <div class="lab-learning-copy">
-          <h3 class="portfolio-subheading">Teach a robot arm by demonstration</h3>
-          <p>Can a robot learn from watching a task? In his <a href="adaptable-robotic-manipulation/">Adaptable Robotic Manipulation</a> project, B.Tech student K Vinoth Kumar used a joystick and two cameras to record demonstrations, then trained a Diffusion Policy to guide a physical robot arm. See the hardware demonstration and two simulated Panda tasks.</p>
+          <h3 class="portfolio-subheading">How does a six-legged robot turn?</h3>
+          <p>Watch the hexapod approach the block. Try the same course with tripod and wave gaits, then compare the foot contacts. How many feet support the robot as it turns?</p>
+          <a class="btn btn-light" href="hexapod/">Open 18-DOF Hexapod Locomotion <span aria-hidden="true">→</span></a>
         </div>
         <figure class="lab-learning-figure">
-          <img class="lab-hero-art" src="adaptable-robotic-manipulation/media/hardware.webp" width="480" height="360" alt="K Vinoth Kumar holding a joystick beside the robot arm on a lab bench" loading="lazy" decoding="async">
+          <a href="hexapod/" aria-label="Open 18-DOF Hexapod Locomotion">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="hexapod/Avoidance.png">
+              <img class="lab-hero-art" style="aspect-ratio:auto" loading="lazy" src="hexapod/Avoidance.gif" width="680" height="480" alt="A hexapod changing direction as it approaches an orange block" decoding="async">
+            </picture>
+          </a>
+          <figcaption>An overhead view of the hexapod steering around an obstacle.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-learning-row lab-learning-row-reverse" id="dream-robot-preview">
+        <div class="lab-learning-copy">
+          <h3 class="portfolio-subheading">Design a robot for an obstacle course</h3>
+          <p>Use Scout4’s clearance reading to predict when it will turn. Then build your own robot in URDF, change one dimension and compare the two runs on the same course.</p>
+          <a class="btn btn-light" href="dream-robot/">Open Dream Robot Design Lab <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="lab-learning-figure">
+          <a href="dream-robot/" aria-label="Open Dream Robot Design Lab">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="dream-robot/still.png">
+              <img class="lab-hero-art" style="aspect-ratio:auto" loading="lazy" src="dream-robot/trial.gif" width="560" height="392" alt="Scout4 driving through a course with speed and clearance readings" decoding="async">
+            </picture>
+          </a>
+          <figcaption>Scout4’s speed and clearance update as it moves through the course.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-learning-row" id="planar-arm-preview">
+        <div class="lab-learning-copy">
+          <h3 class="portfolio-subheading">Why can a straight arm get stuck?</h3>
+          <p>Set the elbow to zero and ask the tool to move 100 mm towards the base. Compare the two controllers in the <a href="planar-arm/experiments.html?run=S0B">recorded trials</a>. Which one gets closer to the target, and how much torque does it use?</p>
+          <a class="btn btn-light" href="planar-arm/">Explore the two-link planar arm <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="lab-learning-figure">
+          <a href="planar-arm/" aria-label="Explore the two-link planar arm">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="planar-arm/pose.webp">
+              <img class="lab-hero-art" style="aspect-ratio:auto" loading="lazy" src="planar-arm/motion.gif" width="560" height="350" alt="The two-link planar arm bending and straightening in Blender" decoding="async">
+            </picture>
+          </a>
+          <figcaption>The Blender model shows how the shoulder and elbow move the tool tip.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-learning-row lab-learning-row-reverse" id="robotic-manipulation-preview">
+        <div class="lab-learning-copy">
+          <h3 class="portfolio-subheading">Teach a robot arm by demonstration</h3>
+          <p>B.Tech student K Vinoth Kumar used a joystick and two cameras to record demonstrations, then trained a Diffusion Policy to guide a physical robot arm. Compare the hardware demonstration with two simulated Panda tasks.</p>
+          <a class="btn btn-light" href="adaptable-robotic-manipulation/">Open Adaptable Robotic Manipulation <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="lab-learning-figure">
+          <a href="adaptable-robotic-manipulation/" aria-label="Open Adaptable Robotic Manipulation">
+            <img class="lab-hero-art" src="adaptable-robotic-manipulation/media/hardware.webp" width="480" height="360" alt="K Vinoth Kumar holding a joystick beside the robot arm on a lab bench" loading="lazy" decoding="async">
+          </a>
           <figcaption>Vinoth demonstrating joystick control of the physical robot arm.</figcaption>
         </figure>
       </div>
