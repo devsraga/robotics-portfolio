@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Blender to feedback control | Planar arm lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="arm.css"></head><body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+<main id="main-content" class="lesson"><div class="trail"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><span>PLANAR RR &nbsp; / &nbsp; 3 OF 6</span></div>
+<div class="tabs"><a  href="index.html">01 Design</a><a  href="motion.html">02 Kinematics</a><a aria-current="page" href="simulation.html">03 Simulation</a><a  href="experiments.html">04 Experiments</a><a  href="discussion.html">05 Discussion</a><a  href="exercise.html">06 Exercise</a></div><h1>From Blender to feedback control</h1><p class="opening">CoppeliaSim computes the motion of the arm. Python reads the simulated sensors, calculates a command and advances the simulation through ZeroMQ.</p>
+<h2>Set up a repeatable model</h2><div class="pair"><div><img src="sim.webp" alt="The two simulated links and tool path in the CoppeliaSim scene"><p class="caption">Scene v07 · Bullet 2.78 · CoppeliaSim 4.10</p></div><div><ol><li>Group the base, inner link and outer link meshes. The URDF defines revolute Z axes, link masses, inertia and collision geometry.</li><li>Limit the shoulder to ±180° and the elbow to ±150°. Both drives have a 2 rad/s speed limit and a configured 10 N·m effort limit.</li><li>Check the TCP at zero angles. It should read (0.550, 0, 0.080) m. A different value calls for a frame or scale check before tuning the controller.</li></ol></div></div>
+<h2>One control interval</h2><p>The controller works in stepping mode. Each 0.05 s interval begins with a joint reading. A Cartesian correction combines desired velocity with position feedback. The solver chooses bounded joint rates, which become position targets for the joint servos.</p>
+<pre>v_cmd = limit(v_ref + Kp (p_ref − p))
+q_target = q_measured + Δt · q̇_cmd
+send targets → step once → read TCP and effort</pre>
+<p>For the escape experiment, Kp = 20 s⁻¹ and the Cartesian speed cap is 0.10 m/s. The commanded joint rate and the measured joint rate can differ because the servo and dynamics respond over time.</p>
+<h2>Try a read-only ZeroMQ connection</h2><p>For the optional simulator exercise, extract the <a href="arm-lab.zip">student kit</a>. Open the supplied scene in a dedicated CoppeliaSim 4.10 window. Leave simulation stopped and use the default local ZeroMQ port 23000. In a terminal inside the extracted folder run the following commands. On Windows substitute <code>py -3</code> for <code>python3</code>.</p>
+<pre>python3 -m pip install coppeliasim-zmqremoteapi-client
+python3 inspect_arm.py</pre>
+<p>The script reads the angles and TCP, computes the expected position and reports the difference. It sends no motor commands. If it waits for a connection, check that the ZeroMQ server is enabled and the correct scene is open.</p>
+<h2>What does feedback change?</h2><p>In the E04 gain sweep, the final position error fell from 34.89 mm at zero gain to 6.68 mm at 4 s⁻¹ and 1.34 mm at 20 s⁻¹. This is one trajectory. Increasing gain cannot recover an instantaneous motion direction that the Jacobian has lost.</p><div class="next"><a href="motion.html">← Kinematics</a><a class="cta" href="experiments.html">Experiments →</a></div></main>  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

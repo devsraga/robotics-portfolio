@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two-link planar arm | Planar arm lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="arm.css"></head><body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+<main id="main-content" class="lesson"><div class="trail"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><span>PLANAR RR &nbsp; / &nbsp; 1 OF 6</span></div>
+<div class="tabs"><a aria-current="page" href="index.html">01 Design</a><a  href="motion.html">02 Kinematics</a><a  href="simulation.html">03 Simulation</a><a  href="experiments.html">04 Experiments</a><a  href="discussion.html">05 Discussion</a><a  href="exercise.html">06 Exercise</a></div><h1>The two-link planar arm</h1><p class="opening">A fully extended arm can reach a point 10 cm closer to its base. Why might it stay still when commanded to move there? Begin with the two pivots.</p>
+<div class="pair"><div><video controls playsinline muted loop preload="metadata" poster="pose.webp" src="design.mp4" aria-label="Blender animation of shoulder and elbow motion"></video><p class="caption">Blender v03 · A new orbit render of the original model. The elbow bends and straightens as the shoulder turns.</p></div>
+<div><h2>Draw the centre lines first</h2><p>Place the shoulder at the origin. Mark the elbow 300 mm along the first link. Mark the tool centre point (TCP) another 250 mm from the elbow. Both axes point along +Z, so the tool moves parallel to the XY plane.</p>
+<svg class="draft" viewBox="0 0 420 218" role="img" aria-label="Side lengths of the planar arm drawn from the shoulder to the tool"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 H0 V20" fill="none" stroke="#274964"/></pattern></defs><rect width="420" height="218" fill="url(#grid)"/>
+<path stroke="#97b5cf" d="M42 12V180H403 M215 140L375 103" stroke-dasharray="5 5" fill="none"/>
+<path d="M42 180L215 140" stroke="#66bfff" stroke-width="12"/><path d="M215 140L313 29" stroke="#4cdec0" stroke-width="12"/>
+<g fill="white"><circle cx="42" cy="180" r="9"/><circle cx="215" cy="140" r="9"/><circle cx="313" cy="29" r="7"/><text x="46" y="205">Shoulder</text><text x="209" y="170">Elbow</text><text x="333" y="34">TCP</text><text x="88" y="136">300 mm</text><text x="185" y="72">250 mm</text><text x="16" y="25">Y</text><text x="391" y="205">X</text></g></svg><p class="caption">Top view · The tool height stays at 80 mm. The dashed line at the elbow continues the first link’s direction.</p></div></div>
+<h2>Isolate one joint at a time</h2><div class="pair"><div><video controls muted loop playsinline src="axis1.mp4" aria-label="Shoulder sweep"></video><h3>01 &nbsp; Shoulder sweep</h3><p>With the elbow straight, turning joint 1 carries both links around the base. The tool sweeps an arc of radius 550 mm.</p></div>
+<div><video controls muted loop playsinline src="axis2.mp4" aria-label="Elbow sweep"></video><h3>02 &nbsp; Elbow sweep</h3><p>Hold the shoulder fixed. Joint 2 rotates only the outer link about the elbow. Its tool arc has a radius of 250 mm.</p></div></div>
+<p class="caption">These silent demonstrations use the v01 and v02 Blender files respectively. The motions were authored for this lesson and illustrate geometry only.</p>
+<h2>Build the frame hierarchy</h2><ol><li>Set Blender to metric units. Place <code>joint_1</code> at (0, 0, 0.080) m relative to <code>base_link</code>.</li><li>Parent <code>joint_2</code> to <code>joint_1</code> with local offset (0.300, 0, 0) m. Parent <code>tool0</code> to the elbow with offset (0.250, 0, 0) m.</li><li>Attach the visible meshes to the appropriate frames. Reset both angles to zero and export each STL in its own link frame. Applying a world offset twice moves the elbow away from its pivot.</li></ol><div class="next"><span></span><a class="cta" href="motion.html">Kinematics →</a></div></main>  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

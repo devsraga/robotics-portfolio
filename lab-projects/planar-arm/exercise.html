@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first tracking audit | Planar arm lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="arm.css"></head><body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+<main id="main-content" class="lesson"><div class="trail"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><span>PLANAR RR &nbsp; / &nbsp; 6 OF 6</span></div>
+<div class="tabs"><a  href="index.html">01 Design</a><a  href="motion.html">02 Kinematics</a><a  href="simulation.html">03 Simulation</a><a  href="experiments.html">04 Experiments</a><a  href="discussion.html">05 Discussion</a><a aria-current="page" href="exercise.html">06 Exercise</a></div><h1>Your first tracking audit</h1><p class="opening">Allow 20 minutes. Use a browser and Python 3, or a spreadsheet. The analysis runs locally without Blender, CoppeliaSim or a network connection.</p>
+<a class="cta" href="arm-lab.zip" download>Download the laptop exercise ↓</a>
+<h2>1. Predict before measuring</h2><p>Open <a href="motion.html">Kinematics</a>. Set the shoulder to 0° and the elbow to 90°. Calculate X, Y and det J on paper. Check the result, record the pose and repeat at (0°, 0°). Explain the change in horizontal mobility.</p>
+<h2>2. Compare two controllers</h2><p>Extract the kit. Open a terminal in the folder containing <code>analyse.py</code>. Run the following commands. Windows users can replace <code>python3</code> with <code>py -3</code>.</p>
+<pre>python3 analyse.py S0B S0E
+python3 analyse.py S5B S5E
+python3 analyse.py T06B T06E</pre>
+<p>The script writes a summary and an HTML graph beside the CSVs. Open the graph in a browser. For a spreadsheet alternative, import the CSV, plot <code>position_error_mm</code> against <code>time_s</code> and use <code>=SQRT(SUMSQ(H2:H41)/COUNT(H2:H41))</code> for a 40-sample inward trial.</p>
+<h2>3. Make a decision</h2><p>Imagine the peak sampled torque must stay below 0.20 N·m. Which T06 run meets that condition? Is it the more accurate one? Submit the completed worksheet, one labelled graph and a three-sentence recommendation that includes one limitation.</p>
+<details><summary>Check your reasoning after measuring</summary><p>At (0°, 90°), the TCP is (300, 250) mm and det J is 0.075 m². At full extension the TCP is (550, 0) mm and det J is zero. T06 baseline stays below the example torque threshold. T06 enhanced has lower RMS error but exceeds the threshold. The threshold is an exercise constraint.</p></details><div class="next"><a href="discussion.html">← Discussion</a><a href="./">Back to design ↑</a></div></main>  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

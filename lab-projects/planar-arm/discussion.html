@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does the extra correction help? | Planar arm lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="arm.css"></head><body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+<main id="main-content" class="lesson"><div class="trail"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><span>PLANAR RR &nbsp; / &nbsp; 5 OF 6</span></div>
+<div class="tabs"><a  href="index.html">01 Design</a><a  href="motion.html">02 Kinematics</a><a  href="simulation.html">03 Simulation</a><a  href="experiments.html">04 Experiments</a><a aria-current="page" href="discussion.html">05 Discussion</a><a  href="exercise.html">06 Exercise</a></div><h1>When does the extra correction help?</h1><p class="opening">Start with a straight elbow and request an inward speed of 50 mm/s for two seconds. The desired tool displacement is 100 mm.</p>
+<h2>One command, two outcomes</h2><div class="pair"><div><video controls playsinline muted loop src="S0B.mp4"></video><h3>Baseline · 100.00 mm final error</h3><p>The arm stays still. At full extension the requested inward velocity is perpendicular to the available instantaneous direction. A zero joint rate minimises the damped least-squares objective.</p></div><div><video controls playsinline muted loop src="S0E.mp4"></video><h3>Escape enabled · 1.32 mm final error</h3><p>A temporary joint-rate bias bends the elbow. The shoulder compensates so the first motion is mostly internal. Once the links bend, the controller can move inward.</p></div></div>
+<p>At the straight pose, 0.55 q̇₁ + 0.25 q̇₂ = 0 cancels first-order Y motion. A small bend shortens the radius at second order. The enhanced controller uses a weak singular direction, checks the inward command and selects the elbow branch. Damping limits the demand for large rates near a singularity.</p>
+<h2>Change only the initial elbow angle</h2><table><tr><th>Start</th><th>Baseline final</th><th>Enhanced final</th><th>Enhanced peak</th></tr><tr><td>0°</td><td>100.00 mm</td><td>1.32 mm</td><td>13.78 mm</td></tr><tr><td>1°</td><td>33.33 mm</td><td>1.32 mm</td><td>12.49 mm</td></tr><tr><td>5°</td><td>1.32 mm</td><td>1.32 mm</td><td>8.37 mm</td></tr></table>
+<p>At 5°, final error alone hides a difference. The baseline peak was 18.72 mm. <a href="experiments.html?run=S5B">Inspect the baseline</a> and then select its enhanced counterpart.</p>
+<h2>Accuracy has a cost</h2><p>On the T06 approach and retreat, RMS error fell from 0.972 to 0.393 mm. Peak sampled torque rose from 0.062 to 0.277 N·m. On T02–T05 the paired RMS errors were identical. The correction depends on the task.</p>
+<p>In the wider project benchmark, seven controllers ran eight feasible references each. Analytical inverse kinematics achieved lower aggregate tracking errors and actuation measures than the biased controller. Removing the exact-extension test moved the biased controller from third to sixth on position error. A single striking demonstration can change the overall ranking.</p>
+<h2>What the evidence supports</h2><p>These are simulated position-servo experiments. They do not establish hardware performance, continuous-time safety or global stability. Sampled joint torque is distinct from electrical energy. The controllers use geometry and feedback. No learned policy is required.</p><p class="caption">Project evidence · E04 gain sweep, E05/E06 paired inward trials, T02–T06 trajectories and the separate Stage 18–22 benchmark. Results are presented for teaching and have not been described here as peer reviewed.</p><div class="next"><a href="experiments.html">← Experiments</a><a class="cta" href="exercise.html">Exercise →</a></div></main>  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

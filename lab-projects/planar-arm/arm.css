@@ -1,0 +1,31 @@
+.lesson{width:min(1120px,91%);margin:30px auto 80px;font:17px/1.66 system-ui;color:var(--text,#152f44);overflow-wrap:anywhere}
+.lesson *{box-sizing:border-box;min-width:0}
+.lesson .trail,.lesson .tabs,.lesson .row,.lesson .next,#stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson .trail,.lesson .next{justify-content:space-between}.lesson .trail{font-size:14px}.trail span{font:600 12px monospace;letter-spacing:1px}
+.lesson .tabs{gap:6px;background:#1231490d;border:1px solid #7897ae50;border-radius:15px;padding:6px;margin:24px 0 36px}
+.lesson .tabs a{flex:1;min-width:120px;text-align:center;padding:10px 3px;font-size:14px;font-weight:600;border-radius:10px;text-decoration:none;color:inherit}
+.lesson .tabs a:hover,.lesson .tabs a[aria-current],.lesson button,.lesson .cta{background:#113758;color:#fff}
+.lesson h1,.lesson h2,.lesson h3{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.035em}
+.lesson h1{font-size:clamp(38px,5vw,72px);margin:0 0 18px}
+.lesson h2{font-size:clamp(27px,3vw,40px);margin:44px 0 16px}
+.lesson h3{font-size:25px;margin:18px 0 10px}
+.lesson p,.lesson ol{max-width:83ch;margin:12px 0 19px}.lesson li{margin:10px 0}
+.lesson .opening{font-size:clamp(18px,2vw,22px);max-width:78ch;margin-bottom:32px}
+.lesson .pair{display:grid;grid-template-columns:1.16fr 1fr;gap:32px;align-items:start}
+.lesson .pair h2{margin-top:0}.lesson video,.lesson img,.lesson svg{width:100%;display:block;border-radius:16px}
+.lesson video{aspect-ratio:1.6;background:#102d42}
+.lesson .draft,.lesson pre,.lesson .formula,.lesson .console{background:#102b40;color:#edf9ff;border-radius:18px}
+.lesson .draft{font:15px system-ui}.lesson .caption{font-size:14px;opacity:.85}
+.lesson button,.lesson select,.lesson .cta{display:inline-block;border:0;border-radius:10px;cursor:pointer;font:600 14px system-ui;padding:12px 16px;text-decoration:none}
+.lesson button:hover,.lesson .cta:hover{background:#086e70;color:white}
+.lesson .console{padding:20px}.console .pair{gap:18px;margin:16px 0}.console button,.console select{color:#112e40;background:#d1f6ed}
+.lesson .console a{color:#86f2d5;margin-left:auto}
+.lesson label{display:block;font-weight:600;margin:12px 0}
+.console label{margin:0;font-size:14px}
+.lesson input{display:block;accent-color:#11bba5;width:100%;margin:15px 0;cursor:pointer}.lesson #time{flex:1;min-width:140px}
+.lesson output{font:15px monospace}.lesson pre,.lesson .formula{padding:20px;font:clamp(13px,1.5vw,17px)/1.7 monospace;white-space:pre-wrap;margin:18px 0}
+.lesson table{width:100%;border-collapse:collapse}.lesson th,.lesson td{text-align:left;border-bottom:1px solid #7995ac66;padding:13px 5px}
+.lesson summary{font-weight:bold;cursor:pointer}.lesson .next{border-top:1px solid #7897ae55;padding-top:24px;margin-top:48px}
+#charts svg{cursor:crosshair;touch-action:pan-y}#path{margin-top:12px;background:#183951}#stats{margin:24px 0}#stats div{flex:1;border-left:3px solid #139689;padding-left:16px;font-size:14px}#stats b{display:block;font-size:23px}
+html[data-theme=dark] .lesson{color:#e2f4ff}
+@media(max-width:800px){.lesson .pair{grid-template-columns:1fr;gap:20px}.lesson .tabs a{min-width:29%;font-size:12px}.lesson{font-size:16px}.lesson .console{padding:10px}.lesson table{font-size:13px}.console select{max-width:100%}.lesson .tabs{margin:18px 0}.lesson .trail span{display:none}#stats div{min-width:40%}.lesson .row{gap:6px}.lesson button{padding:10px}.lesson .row select{padding:10px 5px}.lesson #time{min-width:50%;order:-1;flex-basis:100%}}

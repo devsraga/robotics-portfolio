@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where will the tip land? | Planar arm lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="arm.css"></head><body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+<main id="main-content" class="lesson"><div class="trail"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><span>PLANAR RR &nbsp; / &nbsp; 2 OF 6</span></div>
+<div class="tabs"><a  href="index.html">01 Design</a><a aria-current="page" href="motion.html">02 Kinematics</a><a  href="simulation.html">03 Simulation</a><a  href="experiments.html">04 Experiments</a><a  href="discussion.html">05 Discussion</a><a  href="exercise.html">06 Exercise</a></div><h1>Where will the tip land?</h1><p class="opening">The elbow angle is relative to link 1. Predict the tool coordinates before you move a slider.</p>
+<div class="pair"><div><svg id="arm" class="draft" viewBox="-335 -335 670 670" aria-label="Top view of the joint positions and reachable ring"></svg></div><div><h2>Move the model</h2>
+<label>Shoulder q₁ <output id="a1"></output><input id="j1" type="range" min="-180" max="180" value="30"></label>
+<label>Elbow q₂ <output id="a2"></output><input id="j2" type="range" min="-150" max="150" value="60"></label>
+<div class="row"><button data-p="0,0">Full extension</button><button data-p="0,90">Right angle</button><button data-p="0,150">Folded limit</button></div>
+<div id="xy" class="formula"></div><p id="explain"></p><button id="sample">Record pose</button> <button id="export">Save poses CSV</button><p id="count" aria-live="polite"></p></div></div>
+<h2>Forward kinematics</h2><p>Resolve each link into horizontal and vertical components. Add the elbow position to the tool offset. Use radians in Python.</p>
+<div class="formula">x = 0.300 cos(q₁) + 0.250 cos(q₁ + q₂)<br>y = 0.300 sin(q₁) + 0.250 sin(q₁ + q₂)</div>
+<p>At (30°, 60°) the second link points straight up in the drawing. Its horizontal contribution is zero. The tool lies at (259.8, 400.0) mm.</p>
+<h2>Can the arm reach the origin?</h2><p>Squaring and adding gives r² = L₁² + L₂² + 2L₁L₂ cos(q₂). The ±150° elbow limit gives a minimum radius of about 150.3 mm. With a full shoulder revolution, the shaded ring shows the ideal reachable region before collision checks.</p>
+<h2>From a target back to angles</h2><p>Compute c = (x² + y² − L₁² − L₂²)/(2L₁L₂). Reject |c| &gt; 1. Try q₂ = ±acos(c), then q₁ = atan2(y,x) − atan2(L₂ sin q₂, L₁ + L₂ cos q₂). Check both solutions against the joint limits. Different elbow branches can reach the same point.</p>
+<h2>Why does a straight elbow matter?</h2><p>Differentiate the position equations. The Jacobian maps joint rates to tool velocity. Write s₁₂ and c₁₂ for the sine and cosine of the sum of the angles.</p>
+<pre>J = [ −L₁s₁ − L₂s₁₂    −L₂s₁₂ ]
+    [  L₁c₁ + L₂c₁₂     L₂c₁₂ ]
+
+det J = L₁ L₂ sin(q₂)</pre><p>At (0°, 0°), both entries of the first row vanish. No finite joint rate generates instantaneous X velocity. A finite elbow bend can still shorten the reach.</p><div class="next"><a href="index.html">← Design</a><a class="cta" href="simulation.html">Simulation →</a></div></main><script src="arm.js"></script>  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

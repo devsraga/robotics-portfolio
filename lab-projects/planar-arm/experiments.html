@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay the experiments | Planar arm lab</title>  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/lab-projects.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/glass.css?v=1">
+  <script src="../../assets/js/navigation.js?v=4" defer></script>
+<link rel="stylesheet" href="arm.css"></head><body class="lab-directory-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">Dr. Dev Kunwar <span>Singh Chauhan</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+      <ul class="nav-links" id="site-links">
+        <li><a href="../../">Portfolio</a></li>
+        <li><a class="lab-link" href="../">Project Lab</a></li>
+        <li><a href="../../#teaching">Teaching</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <select class="theme-select" aria-label="Website theme" title="Website theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </nav>
+<main id="main-content" class="lesson"><div class="trail"><a href="../introduction-to-ai-robotics/">← Introduction to AI Robotics</a><span>PLANAR RR &nbsp; / &nbsp; 4 OF 6</span></div>
+<div class="tabs"><a  href="index.html">01 Design</a><a  href="motion.html">02 Kinematics</a><a  href="simulation.html">03 Simulation</a><a aria-current="page" href="experiments.html">04 Experiments</a><a  href="discussion.html">05 Discussion</a><a  href="exercise.html">06 Exercise</a></div><h1>Replay the experiments</h1><p class="opening">Choose a recorded trial. Play the video or scrub the timeline to compare the tool path, joint motion and tracking error at the same simulation step.</p>
+<div class="console"><div class="row"><label>Trial <select id="trial"></select></label><label>Signals <select id="signals"><option>Tracking</option><option>Joint angles</option><option>Joint rates</option><option>Motor torque</option></select></label><a id="csv" download>Trial CSV ↓</a></div>
+<div class="pair"><div><video id="film" playsinline muted preload="auto" aria-label="CoppeliaSim replay of measured joint angles"></video><svg id="path" viewBox="0 0 520 184" aria-label="Desired and measured tool paths"></svg></div><div id="charts"></div></div>
+<div class="row"><button id="play">Play</button><input aria-label="Simulation step" type="range" id="time" min="0" value="0"><output id="clock"></output><select aria-label="Speed" id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select><button id="peak">Peak error</button></div></div>
+<div id="stats"></div><p id="tip"></p><p class="caption">Each frame replays the measured joint angles in the original v07 CoppeliaSim scene. Link colours and a trail were added for visibility. The plots use saved measurements at 20 Hz. The browser does not run a new physics simulation.</p>
+<h2>Read the plots</h2><p>Tracking shows X and Y in millimetres and the Euclidean position error. When the lines overlap, use the error plot to see the remaining difference. Select a point on a graph to pause there. In the path view, both axes use the same scale.</p>
+<p>RMS error is the square root of the mean squared position error across all samples. Peak error captures the worst sample. Final error uses only the last one. Which would you choose for drawing a curve, and which for placing a part?</p><div class="next"><a href="simulation.html">← Simulation</a><a class="cta" href="discussion.html">Discussion →</a></div></main><script src="data.js"></script><script src="replay.js"></script>  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Dr. Dev Kunwar Singh Chauhan. Robotics and AI portfolio.</p>
+      <a href="../../#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
